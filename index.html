@@ -3775,14 +3775,15 @@ function checkAlarms() {
   });
 }
 </script>
-<!-- ==================== İ4A KARAKTER STÜDYOSU (KESİN AVATAR DOKUNUŞU + 30 SAÇ + 52 RENK + 60 KIYAFET + 30 AKSESUAR) ==================== --<style>
+<!-- ==================== İ4A KARAKTER STÜDYOSU (V4 - TAM GARANTİLİ ÇALIŞAN SÜRÜM) ==================== -->
+<style>
  #i4a-studio-modal {
- display: none; position: fixed; inset: 0; z-index: 99999;
+ display: none; position: fixed; inset: 0; z-index: 2147483647;
  background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(6px);
  align-items: center; justify-content: center; padding: 15px;
  }
  .i4a-studio-card {
- background: #181410; border: 1px solid #4a3525; border-radius: 18px;
+ background: #181410; border: 2px solid #f59e0b; border-radius: 18px;
  width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
  padding: 20px; color: #f5e6d3; font-family: sans-serif;
  }
@@ -3809,29 +3810,37 @@ function checkAlarms() {
  cursor: pointer; transition: transform 0.15s;
  }
  .i4a-swatch:hover, .i4a-swatch.active { transform: scale(1.18); border-color: #f59e0b; }
- .i4a-clickable-avatar { cursor: pointer !important; transition: transform 0.2s; }
- .i4a-clickable-avatar:hover { transform: scale(1.06); box-shadow: 0 0 14px rgba(245, 158, 11, 0.75); }
+ #i4a-avatar-hotspot {
+ position: fixed; top: 8px; left: 8px; width: 72px; height: 72px;
+ border-radius: 50%; z-index: 2147483640; cursor: pointer;
+ border: 2px dashed rgba(245, 158, 11, 0.55); background: transparent;
+ transition: all 0.2s; display: none;
+ }
+ #i4a-avatar-hotspot:hover {
+ border-color: #f59e0b; box-shadow: 0 0 14px rgba(245, 158, 11, 0.85);
+ transform: scale(1.05);
+ }
 </style>
+<div id="i4a-avatar-hotspot" onclick="openCharacterStudio()" title="Saç, Renk, Kıyafet & Aksesuar Giydir"></div>
 <div id="i4a-studio-modal">
  <div class="i4a-studio-card">
  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
  <h3 style="margin:0; color:#f59e0b;"> İ4A Karakter Tasarım Stüdyosu</h3>
- <button onclick="closeCharacterStudio()" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; cursor</div>
- <div style="display:flex; gap:16px; align-items:center; background:#0f0c0a; padding:14px; border-radius:14px; margin-bottom:12px; flex-wra<div id="i4a-char-preview" style="width:98px; height:98px; border-radius:50%; overflow:hidden; border:3px solid #f59e0b; flex-shrink:0;"<div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
+ <button type="button" onclick="closeCharacterStudio()" style="background:#ef4444; color:#fff; border:none; border-radius:8px;</div>
+ <div style="display:flex; gap:16px; align-items:center; background:#0f0c0a; padding:14px; border-radius:14px; margin-bottom:12p<div id="i4a-char-preview" style="width:98px; height:98px; border-radius:50%; overflow:hidden; border:3px solid #f59e0b; flex<div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
  <label>Ten Rengi:<br><input type="color" id="cust-skin" value="#e5b696" onchange="renderCustomAvatar()"></label>
- <label>Özel Saç Rengi:<br><input type="color" id="cust-hair-col" value="#18181b" onchange="setCustomHairHex(this.value)"></label>
- <label>Kıyafet Rengi:<br><input type="color" id="cust-cloth-col" value="#2563eb" onchange="renderCustomAvatar()"></label>
- <label>Aksesuar Rengi:<br><input type="color" id="cust-acc-col" value="#facc15" onchange="renderCustomAvatar()"></label>
+ <label>Özel Saç:<br><input type="color" id="cust-hair-col" value="#18181b" onchange="setCustomHairHex(this.value)"></label><label>Kıyafet:<br><input type="color" id="cust-cloth-col" value="#2563eb" onchange="renderCustomAvatar()"></label>
+ <label>Aksesuar:<br><input type="color" id="cust-acc-col" value="#facc15" onchange="renderCustomAvatar()"></label>
  <label>Arka Plan:<br><input type="color" id="cust-bg-col" value="#1e293b" onchange="renderCustomAvatar()"></label>
  </div>
- <button onclick="applyCustomAvatarToApp()" style="margin-left:auto; background:#22c55e; color:#052e16; border:none; padding:12px 16px; b/div>
- <div style="font-size:0.78rem; color:#d6c3b0; margin-bottom:6px; font-weight:bold;"> Hazır Saç Renkleri (52 Ton + Ombre Geçişler):</div>
- iv id="i4a-hair-palette" class="i4a-color-palette"></div>
+ <button type="button" onclick="applyCustomAvatarToApp()" style="margin-left:auto; background:#22c55e; color:#052e16; border:/div>
+ <div style="font-size:0.78rem; color:#d6c3b0; margin-bottom:6px; font-weight:bold;"> Hazır Saç Renkleri (52 Ton + Ombre):</div>
+iv id="i4a-hair-palette" class="i4a-color-palette"></div>
  <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
- <button class="i4a-tab-btn active" onclick="switchStudioTab('hair', this)"> 30 Saç Stili</button>
- <button class="i4a-tab-btn" onclick="switchStudioTab('acc', this)"> Şapka, Kulaklık, Taç & Kolye</button>
- <button class="i4a-tab-btn" onclick="switchStudioTab('male', this)"> 30 Erkek Kıyafeti</button>
- <button class="i4a-tab-btn" onclick="switchStudioTab('female', this)"> 30 Kadın Kıyafeti</button>
+ <button type="button" class="i4a-tab-btn active" onclick="switchStudioTab('hair', this)"> 30 Saç Stili</button>
+ <button type="button" class="i4a-tab-btn" onclick="switchStudioTab('acc', this)"> Şapka, Kulaklık, Taç & Kolye</button>
+ <button type="button" class="i4a-tab-btn" onclick="switchStudioTab('male', this)"> 30 Erkek Kıyafeti</button>
+ <button type="button" class="i4a-tab-btn" onclick="switchStudioTab('female', this)"> 30 Kadın Kıyafeti</button>
  </div>
  <div id="i4a-studio-list" class="i4a-studio-grid"></div>
  </div>
@@ -3869,7 +3878,7 @@ const HAIR_COLORS_52 = [
  { name: "Buz Mavisi", c1: "#0284c7", c2: "#7dd3fc" },
  { name: "Bebek Mavisi", c1: "#38bdf8", c2: "#bae6fd" },
  { name: "Turkuaz", c1: "#0d9488", c2: "#2dd4bf" },
- { name: "Su Yeşili (Mint)", c1: "#10b981", c2: "#6ee7b7" },
+ { name: "Su Yeşili", c1: "#10b981", c2: "#6ee7b7" },
  { name: "Zümrüt Yeşili", c1: "#065f46", c2: "#10b981" },
  { name: "Neon Yeşil", c1: "#16a34a", c2: "#4ade80" },
  { name: "Limon Yeşili", c1: "#65a30d", c2: "#a3e635" },
@@ -3983,12 +3992,12 @@ function initHairColorPalette() {
  const pal = document.getElementById("i4a-hair-palette");
  if (!pal) return;
  pal.innerHTML = "";
- HAIR_COLORS_52.forEach(col => {
+ HAIR_COLORS_52.forEach(function(col) {
  const sw = document.createElement("div");
  sw.className = "i4a-swatch" + (selectedHairColor.name === col.name ? " active" : "");
  sw.title = col.name;
- sw.style.background = `linear-gradient(135deg, ${col.c1} 45%, ${col.c2} 100%)`;
- sw.onclick = () => {
+ sw.style.background = "linear-gradient(135deg, " + col.c1 + " 45%, " + col.c2 + " 100%)";
+ sw.onclick = function() {
  selectedHairColor = col;
  document.getElementById("cust-hair-col").value = col.c1;
  initHairColorPalette();
@@ -4000,14 +4009,6 @@ function initHairColorPalette() {
 function setCustomHairHex(hex) {
  selectedHairColor = { name: "Özel Renk", c1: hex, c2: hex };
  renderCustomAvatar();
-}
-function isMainScreenActive() {
- const loginEl = document.querySelector("#loginScreen, #authScreen, .login-overlay, .auth-modal");
- if (loginEl && window.getComputedStyle(loginEl).display !== "none" && loginEl.offsetParent !== null) {
- return false;
- }
- const txt = document.body.innerText || "";
- return txt.includes("Çıkış Yap") || txt.includes("SV.");
 }
 function openCharacterStudio() {
  const modal = document.getElementById("i4a-studio-modal");
@@ -4022,34 +4023,36 @@ function closeCharacterStudio() {
  if (modal) modal.style.display = "none";
 }
 function switchStudioTab(tab, btn) {
- document.querySelectorAll(".i4a-tab-btn").forEach(b => b.classList.remove("active"));
+ document.querySelectorAll(".i4a-tab-btn").forEach(function(b) { b.classList.remove("active"); });
  if (btn) btn.classList.add("active");
  const listEl = document.getElementById("i4a-studio-list");
  listEl.innerHTML = "";
  if (tab === "hair") {
- HAIR_STYLES_30.forEach(h => {
+ HAIR_STYLES_30.forEach(function(h) {
  const b = document.createElement("button");
+ b.type = "button";
  b.className = "i4a-item-btn" + (selectedHair.id === h.id ? " active" : "");
  b.textContent = h.name;
- b.onclick = () => { selectedHair = h; switchStudioTab("hair", btn); renderCustomAvatar(); };
+ b.onclick = function() { selectedHair = h; switchStudioTab("hair", btn); renderCustomAvatar(); };
  listEl.appendChild(b);
  });
  } else if (tab === "acc") {
- ACCESSORIES_30.forEach(a => {
+ ACCESSORIES_30.forEach(function(a) {
  const b = document.createElement("button");
+ b.type = "button";
  b.className = "i4a-item-btn" + (selectedAcc.id === a.id ? " active" : "");
  b.textContent = a.name;
- b.onclick = () => { selectedAcc = a; switchStudioTab("acc", btn); renderCustomAvatar(); };
+ b.onclick = function() { selectedAcc = a; switchStudioTab("acc", btn); renderCustomAvatar(); };
  listEl.appendChild(b);
  });
  } else {
  const arr = tab === "male" ? MALE_OUTFITS_30 : FEMALE_OUTFITS_30;
- arr.forEach((o, idx) => {
+ arr.forEach(function(o, idx) {
  const b = document.createElement("button");
+ b.type = "button";
  b.className = "i4a-item-btn" + (selectedOutfit.gender === tab && selectedOutfit.index === idx ? " active" : "");
  b.textContent = o;
- b.onclick = () => { selectedOutfit = { gender: tab, name: o, index: idx }; switchStudioTab(tab, btn); renderCustomAvatar(); };
- listEl.appendChild(b);
+ b.onclick = function() { selectedOutfit = { gender: tab, name: o, index: idx }; switchStudioTab(tab, btn); renderCustomAvata listEl.appendChild(b);
  });
  }
 }
@@ -4061,33 +4064,31 @@ function generateCustomAvatarSVG() {
  const hc1 = selectedHairColor.c1;
  const hc2 = selectedHairColor.c2;
  let backHair = "";
- let frontHair = `<path d="M28 42 Q50 18 72 42 Q70 25 50 23 Q30 25 28 42 Z" fill="url(#hairGrad)"/>`;
+ let frontHair = '<path d="M28 42 Q50 18 72 42 Q70 25 50 23 Q30 25 28 42 Z" fill="url(#hairGrad)"/>';
  if (selectedHair.type.startsWith("long")) {
- backHair = `<rect x="24" y="34" width="52" height="58" rx="18" fill="url(#hairGrad)"/>`;
+ backHair = '<rect x="24" y="34" width="52" height="58" rx="18" fill="url(#hairGrad)"/>';
  } else if (selectedHair.type.startsWith("curly")) {
- backHair = `<circle cx="30" cy="36" r="14" fill="url(#hairGrad)"/><circle cx="70" cy="36" r="14" fill="url(#hairGrad)"/><circle cx="50" c frontHair = `<circle cx="36" cy="26" r="11" fill="url(#hairGrad)"/><circle cx="50" cy="22" r="12" fill="url(#hairGrad)"/><circle cx="64"  } else if (selectedHair.type.startsWith("straight")) {
- backHair = `<path d="M26 35 L22 76 L78 76 L74 35 Z" fill="url(#hairGrad)"/>`;
+ backHair = '<circle cx="30" cy="36" r="14" fill="url(#hairGrad)"/><circle cx="70" cy="36" r="14" fill="url(#hairGrad)"/><circl frontHair = '<circle cx="36" cy="26" r="11" fill="url(#hairGrad)"/><circle cx="50" cy="22" r="12" fill="url(#hairGrad)"/><circ } else if (selectedHair.type.startsWith("straight")) {
+ backHair = '<path d="M26 35 L22 76 L78 76 L74 35 Z" fill="url(#hairGrad)"/>';
  } else if (selectedHair.type.includes("mohawk") || selectedHair.type.includes("spiky")) {
- frontHair = `<polygon points="35,34 42,10 50,28 58,8 65,34" fill="url(#hairGrad)"/>`;
+ frontHair = '<polygon points="35,34 42,10 50,28 58,8 65,34" fill="url(#hairGrad)"/>';
  }
  const collar = selectedOutfit.gender === "female"
- ? `<path d="M36 68 Q50 82 64 68 L78 100 L22 100 Z" fill="${clothCol}"/>`
- : `<path d="M34 68 L50 84 L66 68 L82 100 L18 100 Z" fill="${clothCol}"/><polygon points="42,68 50,82 58,68" fill="#ffffff" opacity="0.85" let neckAcc = "", headAcc = "", faceAcc = "";
+ ? '<path d="M36 68 Q50 82 64 68 L78 100 L22 100 Z" fill="' + clothCol + '"/>'
+ : '<path d="M34 68 L50 84 L66 68 L82 100 L18 100 Z" fill="' + clothCol + '"/><polygon points="42,68 50,82 58,68" fill="#ffffff let neckAcc = "", headAcc = "", faceAcc = "";
  const aid = selectedAcc.id;
- if (aid.includes("chain")) neckAcc = `<path d="M40 66 Q50 78 60 66" stroke="${accCol}" stroke-width="2.6" fill="none"/>`;
- else if (aid === "pendant" || aid === "star_neck" || aid === "heart_neck") neckAcc = `<path d="M41 66 Q50 77 59 66" stroke="${accCol}" stro else if (aid.includes("pearl")) neckAcc = `<path d="M40 66 Q50 76 60 66" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="2,2" fill="n else if (aid === "choker") neckAcc = `<rect x="42" y="63" width="16" height="3" rx="1" fill="#18181b"/><circle cx="50" cy="64.5" r="1.5" fi if (aid.includes("cap")) headAcc = `<path d="M30 28 Q50 12 70 28 Z" fill="${accCol}"/><rect x="30" y="26" width="46" height="4" rx="2" fill else if (aid.includes("beanie")) headAcc = `<path d="M29 32 Q50 10 71 32 Z" fill="${accCol}"/><rect x="28" y="28" width="44" height="6" rx= else if (aid === "bucket") headAcc = `<path d="M33 26 L37 15 L63 15 L67 26 Z" fill="${accCol}"/><ellipse cx="50" cy="26" rx="26" ry="4" fil else if (aid === "cowboy" || aid === "fedora") headAcc = `<path d="M35 25 L39 12 L61 12 L65 25 Z" fill="${accCol}"/><ellipse cx="50" cy="25 else if (aid === "grad") headAcc = `<polygon points="50,10 76,19 50,26 24,19" fill="#18181b"/><line x1="72" y1="20" x2="72" y2="32" stroke= else if (aid.includes("crown") || aid === "tiara") headAcc = `<polygon points="34,24 36,11 43,19 50,9 57,19 64,11 66,24" fill="${accCol}" s else if (aid === "halo") headAcc = `<ellipse cx="50" cy="11" rx="16" ry="3.5" stroke="${accCol}" stroke-width="2.5" fill="none"/>`;
- else if (aid === "devil_horns") headAcc = `<polygon points="34,24 31,11 41,21" fill="#ef4444"/><polygon points="66,24 69,11 59,21" fill="#e else if (aid === "cat_ears" || aid === "cat_hs") headAcc += `<polygon points="32,24 34,11 43,21" fill="${accCol}"/><polygon points="68,24 6 else if (aid === "bandana" || aid === "headband") headAcc = `<rect x="30" y="27" width="40" height="5" rx="2" fill="${accCol}"/>`;
- if (aid.includes("hs") || aid === "headphones") headAcc += `<path d="M27 42 Q27 16 50 16 Q73 16 73 42" stroke="#27272a" stroke-width="4" fi if (aid === "sunglasses") faceAcc = `<rect x="35" y="39" width="12" height="7" rx="1.5" fill="#09090b"/><rect x="53" y="39" width="12" heig else if (aid === "glasses") faceAcc = `<circle cx="42" cy="43" r="6" stroke="#18181b" stroke-width="1.5" fill="none"/><circle cx="58" cy="4 return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgGrad" cx="50%" cy="35%" r="70%"><stop off}
+ if (aid.includes("chain")) neckAcc = '<path d="M40 66 Q50 78 60 66" stroke="' + accCol + '" stroke-width="2.6" fill="none"/>';
+ else if (aid === "pendant" || aid === "star_neck" || aid === "heart_neck") neckAcc = '<path d="M41 66 Q50 77 59 66" stroke="' +  else if (aid.includes("pearl")) neckAcc = '<path d="M40 66 Q50 76 60 66" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="2 else if (aid === "choker") neckAcc = '<rect x="42" y="63" width="16" height="3" rx="1" fill="#18181b"/><circle cx="50" cy="64.5 if (aid.includes("cap")) headAcc = '<path d="M30 28 Q50 12 70 28 Z" fill="' + accCol + '"/><rect x="30" y="26" width="46" height else if (aid.includes("beanie")) headAcc = '<path d="M29 32 Q50 10 71 32 Z" fill="' + accCol + '"/><rect x="28" y="28" width="44 else if (aid === "bucket") headAcc = '<path d="M33 26 L37 15 L63 15 L67 26 Z" fill="' + accCol + '"/><ellipse cx="50" cy="26" rx else if (aid === "cowboy" || aid === "fedora") headAcc = '<path d="M35 25 L39 12 L61 12 L65 25 Z" fill="' + accCol + '"/><ellip else if (aid === "grad") headAcc = '<polygon points="50,10 76,19 50,26 24,19" fill="#18181b"/><line x1="72" y1="20" x2="72" y2= else if (aid.includes("crown") || aid === "tiara") headAcc = '<polygon points="34,24 36,11 43,19 50,9 57,19 64,11 66,24" fill=" else if (aid === "halo") headAcc = '<ellipse cx="50" cy="11" rx="16" ry="3.5" stroke="' + accCol + '" stroke-width="2.5" fill="n else if (aid === "devil_horns") headAcc = '<polygon points="34,24 31,11 41,21" fill="#ef4444"/><polygon points="66,24 69,11 59,2 else if (aid === "cat_ears" || aid === "cat_hs") headAcc += '<polygon points="32,24 34,11 43,21" fill="' + accCol + '"/><polygon else if (aid === "bandana" || aid === "headband") headAcc = '<rect x="30" y="27" width="40" height="5" rx="2" fill="' + accCol + if (aid.includes("hs") || aid === "headphones") headAcc += '<path d="M27 42 Q27 16 50 16 Q73 16 73 42" stroke="#27272a" stroke-w if (aid === "sunglasses") faceAcc = '<rect x="35" y="39" width="12" height="7" rx="1.5" fill="#09090b"/><rect x="53" y="39" widt else if (aid === "glasses") faceAcc = '<circle cx="42" cy="43" r="6" stroke="#18181b" stroke-width="1.5" fill="none"/><circle cx return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgGrad" cx="50%" cy="35%" r="70%}
 function renderCustomAvatar() {
  document.getElementById("i4a-char-preview").innerHTML = generateCustomAvatarSVG();
 }
-function getTopLeftAvatarBox() {
- const all = document.querySelectorAll("div, img, svg, canvas, button, span");
- for (let el of all) {
- if (el.closest("#i4a-studio-modal")) continue;
+function findTopLeftAvatarTarget() {
+ const els = document.querySelectorAll("div, img, svg, canvas, span");
+ for (let i = 0; i < els.length; i++) {
+ const el = els[i];
+ if (el.id === "i4a-avatar-hotspot" || el.closest("#i4a-studio-modal")) continue;
  const r = el.getBoundingClientRect();
- if (r.top >= 4 && r.top <= 95 && r.left >= 4 && r.left <= 110 && r.width >= 32 && r.width <= 95 && r.height >= 32 && r.height <= 95) {
- return el;
+ if (r.top >= 4 && r.top <= 85 && r.left >= 4 && r.left <= 95 && r.width >= 30 && r.width <= 85 && r.height >= 30 && r.height < return el;
  }
  }
  return null;
@@ -4096,37 +4097,37 @@ function applyCustomAvatarToApp() {
  const svgCode = generateCustomAvatarSVG();
  const dataUri = "data:image/svg+xml;utf8," + encodeURIComponent(svgCode);
  localStorage.setItem("i4a_custom_avatar_svg", dataUri);
- const box = getTopLeftAvatarBox();
- if (box) {
- if (box.tagName === "IMG") box.src = dataUri;
- else box.innerHTML = svgCode;
+ const target = findTopLeftAvatarTarget();
+ if (target) {
+ if (target.tagName === "IMG") target.src = dataUri;
+ else target.innerHTML = svgCode;
  }
- alert("Karakterin güncellendi! Saç: " + selectedHair.name + " (" + selectedHairColor.name + ") | Kıyafet: " + selectedOutfit.name + " | Aks closeCharacterStudio();
+ alert("Karakterin güncellendi! Saç: " + selectedHair.name + " (" + selectedHairColor.name + ") | Kıyafet: " + selectedOutfit.nam closeCharacterStudio();
 }
-document.addEventListener("click", function(e) {
- if (!isMainScreenActive()) return;
- const modal = document.getElementById("i4a-studio-modal");
- if (modal && modal.style.display === "flex") return;
- if (e.clientX <= 115 && e.clientY <= 105) {
- e.preventDefault();
- e.stopPropagation();
- openCharacterStudio();
- }
-}, true);
 setInterval(function() {
- if (!isMainScreenActive()) return;
- const box = getTopLeftAvatarBox();
- if (box) {
- box.classList.add("i4a-clickable-avatar");
- box.title = "Saç, Kıyafet & Aksesuar Giydirmek İçin Tıkla";
+ const spot = document.getElementById("i4a-avatar-hotspot");
+ if (!spot) return;
+ const txt = document.body.innerText || "";
+ const isLogged = txt.includes("Çıkış Yap") || txt.includes("SV.");
+ spot.style.display = isLogged ? "block" : "none";
+ if (isLogged) {
+ const target = findTopLeftAvatarTarget();
+ if (target) {
+ const r = target.getBoundingClientRect();
+ spot.style.top = r.top + "px";
+ spot.style.left = r.left + "px";
+ spot.style.width = r.width + "px";
+ spot.style.height = r.height + "px";
  const saved = localStorage.getItem("i4a_custom_avatar_svg");
- if (saved && !box.dataset.applied) {
- box.dataset.applied = "true";
- if (box.tagName === "IMG") box.src = saved;
- else box.innerHTML = decodeURIComponent(saved.replace("data:image/svg+xml;utf8,", ""));
+ if (saved && !target.dataset.v4applied) {
+ target.dataset.v4applied = "true";
+ if (target.tagName === "IMG") target.src = saved;
+ else target.innerHTML = decodeURIComponent(saved.replace("data:image/svg+xml;utf8,", ""));
  }
  }
-}, 1000);
+ }
+}, 800);
 </script>
+<!-- =============================================================================================== -->
 </body>
 </html>
