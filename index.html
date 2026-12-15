@@ -550,17 +550,11 @@
   <div class="media-bar">
     <div class="media-controls">
       <input type="text" id="spotifyUrlInput" class="input-field" style="flex:1; min-width:240px;" placeholder="Sanatçı veya şarkı yazın (Örn: Tarkan, Sezen Aksu, Mozart, Lo-Fi)..." onkeydown="if(event.key==='Enter') searchOrLoadSpotify()">
-      <button type="button" class="btn-primary" style="background:#1db954;" onclick="searchOrLoadSpotify()">🎤 Sanatçı Bul & Ön İzle</button>
+      <button type="button" class="btn-primary" style="background:#1db954;" Sanatçı Bul & Ön İzle</button>
       <button type="button" class="btn-sm" style="border-color:#1db954; color:#1db954;" onclick="openDirectSpotify()">↗ Spotify'da Aç</button>
       <button type="button" class="btn-sm" onclick="toggleSpotifyDrawer()">✖ Kapat</button>
     </div>
     <div class="media-chips" id="spotifyQuickResults">
-      <span style="font-size:0.8rem; color:var(--muted);">Önizleme Listeleri:</span>
-      <button type="button" class="sp-chip" onclick="loadPresetSpotify('0vvXsWCC9xrXsKd4FyS8kM', 'Lo-Fi Beats')">🎧 Lo-Fi Beats</button>
-      <button type="button" class="sp-chip" onclick="loadPresetSpotify('37i9dQZF1DWZeKCadgRdKQ', 'Deep Focus')">🧠 Deep Focus</button>
-      <button type="button" class="sp-chip" onclick="loadPresetSpotify('37i9dQZF1DX8NTLI2TtZa6', 'Odak Piyano')">🎹 Odak Piyano</button>
-      <button type="button" class="sp-chip" onclick="loadPresetSpotify('37i9dQZF1DX4sWSpwq3LiO', 'Peaceful Piano')">🎼 Klasik & Piyano</button>
-      <button type="button" class="sp-chip" onclick="loadPresetSpotify('37i9dQZF1DX0XUsuxWHRQd', 'Türkçe Pop Hit')">🔥 Türkçe Pop Hit</button>
     </div>
     <div style="font-size:0.8rem; color:var(--muted);" id="spotifyStatusHint">
       ℹ️ Sanatçı veya şarkı adı yazdığınızda eşleşen sanatçı/liste ön izleme olarak açılır; tam sürüm Spotify'da açılır.
