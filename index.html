@@ -3202,8 +3202,6 @@ function startTimer() {
     state.subjectSeconds[subj] = (state.subjectSeconds[subj] || 0) + deltaSec;
 
     const hist = ensureTodayHistory();
-
-  const hist = ensureTodayHistory();
     hist.totalSeconds = (hist.totalSeconds || 0) + deltaSec;
     hist.subjects[subj] = (hist.subjects[subj] || 0) + deltaSec;
 
@@ -3247,7 +3245,6 @@ function stopTimer() {
   saveTimerBgState();
 }
 function resetTimer() {
-  function resetTimer() {
   stopTimer();
   remainingSeconds = 25 * 60;
   stopwatchSeconds = 0;
