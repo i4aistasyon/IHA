@@ -3834,33 +3834,6 @@ function checkAlarms() {
     }
   });
 }
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
-    syncAndRenderTimer();
-  }
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-  try {
-    const raw = localStorage.getItem(TIMER_STORAGE_KEY);
-    if (!raw) return;
-    const st = JSON.parse(raw);
-    const modeEl = document.getElementById('timerMode');
-    if (modeEl && st.mode) modeEl.value = st.mode;
-    isRunning = Boolean(st.isRunning);
-    remainingSeconds = typeof st.remainingSeconds === 'number' ? st.remainingSeconds : 25 * 60;
-    stopwatchSeconds = typeof st.stopwatchSeconds === 'number' ? st.stopwatchSeconds : 0;
-    timerTargetEndMs = st.timerTargetEndMs || null;
-    stopwatchStartMs = st.stopwatchStartMs || null;
-
-    syncAndRenderTimer();
-
-    if (isRunning && !timerInterval && typeof startTimer === 'function') {
-      isRunning = false;
-      startTimer();
-    }
-  } catch (e) {}
-});
 </script>
 </body>
 </html>
