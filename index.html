@@ -3106,6 +3106,51 @@ let timerInterval = null;
 let isRunning = false;
 let remainingSeconds = 25 * 60;
 let stopwatchSeconds = 0;
+let timerTargetEndMs = null;
+let stopwatchStartMs = null;
+const TIMER_STORAGE_KEY = 'i4a_timer_bg_v1';
+
+function saveTimerBgState() {
+  try {
+    localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify({
+      isRunning,
+      remainingSeconds,
+      stopwatchSeconds,
+      timerTargetEndMs,
+      stopwatchStartMs,
+      mode: document.getElementById('timerMode')?.value || 'pomodoro'
+    }));
+  } catch (e) {}
+}
+
+function syncAndRenderTimer() {
+  const modeEl = document.getElementById('timerMode');
+  const displayEl = document.getElementById('timerDisplay');
+  const mode = modeEl ? modeEl.value : 'pomodoro';
+
+  if (isRunning) {
+    if (mode === 'pomodoro' && timerTargetEndMs) {
+      remainingSeconds = Math.max(0, Math.ceil((timerTargetEndMs - Date.now()) / 1000));
+      if (remainingSeconds <= 0) {
+        isRunning = false;
+        timerTargetEndMs = null;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+    } else if (mode !== 'pomodoro' && stopwatchStartMs) {
+      stopwatchSeconds = Math.max(0, Math.floor((Date.now() - stopwatchStartMs) / 1000));
+    }
+  }
+
+  if (displayEl) {
+    displayEl.textContent = mode === 'pomodoro'
+      ? formatTime(remainingSeconds)
+      : formatTime(stopwatchSeconds);
+  }
+  saveTimerBgState();
+}
 
 function formatTime(sec) {
   const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -3123,6 +3168,7 @@ function adjustTimer(mins) {
   if (document.getElementById('timerMode').value !== 'pomodoro') return;
   remainingSeconds = Math.max(60, remainingSeconds + mins * 60);
   document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+  saveTimerBgState();
 }
 
 function toggleTimer() {
@@ -3132,37 +3178,62 @@ function toggleTimer() {
 
 function startTimer() {
   if (isRunning) return;
-  isRunning = true;
+ isRunning = true;
   document.getElementById('startStopBtn').textContent = "⏸ Duraklat (Space)";
+
+  const initMode = document.getElementById('timerMode').value;
+  if (initMode === 'pomodoro') {
+    timerTargetEndMs = Date.now() + remainingSeconds * 1000;
+  } else {
+    stopwatchStartMs = Date.now() - stopwatchSeconds * 1000;
+  }
+  let lastTickMs = Date.now();
+  saveTimerBgState();
+
   timerInterval = setInterval(() => {
+    const now = Date.now();
+    const deltaSec = Math.max(1, Math.floor((now - lastTickMs) / 1000));
+    lastTickMs += deltaSec * 1000;
+
     const mode = document.getElementById('timerMode').value;
     const subj = document.getElementById('studySubject').value || "TYT Matematik";
 
-    state.todaySeconds = (state.todaySeconds || 0) + 1;
-    state.subjectSeconds[subj] = (state.subjectSeconds[subj] || 0) + 1;
+    state.todaySeconds = (state.todaySeconds || 0) + deltaSec;
+    state.subjectSeconds[subj] = (state.subjectSeconds[subj] || 0) + deltaSec;
 
     const hist = ensureTodayHistory();
-    hist.totalSeconds = (hist.totalSeconds || 0) + 1;
-    hist.subjects[subj] = (hist.subjects[subj] || 0) + 1;
 
+  const hist = ensureTodayHistory();
+    hist.totalSeconds = (hist.totalSeconds || 0) + deltaSec;
+    hist.subjects[subj] = (hist.subjects[subj] || 0) + deltaSec;
+
+    if (mode === 'pomodoro' && timerTargetEndMs) {
+      remainingSeconds = Math.max(0, Math.ceil((timerTargetEndMs - now) / 1000));
+    } else if (stopwatchStartMs) {
+      stopwatchSeconds = Math.max(0, Math.floor((now - stopwatchStartMs) / 1000));
+    }
+    syncAndRenderTimer();
     if (state.todaySeconds % 3600 === 0) addXP(10);
     saveState();
     updateStudyDisplay();
     renderGeneralReport();
 
-    if (mode === 'pomodoro') {
-      if (remainingSeconds > 0) {
-        remainingSeconds--;
-        document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
-      } else {
+   if (mode === 'pomodoro') {
+      remainingSeconds = timerTargetEndMs
+        ? Math.max(0, Math.ceil((timerTargetEndMs - now) / 1000))
+        : Math.max(0, remainingSeconds - deltaSec);
+
+      if (remainingSeconds <= 0) {
         stopTimer();
-        playBell();
+        if (typeof playBell === 'function') playBell();
         alert("Geri sayım süresi tamamlandı! Harika iş çıkardın.");
       }
     } else {
-      stopwatchSeconds++;
-      document.getElementById('timerDisplay').textContent = formatTime(stopwatchSeconds);
+      stopwatchSeconds = stopwatchStartMs
+        ? Math.max(0, Math.floor((now - stopwatchStartMs) / 1000))
+        : Math.max(0, stopwatchSeconds + deltaSec);
     }
+    syncAndRenderTimer();
   }, 1000);
 }
 
@@ -3170,14 +3241,18 @@ function stopTimer() {
   isRunning = false;
   clearInterval(timerInterval);
   timerInterval = null;
+  timerTargetEndMs = null;
+  stopwatchStartMs = null;
   document.getElementById('startStopBtn').textContent = "▶ Başlat (Space)";
+  saveTimerBgState();
 }
-
 function resetTimer() {
+  function resetTimer() {
   stopTimer();
   remainingSeconds = 25 * 60;
   stopwatchSeconds = 0;
   switchTimerMode();
+  saveTimerBgState();
 }
 
 function toggleFullscreenTimer() {
@@ -3759,6 +3834,33 @@ function checkAlarms() {
     }
   });
 }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    syncAndRenderTimer();
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+    if (!raw) return;
+    const st = JSON.parse(raw);
+    const modeEl = document.getElementById('timerMode');
+    if (modeEl && st.mode) modeEl.value = st.mode;
+    isRunning = Boolean(st.isRunning);
+    remainingSeconds = typeof st.remainingSeconds === 'number' ? st.remainingSeconds : 25 * 60;
+    stopwatchSeconds = typeof st.stopwatchSeconds === 'number' ? st.stopwatchSeconds : 0;
+    timerTargetEndMs = st.timerTargetEndMs || null;
+    stopwatchStartMs = st.stopwatchStartMs || null;
+
+    syncAndRenderTimer();
+
+    if (isRunning && !timerInterval && typeof startTimer === 'function') {
+      isRunning = false;
+      startTimer();
+    }
+  } catch (e) {}
+});
 </script>
 </body>
 </html>
