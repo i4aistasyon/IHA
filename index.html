@@ -1977,7 +1977,36 @@ function createRealisticAvatarElement(av) {
 }
 
 function getAvatarById(id) {
-  return REALISTIC_CELEBRITY_AVATARS.find(a => a.id === id) || REALISTIC_CELEBRITY_AVATARS[0];
+  return REALISTIC_CELEBRITY_AVATARS.find(a => a.id === id) || REALISTIC_CELEBRITY_AVATARS[0];}
+  const MAARIF_CURRICULUM = {
+  "9": {
+    "Türk Dili ve Edebiyatı": ["Sözün İnceliği", "Anlam Arayışı", "Anlamın Yapı Taşları", "Dilimizin Zenginliği"],
+    "Matematik": ["Sayılar", "Nicelikler ve Değişimler", "Algoritma ve Bilişim", "Geometrik Şekiller", "Eşlik ve Benzerlik", "İstatistiksel Araştırma Süreci", "Veriden Olasılığa"],
+    "Fizik": ["Fizik Bilimi ve Kariyer Keşfi", "Kuvvet ve Hareket", "Akışkanlar", "Enerji"],
+    "Kimya": ["Etkileşim", "Çeşitlilik", "Sürdürülebilirlik"],
+    "Biyoloji": ["Yaşam", "Organizasyon"],
+    "Tarih": ["Geçmişin İnşa Sürecinde Tarih", "Eski Çağ Medeniyetleri", "Orta Çağ Medeniyetleri"],
+    "Coğrafya": ["Coğrafyanın Doğası", "Mekânsal Bilgi Teknolojileri", "Doğal Sistemler ve Süreçler", "Beşerî Sistemler ve Süreçler", "Ekonomik Faaliyetler ve Etkileri", "Afetler ve Sürdürülebilir Çevre", "Bölgeler, Ülkeler ve Küresel Bağlantılar"]
+  },
+  "10": {
+    "Türk Dili ve Edebiyatı": ["Sözün Ezgisi", "Kelimelerin Ritmi", "Dünden Bugüne", "Nesillerin Mirası"],
+    "Matematik": ["Geometrik Şekiller", "İstatistiksel Araştırma Süreci", "Sayılar", "Nicelikler ve Değişimler", "Sayma, Algoritma ve Bilişim", "Analitik İnceleme", "Veriden Olasılığa"],
+    "Fizik": ["Kuvvet ve Hareket", "Enerji", "Elektrik", "Dalgalar"],
+    "Kimya": ["Etkileşim", "Çeşitlilik", "Sürdürülebilirlik"],
+    "Biyoloji": ["Enerji", "Ekoloji"],
+    "Tarih": ["Türkistan'dan Türkiye'ye", "Beylikten Devlete Osmanlı", "Cihan Devleti Osmanlı"],
+    "Coğrafya": ["Coğrafyanın Doğası", "Mekânsal Bilgi Teknolojileri", "Doğal Sistemler ve Süreçler", "Beşerî Sistemler ve Süreçler", "Ekonomik Faaliyetler ve Etkileri", "Afetler ve Sürdürülebilir Çevre", "Bölgeler, Ülkeler ve Küresel Bağlantılar"]
+  },
+  "11": {
+    "Türk Dili ve Edebiyatı": ["Düşünce ve Sanat", "Anlatının Gücü", "Sözün Estetiği", "Sahne ve İzleyici"],
+    "Matematik": ["Trigonometrik Fonksiyonlar ve Özdeşlikler", "Analitik Geometri", "Fonksiyonlarda Uygulamalar ve Parabol", "Denklem ve Eşitsizlik Sistemleri", "Çember ve Daire", "Uzay Geometri", "Olasılık"],
+    "Fizik": ["Kuvvet ve Hareket", "Elektrik ve Manyetizma"],
+    "Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük", "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız", "Kimyasal Tepkimelerde Denge"],
+    "Biyoloji": ["İnsan Fizyolojisi", "Komünite ve Popülasyon Ekolojisi"],
+    "Tarih": ["Değişen Dünya Dengeleri Karşısında Osmanlı", "Değişim Çağında Avrupa ve Osmanlı", "Uluslararası İlişkilerde Denge Stratejisi", "Devrimler Çağında Değişen Devlet-Toplum İlişkileri", "Sermaye ve Emek", "XIX ve XX. Yüzyılda Değişen Gündelik Hayat"],
+    "Coğrafya": ["Biyoçeşitlilik ve Ekosistem", "Beşerî Sistemler", "Ekonomik Faaliyetler", "Küresel Ortam: Bölgeler ve Ülkeler", "Çevre ve Toplum"]
+  }
+};
 }
 
 const CURRICULUM = {
@@ -3374,19 +3403,22 @@ function populateSubjectDropdowns() {
   }
 
   const catSel = document.getElementById('taskCategory');
-  if (state.grade === "9" || state.grade === "10") {
-    catSel.innerHTML = `<option value="TYT">TYT</option>`;
+  if (state.grade === "9" || state.grade === "10" || state.grade === "11") {
+    catSel.innerHTML = `<option value="MAARIF">${state.grade}. Sınıf Maarif</option>`;
   } else {
     const curCat = catSel.value || "TYT";
     catSel.innerHTML = `<option value="TYT">TYT</option><option value="AYT">AYT</option>`;
-    catSel.value = curCat;
+    catSel.value = (curCat === "TYT" || curCat === "AYT") ? curCat : "TYT";
   }
   populateTaskSubjects();
 }
 
 function populateTaskSubjects() {
   const cat = document.getElementById('taskCategory').value;
-  const subjects = getAllowedSubjects().filter(s => s.startsWith(cat));
+  const subjects = (state.grade === "9" || state.grade === "10" || state.grade === "11")
+    ? getAllowedSubjects()
+    : getAllowedSubjects().filter(s => s.startsWith(cat));
+
   const taskSubjSel = document.getElementById('taskSubject');
   taskSubjSel.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
   populateTaskTopics();
@@ -3395,21 +3427,23 @@ function populateTaskSubjects() {
 function populateTaskTopics() {
   const subj = document.getElementById('taskSubject').value;
   const topicSel = document.getElementById('taskTopicSelect');
-  if (!subj || !CURRICULUM[subj]) {
+  const activeCur = getActiveCurriculum();
+  if (!subj || !activeCur[subj]) {
     topicSel.innerHTML = `<option value="">Önce Ders Seçin...</option>`;
     return;
   }
-  topicSel.innerHTML = CURRICULUM[subj].map(t => `<option value="${t}">${t}</option>`).join('');
+  topicSel.innerHTML = activeCur[subj].map(t => `<option value="${t}">${t}</option>`).join('');
 }
 
 function populateTopics() {
   const subj = document.getElementById('missedSubjectSelect').value;
   const topicSel = document.getElementById('missedTopicSelect');
-  if (!subj || !CURRICULUM[subj]) {
+  const activeCur = getActiveCurriculum();
+  if (!subj || !activeCur[subj]) {
     topicSel.innerHTML = `<option value="">Önce Ders Seçin...</option>`;
     return;
   }
-  topicSel.innerHTML = CURRICULUM[subj].map(t => `<option value="${t}">${t}</option>`).join('');
+  topicSel.innerHTML = activeCur[subj].map(t => `<option value="${t}">${t}</option>`).join('');
 }
 
 // DENEMELER & NOKTASAL GRAFİKLER
@@ -3579,9 +3613,9 @@ function addTask() {
   const topic = document.getElementById('taskTopicSelect').value;
   const studyType = document.getElementById('taskStudyType') ? document.getElementById('taskStudyType').value : "Soru Çözümü";
   const bankName = document.getElementById('taskQuestionBank') ? document.getElementById('taskQuestionBank').value.trim() : "";
-
-  if (!subj || !CURRICULUM[subj]) { alert("Lütfen geçerli bir ders seçin."); return; }
-  if (!topic || !CURRICULUM[subj].includes(topic)) { alert("Lütfen listedeki müfredat konularından birini seçin."); return; }
+const activeCur = getActiveCurriculum();
+  if (!subj || !activeCur[subj]) { alert("Lütfen geçerli bir ders seçin."); return; }
+  if (!topic || !activeCur[subj].includes(topic)) { alert("Lütfen listedeki müfredat konularından birini seçin."); return; }
   if (studyType === "Soru Çözümü" && !bankName) {
     alert("Soru çözümü ödevi için lütfen soru bankası adını girin.");
     document.getElementById('taskQuestionBank').focus();
