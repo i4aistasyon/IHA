@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <title>İ4A Çalışma İstasyonu | YKS POMODORO </title>
-<meta name="description" content="İ4A İstasyonu ile YKS, TYT ve AYT çalışmalarını yönet. Ücretsiz Pomodoro sayacı, ders bazlı süre takibi, ödevlendirme ve deneme net grafikleri
-tek yerde.">
+<meta name="description" content="İ4A İstasyonu ile YKS, TYT ve AYT çalışmalarını yönet. Ücretsiz Pomodoro sayacı, ders bazlı süre takibi, ödevlendirme ve deneme net
+grafikleri tek yerde.">
 <meta name="keywords" content="İ4A istasyonu, İ4A çalışma istasyonu, pomodoro sayacı, YKS çalışma programı, TYT AYT net takip, ders çalışma sayacı">
 <meta name="author" content="ATLIHAN">
 <meta name="robots" content="index, follow">
@@ -31,7 +31,8 @@ tek yerde.">
 [data-theme="galaxy"] { --bg: #120924; --card: #1e103b; --card-hover: #2b1854; --accent: #c084fc; --accent-2: #e879f9; }
 [data-theme="cyber"] { --bg: #141307; --card: #24220c; --card-hover: #363312; --accent: #facc15; --accent-2: #fb923c; }
 [data-theme="ocean"] { --bg: #041b26; --card: #082d3e; --card-hover: #0e4159; --accent: #06b6d4; --accent-2: #3b82f6; }
-[data-theme="light"] { --bg: #f1f5f9; --card: #ffffff; --card-hover: #f8fafc; --text: #0f172a; --muted: #64748b; --accent: #0284c7; --accent-2: #4f46e5; --border: rgba(0,0,0,0.1); }
+[data-theme="light"] { --bg: #f1f5f9; --card: #ffffff; --card-hover: #f8fafc; --text: #0f172a; --muted: #64748b; --accent: #0284c7; --accent-2: #4f46e5; --border:
+rgba(0,0,0,0.1); }
 [data-theme="crimson"] { --bg: #1a070b; --card: #2c0d14; --card-hover: #3d131d; --accent: #f43f5e; --accent-2: #fb7185; }
 [data-theme="amber"] { --bg: #1a1106; --card: #2b1d0b; --card-hover: #3d2a10; --accent: #f59e0b; --accent-2: #fbbf24; }
 [data-theme="mint"] { --bg: #051a18; --card: #0b2b28; --card-hover: #113d39; --accent: #2dd4bf; --accent-2: #5eead4; }
@@ -108,7 +109,7 @@ border-color: var(--accent);
 }
 .avatar-grid {
 display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px;
-max-height: 270px; overflow-y: auto; padding: 10px; background: rgba(0,0,0,0.22);
+min-height: 112px; max-height: 270px; overflow-y: auto; padding: 10px; background: rgba(0,0,0,0.22);
 border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border);
 }
 .avatar-item {
@@ -455,8 +456,8 @@ id="topLevel">1</span></span>
 </div>
 <button type="button" class="btn-sm" onclick="editProfile()">✏ Düzenle</button>
 <button type="button" class="btn-sm" onclick="openRewardQuiz()" title="Ödüllü soru çözerek XP kazan"> Ödüllü Soru</button>
-<button type="button" class="btn-sm" style="border-color:var(--danger); color:var(--danger);" onclick="logoutAccount()" title="Hesaptan çıkış yap veya başka hesaba geç">
-Çıkış Yap</button>
+<button type="button" class="btn-sm" style="border-color:var(--danger); color:var(--danger);" onclick="logoutAccount()" title="Hesaptan çıkış yap veya başka hesaba
+geç"> Çıkış Yap</button>
 </div>
 <div class="controls-mini" style="margin-left:auto; justify-content:flex-end;">
 <select id="themeSelect" class="mini-select" title="Tema Seçimi" onchange="changeTheme(this.value)">
@@ -522,8 +523,8 @@ id="topLevel">1</span></span>
 <div id="spotifyDrawer" class="media-drawer">
 <div class="media-bar">
 <div class="media-controls">
-<input type="text" id="spotifySearchInput" placeholder="Sanatçı veya şarkı adı yazın (örn: Kava, Lo-Fi)..." style="flex:1; min-width:200px; padding:8px 12px; border-radius:10px;
-border:1px solid var(--border); background:var(--bg); color:var(--text);">
+<input type="text" id="spotifySearchInput" placeholder="Sanatçı veya şarkı adı yazın (örn: Kava, Lo-Fi)..." style="flex:1; min-width:200px; padding:8px 12px;
+border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
 <button onclick="searchSpotifyPreviewOnly()" class="sp-chip" style="background:#1db954; color:#052e16; font-weight:700;"> Sanatçı Bul & Ön İzle</button>
 <a id="spotifyExternalBtn" href="https://spotify.com" target="_blank" rel="noopener noreferrer" class="sp-chip" style="text-decoration:none;">↗ Spotify'da Aç</a>
 <button onclick="document.getElementById('spotifyDrawer').style.display='none'" class="sp-chip">✖ Kapat</button>
@@ -555,8 +556,8 @@ style="border-radius:12px;">
 <div id="youtubeDrawer" class="media-drawer">
 <div class="media-bar">
 <div class="media-controls">
-<input type="text" id="youtubeSearchInput" class="input-field" style="flex:1; min-width:240px;" placeholder="YouTube'da aramak için konu, ders veya video yazın (Örn: Türev
-konu anlatımı, Paragraf taktikleri)..." onkeydown="if(event.key==='Enter') searchAndOpenYouTube()">
+<input type="text" id="youtubeSearchInput" class="input-field" style="flex:1; min-width:240px;" placeholder="YouTube'da aramak için konu, ders veya video yazın (Örn:
+Türev konu anlatımı, Paragraf taktikleri)..." onkeydown="if(event.key==='Enter') searchAndOpenYouTube()">
 <button type="button" class="btn-primary" style="background:#ef4444;" onclick="searchAndOpenYouTube()">▶ YouTube'da Ara & Aç</button>
 <a id="youtubeDirectLink" href="https://www.youtube.com/results?search_query=TYT+konu+anlatimi" target="_blank" rel="noopener noreferrer" class="btn-sm"
 style="border-color:#ef4444; color:#ef4444;">↗ YouTube Sitesine Git</a>
@@ -573,8 +574,8 @@ style="border-color:#ef4444; color:#ef4444;">↗ YouTube Sitesine Git</a>
 <div style="font-size:0.8rem; color:var(--muted);" id="youtubeStatusHint">
 ℹ️ Arama yaptığınızda resmi YouTube arama sayfası yeni sekmede açılır ve alttaki ön izleme penceresi seçili ders içeriğini gösterir.
 </div>
-<iframe id="youtubeFrame" style="border-radius:12px; background:#000;" src="https://www.youtube.com/embed/jfKfPfyJRdk" width="100%" height="230" frameborder="0"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+<iframe id="youtubeFrame" style="border-radius:12px; background:#000;" src="https://www.youtube.com/embed/jfKfPfyJRdk" width="100%" height="230"
+frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 </div>
 </div>
 <div class="container">
@@ -708,7 +709,8 @@ TYT için Doğru + Yanlış toplamı sınırını aşmayınız. (4 Yanlış 1 Do
 </select>
 </div>
 <div class="form-row" id="taskSourceRow">
-<input type="text" id="taskQuestionBank" class="input-field" style="flex:1;" placeholder="Soru Bankası / Kaynak Adı Girin (Örn: 3D TYT Matematik, Bilgi Sarmal, Orijinal)...">
+<input type="text" id="taskQuestionBank" class="input-field" style="flex:1;" placeholder="Soru Bankası / Kaynak Adı Girin (Örn: 3D TYT Matematik, Bilgi Sarmal,
+Orijinal)...">
 <button type="button" class="btn-primary" onclick="addTask()"> Ödev Ekle</button>
 </div>
 <div id="tasksList"><p style="color:var(--muted);">Henüz ödev eklenmedi.</p></div>
@@ -719,7 +721,8 @@ TYT için Doğru + Yanlış toplamı sınırını aşmayınız. (4 Yanlış 1 Do
 <div class="card">
 <div style="margin-bottom:14px;">
 <h3 style="margin-bottom:4px;">️ Genel Karne (Tarih Tarih Kalıcı Kayıt Defteri)</h3>
-<p style="font-size:0.84rem; color:var(--muted);">"Günü Sıfırla" butonuna bassan bile çalıştığın saatler, ders dağılımın ve tamamladığın ödevler tarih tarih burada saklanır.</p>
+<p style="font-size:0.84rem; color:var(--muted);">"Günü Sıfırla" butonuna bassan bile çalıştığın saatler, ders dağılımın ve tamamladığın ödevler tarih tarih burada
+saklanır.</p>
 </div>
 <div id="generalReportList"><p style="color:var(--muted);">Henüz günlük kayıt oluşmadı. Çalışmaya başladığında tarih bazlı kayıtlar burada birikecektir.</p></div>
 </div>
@@ -738,7 +741,8 @@ Deneme netlerini, kaçırdığın konuları ve çalışma süreni analiz eder; h
 <button type="button" class="btn-sm" onclick="clearAIChat()"> Sohbeti Temizle</button>
 </div>
 <div class="chat-history" id="aiChatHistory">
-<div class="chat-msg chat-ai">Merhaba! Netlerin, eksik konuların, çalışma programın, ders stratejilerin, formüller veya günlük sohbet hakkında bana istediğini yazabilirsin.</div>
+<div class="chat-msg chat-ai">Merhaba! Netlerin, eksik konuların, çalışma programın, ders stratejilerin, formüller veya günlük sohbet hakkında bana istediğini
+yazabilirsin.</div>
 </div>
 <div class="form-row" style="margin-bottom:0;">
 <input type="text" id="aiChatInput" class="input-field" placeholder="İstediğini yaz ve sohbete başla..." onkeydown="if(event.key==='Enter') sendAIChat()">
@@ -772,7 +776,8 @@ Sınıfına ve dersine göre resmî MEB/OGM/EBA kaynaklarını aç. Konu aramas�
 <button type="button" class="btn-primary" onclick="openMEBTopic()"> MEB'de Konuyu Bul</button>
 </div>
 <div class="grid-2">
-<a class="btn-sm" href="https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim" target="_blank" rel="noopener noreferrer"> TYMM • Ortaöğretim öğretim programları</a>
+<a class="btn-sm" href="https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim" target="_blank" rel="noopener noreferrer"> TYMM • Ortaöğretim öğretim
+programları</a>
 <a class="btn-sm" href="https://tymm.meb.gov.tr/ders-kitaplari/ortaogretim" target="_blank" rel="noopener noreferrer"> TYMM • Ortaöğretim ders kitapları</a>
 <a class="btn-sm" href="https://ogmmateryal.eba.gov.tr/" target="_blank" rel="noopener noreferrer"> OGM Materyal • Ders kitapları ve içerikler</a>
 <a class="btn-sm" href="https://www.eba.gov.tr/" target="_blank" rel="noopener noreferrer"> EBA • MEB ders içerikleri</a>
@@ -807,340 +812,340 @@ const REALISTIC_CELEBRITY_AVATARS = [
 #c084fc", acc: "headband", hairStyle: "sleek_bob", dress: "#3b0764", dress2: "#c084fc" },
 { id: "rcel_3", name: "Lidya Pınar", cat: "Manifest", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f6d2bc", hair: "#6d3b24", shirt: "#fff1f2", suit: "#831843", tie: "
 #f472b6", acc: "pearls", hairStyle: "long", dress: "#831843", dress2: "#f472b6" },
-{ id: "rcel_4", name: "Mina Solak", cat: "Manifest", outfit: "dress", bg1: "#991b1b", bg2: "#240505", skin: "#e8b694", hair: "#f97316", shirt: "#18181b", suit: "#7f1d1d", tie: "
-#fb923c", acc: "hoops", hairStyle: "bangs", dress: "#7f1d1d", dress2: "#fb923c" },
-{ id: "rcel_5", name: "Sueda Uluca", cat: "Manifest", outfit: "dress", bg1: "#065f46", bg2: "#021c14", skin: "#ecc1a2", hair: "#2b1d14", shirt: "#ecfdf5", suit: "#064e3b", tie: "
-#34d399", acc: "glamour", hairStyle: "waves", dress: "#064e3b", dress2: "#34d399" },
+{ id: "rcel_4", name: "Mina Solak", cat: "Manifest", outfit: "dress", bg1: "#991b1b", bg2: "#240505", skin: "#e8b694", hair: "#f97316", shirt: "#18181b", suit: "#7f1d1d",
+tie: "#fb923c", acc: "hoops", hairStyle: "bangs", dress: "#7f1d1d", dress2: "#fb923c" },
+{ id: "rcel_5", name: "Sueda Uluca", cat: "Manifest", outfit: "dress", bg1: "#065f46", bg2: "#021c14", skin: "#ecc1a2", hair: "#2b1d14", shirt: "#ecfdf5", suit: "#064e3b",
+tie: "#34d399", acc: "glamour", hairStyle: "waves", dress: "#064e3b", dress2: "#34d399" },
 { id: "rcel_6", name: "Zeynep Sude", cat: "Manifest", outfit: "dress", bg1: "#1e40af", bg2: "#060e26", skin: "#f2c6a8", hair: "#3b82f6", shirt: "#eff6ff", suit: "#172554", tie: "
 #60a5fa", acc: "earrings", hairStyle: "medium", dress: "#172554", dress2: "#60a5fa" },
 // FUTBOLCULAR (Erkek futbolcular takım elbiseli)
 { id: "rcel_7", name: "Arda Güler", cat: "Futbol", outfit: "jersey", kit1: "#f8fafc", kit2: "#4f46e5", kitStripe: "#eab308", kitNum: "15", bg1: "#1e3a8a", bg2: "#070f26", skin: "
 #ecc09d", hair: "#2c1b10", shirt: "#f8fafc", suit: "#4f46e5", tie: "#eab308", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_8", name: "Hakan Çalh.", cat: "Futbol", outfit: "jersey", kit1: "#1d4ed8", kit2: "#18181b", kitStripe: "#facc15", kitNum: "20", bg1: "#1e3a8a", bg2: "#070f26", skin: "
-#e4b18c", hair: "#1e1b18", shirt: "#1d4ed8", suit: "#18181b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_8", name: "Hakan Çalh.", cat: "Futbol", outfit: "jersey", kit1: "#1d4ed8", kit2: "#18181b", kitStripe: "#facc15", kitNum: "20", bg1: "#1e3a8a", bg2: "#070f26",
+skin: "#e4b18c", hair: "#1e1b18", shirt: "#1d4ed8", suit: "#18181b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
 { id: "rcel_9", name: "Kenan Yıldız", cat: "Futbol", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "10", bg1: "#3f3f46", bg2: "#09090b", skin: "
 #e9b997", hair: "#24170e", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "curly_long" },
 { id: "rcel_10", name: "Kerem Akt.", cat: "Futbol", outfit: "jersey", kit1: "#dc2626", kit2: "#f8fafc", kitStripe: "#f8fafc", kitNum: "7", bg1: "#991b1b", bg2: "#220505", skin: "
 #edc1a3", hair: "#3b2314", shirt: "#dc2626", suit: "#f8fafc", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_11", name: "Lionel Messi", cat: "Futbol", outfit: "jersey", kit1: "#38bdf8", kit2: "#f8fafc", kitStripe: "#facc15", kitNum: "10", bg1: "#0369a1", bg2: "#062133", skin: "
-#e5b593", hair: "#3b2314", shirt: "#38bdf8", suit: "#f8fafc", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_11", name: "Lionel Messi", cat: "Futbol", outfit: "jersey", kit1: "#38bdf8", kit2: "#f8fafc", kitStripe: "#facc15", kitNum: "10", bg1: "#0369a1", bg2: "#062133",
+skin: "#e5b593", hair: "#3b2314", shirt: "#38bdf8", suit: "#f8fafc", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
 { id: "rcel_12", name: "C. Ronaldo", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#1d4ed8", kitStripe: "#facc15", kitNum: "7", bg1: "#78350f", bg2: "#1c0a02", skin: "
 #e3ae88", hair: "#1c1917", shirt: "#facc15", suit: "#1d4ed8", tie: "#facc15", acc: "stubble", hairStyle: "pompadour" },
 { id: "rcel_13", name: "K. Mbappe", cat: "Futbol", outfit: "jersey", kit1: "#f8fafc", kit2: "#1e293b", kitStripe: "#eab308", kitNum: "9", bg1: "#1e3a8a", bg2: "#070f26", skin: "
 #8d5524", hair: "#18181b", shirt: "#f8fafc", suit: "#1e293b", tie: "#eab308", acc: "stubble", hairStyle: "short" },
 { id: "rcel_14", name: "E. Haaland", cat: "Futbol", outfit: "jersey", kit1: "#38bdf8", kit2: "#f8fafc", kitStripe: "#38bdf8", kitNum: "9", bg1: "#0369a1", bg2: "#062133", skin: "
 #f5cdb4", hair: "#facc15", shirt: "#38bdf8", suit: "#f8fafc", tie: "#38bdf8", acc: "stubble", hairStyle: "long_heavy" },
-{ id: "rcel_15", name: "Lamine Yamal", cat: "Futbol", outfit: "jersey", kit1: "#1e3a8a", kit2: "#991b1b", kitStripe: "#facc15", kitNum: "19", bg1: "#1e3a8a", bg2: "#070f26", skin: "
-#9c6038", hair: "#facc15", shirt: "#1e3a8a", suit: "#991b1b", tie: "#facc15", acc: "stubble", hairStyle: "curly_long" },
-{ id: "rcel_16", name: "Neymar Jr.", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#15803d", kitStripe: "#1d4ed8", kitNum: "10", bg1: "#15803d", bg2: "#04210f", skin: "
-#b87a52", hair: "#18181b", shirt: "#facc15", suit: "#15803d", tie: "#eab308", acc: "goatee", hairStyle: "tousled" },
-{ id: "rcel_56", name: "V. Osimhen", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#dc2626", kitStripe: "#facc15", kitNum: "45", bg1: "#991b1b", bg2: "#451a03", skin: "
-#6f4224", hair: "#18181b", shirt: "#facc15", suit: "#dc2626", tie: "#facc15", acc: "beard_go", hairStyle: "tousled" },
-{ id: "rcel_57", name: "A. Batrakov", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#dc2626", kitStripe: "#facc15", kitNum: "83", bg1: "#991b1b", bg2: "#451a03", skin: "
-#f0c4a6", hair: "#facc15", shirt: "#facc15", suit: "#dc2626", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_15", name: "Lamine Yamal", cat: "Futbol", outfit: "jersey", kit1: "#1e3a8a", kit2: "#991b1b", kitStripe: "#facc15", kitNum: "19", bg1: "#1e3a8a", bg2: "#070f26",
+skin: "#9c6038", hair: "#facc15", shirt: "#1e3a8a", suit: "#991b1b", tie: "#facc15", acc: "stubble", hairStyle: "curly_long" },
+{ id: "rcel_16", name: "Neymar Jr.", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#15803d", kitStripe: "#1d4ed8", kitNum: "10", bg1: "#15803d", bg2: "#04210f",
+skin: "#b87a52", hair: "#18181b", shirt: "#facc15", suit: "#15803d", tie: "#eab308", acc: "goatee", hairStyle: "tousled" },
+{ id: "rcel_56", name: "V. Osimhen", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#dc2626", kitStripe: "#facc15", kitNum: "45", bg1: "#991b1b", bg2: "#451a03",
+skin: "#6f4224", hair: "#18181b", shirt: "#facc15", suit: "#dc2626", tie: "#facc15", acc: "beard_go", hairStyle: "tousled" },
+{ id: "rcel_57", name: "A. Batrakov", cat: "Futbol", outfit: "jersey", kit1: "#facc15", kit2: "#dc2626", kitStripe: "#facc15", kitNum: "83", bg1: "#991b1b", bg2: "#451a03",
+skin: "#f0c4a6", hair: "#facc15", shirt: "#facc15", suit: "#dc2626", tie: "#facc15", acc: "stubble", hairStyle: "short" },
 { id: "rcel_58", name: "D. Vlahovic", cat: "Futbol", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "9", bg1: "#27272a", bg2: "#09090b", skin: "
 #ecc09f", hair: "#2b1d14", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "medium" },
 { id: "rcel_59", name: "L. Trossard", cat: "Futbol", outfit: "jersey", kit1: "#18181b", kit2: "#f8fafc", kitStripe: "#f8fafc", kitNum: "19", bg1: "#27272a", bg2: "#09090b", skin: "
 #f2c8ad", hair: "#b45309", shirt: "#18181b", suit: "#f8fafc", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_60", name: "M. Greenwood", cat: "Futbol", outfit: "jersey", kit1: "#1e3a8a", kit2: "#facc15", kitStripe: "#facc15", kitNum: "10", bg1: "#1e3a8a", bg2: "#070f26", skin: "
-#8d5524", hair: "#18181b", shirt: "#1e3a8a", suit: "#facc15", tie: "#facc15", acc: "stubble", hairStyle: "curly_long" },
-{ id: "rcel_61", name: "M. Asensio", cat: "Futbol", outfit: "jersey", kit1: "#1e3a8a", kit2: "#facc15", kitStripe: "#facc15", kitNum: "11", bg1: "#1e3a8a", bg2: "#070f26", skin: "
-#e8b796", hair: "#2c1b10", shirt: "#1e3a8a", suit: "#facc15", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_77", name: "Muhammet Salah",cat: "Futbol", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "11", bg1: "#68132b", bg2: "#0f294a",
-skin: "#8d5524", hair: "#1c1917", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "curly_long" },
+{ id: "rcel_60", name: "M. Greenwood", cat: "Futbol", outfit: "jersey", kit1: "#1e3a8a", kit2: "#facc15", kitStripe: "#facc15", kitNum: "10", bg1: "#1e3a8a", bg2: "#070f26",
+skin: "#8d5524", hair: "#18181b", shirt: "#1e3a8a", suit: "#facc15", tie: "#facc15", acc: "stubble", hairStyle: "curly_long" },
+{ id: "rcel_61", name: "M. Asensio", cat: "Futbol", outfit: "jersey", kit1: "#1e3a8a", kit2: "#facc15", kitStripe: "#facc15", kitNum: "11", bg1: "#1e3a8a", bg2: "#070f26",
+skin: "#e8b796", hair: "#2c1b10", shirt: "#1e3a8a", suit: "#facc15", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_77", name: "Muhammet Salah",cat: "Futbol", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "11", bg1: "#68132b", bg2: "
+#0f294a", skin: "#8d5524", hair: "#1c1917", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "curly_long" },
 { id: "rcel_78", name: "Onana", cat: "Futbol", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "24", bg1: "#68132b", bg2: "#0f294a", skin: "
 #6f4224", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
 // TÜRK RAPÇİLER — Özel tarz sokak/sahne kombinleri (rapStyle)
-{ id: "rcel_17", name: "Ceza", cat: "Türk Rap", outfit: "rap", bg1: "#334155", bg2: "#090d16", skin: "#e2b08b", hair: "#18181b", shirt: "#f8fafc", suit: "#1e293b", tie: "#facc15",
-acc: "stubble", hairStyle: "short", rapStyle: "varsity" },
-{ id: "rcel_18", name: "Era7Capone", cat: "Türk Rap", outfit: "rap", bg1: "#27272a", bg2: "#09090b", skin: "#e5b696", hair: "#18181b", shirt: "#111827", suit: "#27272a", tie: "
-#e2e8f0", acc: "beard_go", hairStyle: "short", rapStyle: "designer_jacket" },
-{ id: "rcel_19", name: "Ezhel", cat: "Türk Rap", outfit: "rap", bg1: "#78350f", bg2: "#1c0a02", skin: "#e6b694", hair: "#3b2314", shirt: "#f8fafc", suit: "#b45309", tie: "#fef08a",
-acc: "beard_go", hairStyle: "tousled", rapStyle: "bomber" },
-{ id: "rcel_20", name: "Ati242", cat: "Türk Rap", outfit: "rap", bg1: "#1e3a8a", bg2: "#070f26", skin: "#ecc09d", hair: "#2b1d14", shirt: "#f8fafc", suit: "#1e3a8a", tie: "#38bdf8",
-acc: "stubble", hairStyle: "medium", rapStyle: "varsity" },
-{ id: "rcel_21", name: "Uzi EL-CHAVO", cat: "Türk Rap", outfit: "rap", bg1: "#4c1d95", bg2: "#14062b", skin: "#e7b796", hair: "#18181b", shirt: "#f8fafc", suit: "#6d28d9", tie: "
-#facc15", acc: "stubble", hairStyle: "tousled", rapStyle: "designer_jacket" },
-{ id: "rcel_22", name: "BLOK3", cat: "Türk Rap", outfit: "rap", bg1: "#831843", bg2: "#1f0712", skin: "#e4b28d", hair: "#18181b", shirt: "#f8fafc", suit: "#be123c", tie: "#facc15",
-acc: "stubble", hairStyle: "short", rapStyle: "bomber" },
+{ id: "rcel_17", name: "Ceza", cat: "Türk Rap", outfit: "rap", bg1: "#334155", bg2: "#090d16", skin: "#e2b08b", hair: "#18181b", shirt: "#f8fafc", suit: "#1e293b", tie: "
+#facc15", acc: "stubble", hairStyle: "short", rapStyle: "varsity" },
+{ id: "rcel_18", name: "Era7Capone", cat: "Türk Rap", outfit: "rap", bg1: "#27272a", bg2: "#09090b", skin: "#e5b696", hair: "#18181b", shirt: "#111827", suit: "#27272a",
+tie: "#e2e8f0", acc: "beard_go", hairStyle: "short", rapStyle: "designer_jacket" },
+{ id: "rcel_19", name: "Ezhel", cat: "Türk Rap", outfit: "rap", bg1: "#78350f", bg2: "#1c0a02", skin: "#e6b694", hair: "#3b2314", shirt: "#f8fafc", suit: "#b45309", tie: "
+#fef08a", acc: "beard_go", hairStyle: "tousled", rapStyle: "bomber" },
+{ id: "rcel_20", name: "Ati242", cat: "Türk Rap", outfit: "rap", bg1: "#1e3a8a", bg2: "#070f26", skin: "#ecc09d", hair: "#2b1d14", shirt: "#f8fafc", suit: "#1e3a8a", tie: "
+#38bdf8", acc: "stubble", hairStyle: "medium", rapStyle: "varsity" },
+{ id: "rcel_21", name: "Uzi EL-CHAVO", cat: "Türk Rap", outfit: "rap", bg1: "#4c1d95", bg2: "#14062b", skin: "#e7b796", hair: "#18181b", shirt: "#f8fafc", suit: "#6d28d9",
+tie: "#facc15", acc: "stubble", hairStyle: "tousled", rapStyle: "designer_jacket" },
+{ id: "rcel_22", name: "BLOK3", cat: "Türk Rap", outfit: "rap", bg1: "#831843", bg2: "#1f0712", skin: "#e4b28d", hair: "#18181b", shirt: "#f8fafc", suit: "#be123c", tie: "
+#facc15", acc: "stubble", hairStyle: "short", rapStyle: "bomber" },
 { id: "rcel_23", name: "Lvbel C5", cat: "Türk Rap", outfit: "rap", bg1: "#065f46", bg2: "#021c14", skin: "#e8b796", hair: "#18181b", shirt: "#f8fafc", suit: "#047857", tie: "
 #facc15", acc: "beard_go", hairStyle: "short", rapStyle: "varsity" },
-{ id: "rcel_24", name: "Motive", cat: "Türk Rap", outfit: "rap", bg1: "#312e81", bg2: "#090826", skin: "#ecc1a2", hair: "#261910", shirt: "#f8fafc", suit: "#4338ca", tie: "#38bdf8",
-acc: "stubble", hairStyle: "medium", rapStyle: "designer_jacket" },
-{ id: "rcel_37", name: "Kava", cat: "Türk Rap", outfit: "rap", bg1: "#431407", bg2: "#140502", skin: "#e5b390", hair: "#18181b", shirt: "#f8fafc", suit: "#c2410c", tie: "#facc15",
-acc: "beard_go", hairStyle: "tousled", rapStyle: "bomber" },
+{ id: "rcel_24", name: "Motive", cat: "Türk Rap", outfit: "rap", bg1: "#312e81", bg2: "#090826", skin: "#ecc1a2", hair: "#261910", shirt: "#f8fafc", suit: "#4338ca", tie: "
+#38bdf8", acc: "stubble", hairStyle: "medium", rapStyle: "designer_jacket" },
+{ id: "rcel_37", name: "Kava", cat: "Türk Rap", outfit: "rap", bg1: "#431407", bg2: "#140502", skin: "#e5b390", hair: "#18181b", shirt: "#f8fafc", suit: "#c2410c", tie: "
+#facc15", acc: "beard_go", hairStyle: "tousled", rapStyle: "bomber" },
 // TÜRK OYUNCULAR & DİZİ EFSANELERİ (Erkekler takım elbiseli)
 { id: "rcel_25", name: "Kemal Sunal", cat: "Türk Oyuncu", outfit: "casual_vest", bg1: "#374151", bg2: "#090d16", skin: "#efc4a4", hair: "#2c1e16", shirt: "#e2e8f0", suit: "
 #334155", tie: "#b45309", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_26", name: "Türkan Şoray", cat: "Türk Oyuncu", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f4cbb0", hair: "#18181b", shirt: "#fff1f2", suit: "#4c0519", tie: "
-#f43f5e", acc: "lip_red", hairStyle: "waves", dress: "#4c0519", dress2: "#f43f5e" },
-{ id: "rcel_27", name: "Kıvanç Tatlıtuğ.", cat: "Türk Oyuncu", outfit: "leather_jacket", bg1: "#1e293b", bg2: "#070b14", skin: "#f0c3a2", hair: "#eab308", shirt: "#18181b", suit: "
-#292524", tie: "#eab308", acc: "beard_go", hairStyle: "medium" },
-{ id: "rcel_28", name: "Çağatay Ulusoy", cat: "Türk Oyuncu", outfit: "denim_shirt", bg1: "#0f766e", bg2: "#041f1c", skin: "#e7b796", hair: "#3b2314", shirt: "#38bdf8", suit: "
-#1d4ed8", tie: "#f8fafc", acc: "beard_go", hairStyle: "tousled" },
-{ id: "rcel_29", name: "Demet Özdem.", cat: "Türk Oyuncu", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f1c4a4", hair: "#5c3a21", shirt: "#fdf2f8", suit: "#500724",
-tie: "#ec4899", acc: "earrings", hairStyle: "waves", dress: "#500724", dress2: "#ec4899" },
+{ id: "rcel_26", name: "Türkan Şoray", cat: "Türk Oyuncu", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f4cbb0", hair: "#18181b", shirt: "#fff1f2", suit: "
+#4c0519", tie: "#f43f5e", acc: "lip_red", hairStyle: "waves", dress: "#4c0519", dress2: "#f43f5e" },
+{ id: "rcel_27", name: "Kıvanç Tatlıtuğ.", cat: "Türk Oyuncu", outfit: "leather_jacket", bg1: "#1e293b", bg2: "#070b14", skin: "#f0c3a2", hair: "#eab308", shirt: "#18181b",
+suit: "#292524", tie: "#eab308", acc: "beard_go", hairStyle: "medium" },
+{ id: "rcel_28", name: "Çağatay Ulusoy", cat: "Türk Oyuncu", outfit: "denim_shirt", bg1: "#0f766e", bg2: "#041f1c", skin: "#e7b796", hair: "#3b2314", shirt: "#38bdf8",
+suit: "#1d4ed8", tie: "#f8fafc", acc: "beard_go", hairStyle: "tousled" },
+{ id: "rcel_29", name: "Demet Özdem.", cat: "Türk Oyuncu", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f1c4a4", hair: "#5c3a21", shirt: "#fdf2f8", suit: "
+#500724", tie: "#ec4899", acc: "earrings", hairStyle: "waves", dress: "#500724", dress2: "#ec4899" },
 { id: "rcel_30", name: "Haluk Bilgin.", cat: "Türk Oyuncu", outfit: "turtleneck", bg1: "#292524", bg2: "#0c0a09", skin: "#ecc09d", hair: "#cbd5e1", shirt: "#18181b", suit: "
 #27272a", tie: "#d97706", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_67", name: "Deniz Can Aktaş", cat: "Dizi Efsane", outfit: "leather_jacket", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#e7b796", hair: "#18181b", shirt: "#111827", suit: "
-#18181b", tie: "#dc2626", acc: "beard_go", hairStyle: "tousled" },
+{ id: "rcel_67", name: "Deniz Can Aktaş", cat: "Dizi Efsane", outfit: "leather_jacket", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#e7b796", hair: "#18181b", shirt: "#111827",
+suit: "#18181b", tie: "#dc2626", acc: "beard_go", hairStyle: "tousled" },
 // YABANCI OYUNCULAR (Erkekler takım elbiseli)
-{ id: "rcel_31", name: "Keanu Reeves", cat: "Yabancı Oyuncu", outfit: "turtleneck", bg1: "#1f2937", bg2: "#05070c", skin: "#e0ab86", hair: "#141414", shirt: "#09090b", suit: "
-#18181b", tie: "#94a3b8", acc: "beard_go", hairStyle: "medium_long" },
-{ id: "rcel_32", name: "Zendaya", cat: "Yabancı Oyuncu", outfit: "dress", bg1: "#831843", bg2: "#240513", skin: "#b57652", hair: "#3b2314", shirt: "#fdf2f8", suit: "#500724", tie: "
-#f472b6", acc: "hoops", hairStyle: "curly_long", dress: "#500724", dress2: "#f472b6" },
+{ id: "rcel_31", name: "Keanu Reeves", cat: "Yabancı Oyuncu", outfit: "turtleneck", bg1: "#1f2937", bg2: "#05070c", skin: "#e0ab86", hair: "#141414", shirt: "#09090b",
+suit: "#18181b", tie: "#94a3b8", acc: "beard_go", hairStyle: "medium_long" },
+{ id: "rcel_32", name: "Zendaya", cat: "Yabancı Oyuncu", outfit: "dress", bg1: "#831843", bg2: "#240513", skin: "#b57652", hair: "#3b2314", shirt: "#fdf2f8", suit: "
+#500724", tie: "#f472b6", acc: "hoops", hairStyle: "curly_long", dress: "#500724", dress2: "#f472b6" },
 { id: "rcel_33", name: "L. DiCaprio", cat: "Yabancı Oyuncu", outfit: "casual_vest", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f3c7a9", hair: "#ca8a04", shirt: "#f8fafc", suit: "
 #334155", tie: "#38bdf8", acc: "stubble", hairStyle: "medium" },
-{ id: "rcel_34", name: "Scarlett J.", cat: "Yabancı Oyuncu", outfit: "dress", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#f7d4be", hair: "#eab308", shirt: "#fff1f2", suit: "#450a0a", tie: "
-#ef4444", acc: "lip_red", hairStyle: "waves", dress: "#450a0a", dress2: "#ef4444" },
-{ id: "rcel_35", name: "Cillian Murp.", cat: "Yabancı Oyuncu", outfit: "denim_shirt", bg1: "#27272a", bg2: "#09090b", skin: "#f2cbb2", hair: "#292524", shirt: "#e2e8f0", suit: "
-#334155", tie: "#cbd5e1", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_36", name: "Margot Robb.", cat: "Yabancı Oyuncu", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f8d6c2", hair: "#facc15", shirt: "#fdf2f8", suit: "#831843",
-tie: "#f9a8d4", acc: "earrings", hairStyle: "long", dress: "#831843", dress2: "#f9a8d4" },
+{ id: "rcel_34", name: "Scarlett J.", cat: "Yabancı Oyuncu", outfit: "dress", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#f7d4be", hair: "#eab308", shirt: "#fff1f2", suit: "
+#450a0a", tie: "#ef4444", acc: "lip_red", hairStyle: "waves", dress: "#450a0a", dress2: "#ef4444" },
+{ id: "rcel_35", name: "Cillian Murp.", cat: "Yabancı Oyuncu", outfit: "denim_shirt", bg1: "#27272a", bg2: "#09090b", skin: "#f2cbb2", hair: "#292524", shirt: "#e2e8f0",
+suit: "#334155", tie: "#cbd5e1", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_36", name: "Margot Robb.", cat: "Yabancı Oyuncu", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f8d6c2", hair: "#facc15", shirt: "#fdf2f8", suit: "
+#831843", tie: "#f9a8d4", acc: "earrings", hairStyle: "long", dress: "#831843", dress2: "#f9a8d4" },
 // KADIN KARAKTERLER
-{ id: "rcel_42", name: "Ebru Gündeş", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f5cfba", hair: "#3b2314", shirt: "#faf5ff", suit: "#3b0764", tie: "
-#c084fc", acc: "pearls", hairStyle: "waves", dress: "#3b0764", dress2: "#c084fc" },
-{ id: "rcel_38", name: "Sezen Aksu", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f3c9ae", hair: "#3b2314", shirt: "#fff1f2", suit: "#881337", tie: "
-#fb7185", acc: "earrings", hairStyle: "waves", dress: "#881337", dress2: "#fb7185" },
-{ id: "rcel_39", name: "Marie Curie", cat: "Kadın İkon", outfit: "dress", bg1: "#312e81", bg2: "#090826", skin: "#f5d0b8", hair: "#475569", shirt: "#eef2ff", suit: "#1e1b4b", tie: "
-#818cf8", acc: "pearls", hairStyle: "sleek_bob", dress: "#1e1b4b", dress2: "#818cf8" },
-{ id: "rcel_40", name: "Billie Eilish", cat: "Kadın İkon", outfit: "dress", bg1: "#065f46", bg2: "#021c14", skin: "#f4cbb2", hair: "#18181b", shirt: "#18181b", suit: "#064e3b", tie: "
-#34d399", acc: "hoops", hairStyle: "long", dress: "#064e3b", dress2: "#34d399" },
-{ id: "rcel_41", name: "Hülya Koçyiğ.", cat: "Kadın İkon", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f2c6a9", hair: "#2b1d14", shirt: "#fff1f2", suit: "#4c0519", tie: "
-#f43f5e", acc: "lip_red", hairStyle: "medium", dress: "#4c0519", dress2: "#f43f5e" },
-{ id: "rcel_43", name: "Taylor Swift", cat: "Kadın İkon", outfit: "dress", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f7d5c0", hair: "#eab308", shirt: "#f0f9ff", suit: "#172554", tie: "
-#38bdf8", acc: "lip_red", hairStyle: "bangs", dress: "#172554", dress2: "#38bdf8" },
-{ id: "rcel_68", name: "Şebnem Ferah", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f4cbb2", hair: "#18181b", shirt: "#f8fafc", suit: "#2e1065", tie: "
-#a855f7", acc: "earrings", hairStyle: "waves", dress: "#2e1065", dress2: "#a855f7" },
-{ id: "rcel_69", name: "Dua Lipa", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#e8b694", hair: "#18181b", shirt: "#fdf2f8", suit: "#831843", tie: "
-#ec4899", acc: "hoops", hairStyle: "long", dress: "#831843", dress2: "#ec4899" },
-{ id: "rcel_70", name: "Rosalind Fra.", cat: "Kadın İkon", outfit: "dress", bg1: "#0f766e", bg2: "#041f1c", skin: "#f3c9ae", hair: "#3b2314", shirt: "#f0fdfa", suit: "#134e4a", tie: "
-#14b8a6", acc: "pearls", hairStyle: "sleek_bob", dress: "#134e4a", dress2: "#14b8a6" },
+{ id: "rcel_42", name: "Ebru Gündeş", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f5cfba", hair: "#3b2314", shirt: "#faf5ff", suit: "#3b0764",
+tie: "#c084fc", acc: "pearls", hairStyle: "waves", dress: "#3b0764", dress2: "#c084fc" },
+{ id: "rcel_38", name: "Sezen Aksu", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f3c9ae", hair: "#3b2314", shirt: "#fff1f2", suit: "#881337",
+tie: "#fb7185", acc: "earrings", hairStyle: "waves", dress: "#881337", dress2: "#fb7185" },
+{ id: "rcel_39", name: "Marie Curie", cat: "Kadın İkon", outfit: "dress", bg1: "#312e81", bg2: "#090826", skin: "#f5d0b8", hair: "#475569", shirt: "#eef2ff", suit: "#1e1b4b",
+tie: "#818cf8", acc: "pearls", hairStyle: "sleek_bob", dress: "#1e1b4b", dress2: "#818cf8" },
+{ id: "rcel_40", name: "Billie Eilish", cat: "Kadın İkon", outfit: "dress", bg1: "#065f46", bg2: "#021c14", skin: "#f4cbb2", hair: "#18181b", shirt: "#18181b", suit: "#064e3b",
+tie: "#34d399", acc: "hoops", hairStyle: "long", dress: "#064e3b", dress2: "#34d399" },
+{ id: "rcel_41", name: "Hülya Koçyiğ.", cat: "Kadın İkon", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f2c6a9", hair: "#2b1d14", shirt: "#fff1f2", suit: "
+#4c0519", tie: "#f43f5e", acc: "lip_red", hairStyle: "medium", dress: "#4c0519", dress2: "#f43f5e" },
+{ id: "rcel_43", name: "Taylor Swift", cat: "Kadın İkon", outfit: "dress", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f7d5c0", hair: "#eab308", shirt: "#f0f9ff", suit: "#172554",
+tie: "#38bdf8", acc: "lip_red", hairStyle: "bangs", dress: "#172554", dress2: "#38bdf8" },
+{ id: "rcel_68", name: "Şebnem Ferah", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f4cbb2", hair: "#18181b", shirt: "#f8fafc", suit: "
+#2e1065", tie: "#a855f7", acc: "earrings", hairStyle: "waves", dress: "#2e1065", dress2: "#a855f7" },
+{ id: "rcel_69", name: "Dua Lipa", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#e8b694", hair: "#18181b", shirt: "#fdf2f8", suit: "#831843",
+tie: "#ec4899", acc: "hoops", hairStyle: "long", dress: "#831843", dress2: "#ec4899" },
+{ id: "rcel_70", name: "Rosalind Fra.", cat: "Kadın İkon", outfit: "dress", bg1: "#0f766e", bg2: "#041f1c", skin: "#f3c9ae", hair: "#3b2314", shirt: "#f0fdfa", suit: "#134e4a",
+tie: "#14b8a6", acc: "pearls", hairStyle: "sleek_bob", dress: "#134e4a", dress2: "#14b8a6" },
 // SÜPER KAHRAMANLAR & AVENGERS: DOOMSDAY KADROSU (Düzeltilmiş kostümler + Thor çekiç + Hulk dev + Spider-Man ağ + Dr. Doom + Doomsday karakterleri)
 { id: "rcel_44", name: "Spider-Man", cat: "Kahraman", outfit: "costume", heroKind: "spiderman", bg1: "#991b1b", bg2: "#1e3a8a", skin: "#dc2626", hair: "#1d4ed8", shirt: "
 #1d4ed8", suit: "#dc2626", tie: "#111827", acc: "visor", hairStyle: "short", costume: "#dc2626", costume2: "#1d4ed8", emblem: "#111827" },
-{ id: "rcel_45", name: "Batman", cat: "Kahraman", outfit: "costume", heroKind: "batman", bg1: "#18181b", bg2: "#050507", skin: "#475569", hair: "#09090b", shirt: "#1e293b",
-suit: "#0f172a", tie: "#facc15", acc: "visor", hairStyle: "pompadour", costume: "#0f172a", costume2: "#334155", emblem: "#facc15" },
-{ id: "rcel_46", name: "Wonder Woman", cat: "Kahraman", outfit: "costume", heroKind: "wonderwoman", bg1: "#7f1d1d", bg2: "#1e1b4b", skin: "#f1c4a5", hair: "#18181b", shirt: "
-#facc15", suit: "#b91c1c", tie: "#facc15", acc: "headband", hairStyle: "long", costume: "#b91c1c", costume2: "#facc15", emblem: "#facc15" },
-{ id: "rcel_47", name: "Iron Man", cat: "Kahraman", outfit: "costume", heroKind: "ironman", bg1: "#991b1b", bg2: "#451a03", skin: "#dc2626", hair: "#facc15", shirt: "#facc15",
-suit: "#b91c1c", tie: "#38bdf8", acc: "visor", hairStyle: "short", costume: "#b91c1c", costume2: "#eab308", emblem: "#38bdf8" },
+{ id: "rcel_45", name: "Batman", cat: "Kahraman", outfit: "costume", heroKind: "batman", bg1: "#18181b", bg2: "#050507", skin: "#475569", hair: "#09090b", shirt: "
+#1e293b", suit: "#0f172a", tie: "#facc15", acc: "visor", hairStyle: "pompadour", costume: "#0f172a", costume2: "#334155", emblem: "#facc15" },
+{ id: "rcel_46", name: "Wonder Woman", cat: "Kahraman", outfit: "costume", heroKind: "wonderwoman", bg1: "#7f1d1d", bg2: "#1e1b4b", skin: "#f1c4a5", hair: "
+#18181b", shirt: "#facc15", suit: "#b91c1c", tie: "#facc15", acc: "headband", hairStyle: "long", costume: "#b91c1c", costume2: "#facc15", emblem: "#facc15" },
+{ id: "rcel_47", name: "Iron Man", cat: "Kahraman", outfit: "costume", heroKind: "ironman", bg1: "#991b1b", bg2: "#451a03", skin: "#dc2626", hair: "#facc15", shirt: "
+#facc15", suit: "#b91c1c", tie: "#38bdf8", acc: "visor", hairStyle: "short", costume: "#b91c1c", costume2: "#eab308", emblem: "#38bdf8" },
 { id: "rcel_48", name: "Superman", cat: "Kahraman", outfit: "costume", heroKind: "superman", bg1: "#1d4ed8", bg2: "#071330", skin: "#f2c7aa", hair: "#18181b", shirt: "
 #dc2626", suit: "#2563eb", tie: "#facc15", acc: "stubble", hairStyle: "pompadour", costume: "#2563eb", costume2: "#dc2626", emblem: "#facc15" },
 { id: "rcel_49", name: "Captain Marv.", cat: "Kahraman", outfit: "costume", heroKind: "capmarvel", bg1: "#991b1b", bg2: "#1e3a8a", skin: "#f5cdb4", hair: "#facc15", shirt: "
 #facc15", suit: "#1d4ed8", tie: "#dc2626", acc: "headband", hairStyle: "medium", costume: "#1d4ed8", costume2: "#facc15", emblem: "#dc2626" },
-{ id: "rcel_71", name: "Thor", cat: "Kahraman", outfit: "costume", heroKind: "thor", bg1: "#1e3a8a", bg2: "#090d16", skin: "#f5cdb4", hair: "#facc15", shirt: "#94a3b8", suit: "
-#1e293b", tie: "#38bdf8", acc: "beard_go", hairStyle: "long_heavy", costume: "#1e293b", costume2: "#94a3b8", emblem: "#38bdf8" },
-{ id: "rcel_72", name: "Hulk", cat: "Kahraman", outfit: "costume", heroKind: "hulk", bg1: "#14532d", bg2: "#052e16", skin: "#22c55e", hair: "#15803d", shirt: "#9333ea", suit: "
-#6b21a8", tie: "#4ade80", acc: "stubble", hairStyle: "tousled", costume: "#6b21a8", costume2: "#9333ea", emblem: "#4ade80" },
-{ id: "rcel_73", name: "Black Panther", cat: "Kahraman", outfit: "costume", heroKind: "blackpanther", bg1: "#312e81", bg2: "#09090b", skin: "#1e1b4b", hair: "#09090b", shirt: "
-#312e81", suit: "#09090b", tie: "#c084fc", acc: "visor", hairStyle: "short", costume: "#09090b", costume2: "#4c1d95", emblem: "#c084fc" },
+{ id: "rcel_71", name: "Thor", cat: "Kahraman", outfit: "costume", heroKind: "thor", bg1: "#1e3a8a", bg2: "#090d16", skin: "#f5cdb4", hair: "#facc15", shirt: "#94a3b8",
+suit: "#1e293b", tie: "#38bdf8", acc: "beard_go", hairStyle: "long_heavy", costume: "#1e293b", costume2: "#94a3b8", emblem: "#38bdf8" },
+{ id: "rcel_72", name: "Hulk", cat: "Kahraman", outfit: "costume", heroKind: "hulk", bg1: "#14532d", bg2: "#052e16", skin: "#22c55e", hair: "#15803d", shirt: "#9333ea",
+suit: "#6b21a8", tie: "#4ade80", acc: "stubble", hairStyle: "tousled", costume: "#6b21a8", costume2: "#9333ea", emblem: "#4ade80" },
+{ id: "rcel_73", name: "Black Panther", cat: "Kahraman", outfit: "costume", heroKind: "blackpanther", bg1: "#312e81", bg2: "#09090b", skin: "#1e1b4b", hair: "#09090b",
+shirt: "#312e81", suit: "#09090b", tie: "#c084fc", acc: "visor", hairStyle: "short", costume: "#09090b", costume2: "#4c1d95", emblem: "#c084fc" },
 { id: "rcel_74", name: "Doctor Strange", cat: "Kahraman", outfit: "costume", heroKind: "strange", bg1: "#7c2d12", bg2: "#1e1b4b", skin: "#ecc09f", hair: "#334155", shirt: "
 #f8fafc", suit: "#1e3a8a", tie: "#f59e0b", acc: "beard_go", hairStyle: "medium", costume: "#991b1b", costume2: "#1e3a8a", emblem: "#f59e0b" },
 { id: "rcel_75", name: "Scarlet Witch", cat: "Kahraman", outfit: "costume", heroKind: "scarlet", bg1: "#881337", bg2: "#24030d", skin: "#f3c9ae", hair: "#991b1b", shirt: "
 #18181b", suit: "#991b1b", tie: "#fb7185", acc: "headband", hairStyle: "waves", costume: "#991b1b", costume2: "#18181b", emblem: "#fb7185" },
-{ id: "rcel_76", name: "The Flash", cat: "Kahraman", outfit: "costume", heroKind: "flash", bg1: "#991b1b", bg2: "#451a03", skin: "#f0c3a2", hair: "#ca8a04", shirt: "#facc15", suit: "
-#dc2626", tie: "#facc15", acc: "visor", hairStyle: "short", costume: "#dc2626", costume2: "#facc15", emblem: "#facc15" },
+{ id: "rcel_76", name: "The Flash", cat: "Kahraman", outfit: "costume", heroKind: "flash", bg1: "#991b1b", bg2: "#451a03", skin: "#f0c3a2", hair: "#ca8a04", shirt: "
+#facc15", suit: "#dc2626", tie: "#facc15", acc: "visor", hairStyle: "short", costume: "#dc2626", costume2: "#facc15", emblem: "#facc15" },
 // AVENGERS: DOOMSDAY KADROSU & DR. DOOM
 { id: "rcel_79", name: "Doctor Doom", cat: "Doomsday", outfit: "costume", heroKind: "doom", bg1: "#064e3b", bg2: "#041610", skin: "#94a3b8", hair: "#166534", shirt: "
 #14532d", suit: "#166534", tie: "#cbd5e1", acc: "visor", hairStyle: "short", costume: "#166534", costume2: "#475569", emblem: "#e2e8f0" },
-{ id: "rcel_80", name: "Captain America", cat: "Doomsday", outfit: "costume", heroKind: "capamerica", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f2c7aa", hair: "#eab308", shirt: "
-#f8fafc", suit: "#1d4ed8", tie: "#dc2626", acc: "stubble", hairStyle: "short", costume: "#1d4ed8", costume2: "#dc2626", emblem: "#f8fafc" },
-{ id: "rcel_81", name: "Mister Fantastic", cat: "Doomsday", outfit: "costume", heroKind: "fantastic", bg1: "#1e40af", bg2: "#060e26", skin: "#f0c3a2", hair: "#475569", shirt: "
-#1d4ed8", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "medium", costume: "#1d4ed8", costume2: "#f8fafc", emblem: "#38bdf8" },
-{ id: "rcel_82", name: "Invisible Woman", cat: "Doomsday", outfit: "costume", heroKind: "fantastic", bg1: "#0369a1", bg2: "#062133", skin: "#f6d2bc", hair: "#facc15", shirt: "
-#1d4ed8", suit: "#1e3a8a", tie: "#38bdf8", acc: "earrings", hairStyle: "waves", costume: "#1d4ed8", costume2: "#38bdf8", emblem: "#38bdf8" },
-{ id: "rcel_83", name: "Human Torch", cat: "Doomsday", outfit: "costume", heroKind: "torch", bg1: "#9a3412", bg2: "#290902", skin: "#f3c7a9", hair: "#f97316", shirt: "#dc2626",
-suit: "#ea580c", tie: "#facc15", acc: "stubble", hairStyle: "tousled", costume: "#dc2626", costume2: "#facc15", emblem: "#facc15" },
-{ id: "rcel_84", name: "The Thing", cat: "Doomsday", outfit: "costume", heroKind: "thing", bg1: "#7c2d12", bg2: "#1c0a02", skin: "#ea580c", hair: "#9a3412", shirt: "#1d4ed8",
-suit: "#ea580c", tie: "#38bdf8", acc: "stubble", hairStyle: "short", costume: "#ea580c", costume2: "#1d4ed8", emblem: "#38bdf8" },
+{ id: "rcel_80", name: "Captain America", cat: "Doomsday", outfit: "costume", heroKind: "capamerica", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f2c7aa", hair: "#eab308",
+shirt: "#f8fafc", suit: "#1d4ed8", tie: "#dc2626", acc: "stubble", hairStyle: "short", costume: "#1d4ed8", costume2: "#dc2626", emblem: "#f8fafc" },
+{ id: "rcel_81", name: "Mister Fantastic", cat: "Doomsday", outfit: "costume", heroKind: "fantastic", bg1: "#1e40af", bg2: "#060e26", skin: "#f0c3a2", hair: "#475569",
+shirt: "#1d4ed8", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "medium", costume: "#1d4ed8", costume2: "#f8fafc", emblem: "#38bdf8" },
+{ id: "rcel_82", name: "Invisible Woman", cat: "Doomsday", outfit: "costume", heroKind: "fantastic", bg1: "#0369a1", bg2: "#062133", skin: "#f6d2bc", hair: "#facc15",
+shirt: "#1d4ed8", suit: "#1e3a8a", tie: "#38bdf8", acc: "earrings", hairStyle: "waves", costume: "#1d4ed8", costume2: "#38bdf8", emblem: "#38bdf8" },
+{ id: "rcel_83", name: "Human Torch", cat: "Doomsday", outfit: "costume", heroKind: "torch", bg1: "#9a3412", bg2: "#290902", skin: "#f3c7a9", hair: "#f97316", shirt: "
+#dc2626", suit: "#ea580c", tie: "#facc15", acc: "stubble", hairStyle: "tousled", costume: "#dc2626", costume2: "#facc15", emblem: "#facc15" },
+{ id: "rcel_84", name: "The Thing", cat: "Doomsday", outfit: "costume", heroKind: "thing", bg1: "#7c2d12", bg2: "#1c0a02", skin: "#ea580c", hair: "#9a3412", shirt: "
+#1d4ed8", suit: "#ea580c", tie: "#38bdf8", acc: "stubble", hairStyle: "short", costume: "#ea580c", costume2: "#1d4ed8", emblem: "#38bdf8" },
 { id: "rcel_85", name: "Loki", cat: "Doomsday", outfit: "costume", heroKind: "loki", bg1: "#065f46", bg2: "#021c14", skin: "#f2c7aa", hair: "#18181b", shirt: "#facc15", suit: "
 #065f46", tie: "#eab308", acc: "stubble", hairStyle: "medium", costume: "#065f46", costume2: "#eab308", emblem: "#facc15" },
 { id: "rcel_86", name: "Shuri", cat: "Doomsday", outfit: "costume", heroKind: "blackpanther", bg1: "#4c1d95", bg2: "#14062b", skin: "#8d5524", hair: "#18181b", shirt: "
 #4c1d95", suit: "#1e1b4b", tie: "#c084fc", acc: "visor", hairStyle: "curly_long", costume: "#1e1b4b", costume2: "#7e22ce", emblem: "#c084fc" },
 { id: "rcel_87", name: "Bucky Barnes", cat: "Doomsday", outfit: "costume", heroKind: "bucky", bg1: "#334155", bg2: "#090d16", skin: "#f0c3a2", hair: "#3b2314", shirt: "
 #1e293b", suit: "#111827", tie: "#94a3b8", acc: "stubble", hairStyle: "medium_long", costume: "#1e293b", costume2: "#cbd5e1", emblem: "#ef4444" },
-{ id: "rcel_88", name: "Namor", cat: "Doomsday", outfit: "costume", heroKind: "namor", bg1: "#0f766e", bg2: "#041f1c", skin: "#b87a52", hair: "#18181b", shirt: "#15803d", suit: "
-#065f46", tie: "#facc15", acc: "beard_go", hairStyle: "medium", costume: "#065f46", costume2: "#facc15", emblem: "#facc15" },
-{ id: "rcel_89", name: "Gambit", cat: "Doomsday", outfit: "costume", heroKind: "gambit", bg1: "#581c87", bg2: "#160626", skin: "#e8b796", hair: "#6d3b24", shirt: "#ec4899",
-suit: "#4c1d95", tie: "#f472b6", acc: "stubble", hairStyle: "medium", costume: "#4c1d95", costume2: "#ec4899", emblem: "#f472b6" },
-{ id: "rcel_90", name: "Magneto", cat: "Doomsday", outfit: "costume", heroKind: "magneto", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#ecc09f", hair: "#e2e8f0", shirt: "#7f1d1d",
-suit: "#991b1b", tie: "#c084fc", acc: "beard_go", hairStyle: "medium", costume: "#991b1b", costume2: "#7e22ce", emblem: "#c084fc" },
+{ id: "rcel_88", name: "Namor", cat: "Doomsday", outfit: "costume", heroKind: "namor", bg1: "#0f766e", bg2: "#041f1c", skin: "#b87a52", hair: "#18181b", shirt: "
+#15803d", suit: "#065f46", tie: "#facc15", acc: "beard_go", hairStyle: "medium", costume: "#065f46", costume2: "#facc15", emblem: "#facc15" },
+{ id: "rcel_89", name: "Gambit", cat: "Doomsday", outfit: "costume", heroKind: "gambit", bg1: "#581c87", bg2: "#160626", skin: "#e8b796", hair: "#6d3b24", shirt: "
+#ec4899", suit: "#4c1d95", tie: "#f472b6", acc: "stubble", hairStyle: "medium", costume: "#4c1d95", costume2: "#ec4899", emblem: "#f472b6" },
+{ id: "rcel_90", name: "Magneto", cat: "Doomsday", outfit: "costume", heroKind: "magneto", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#ecc09f", hair: "#e2e8f0", shirt: "
+#7f1d1d", suit: "#991b1b", tie: "#c084fc", acc: "beard_go", hairStyle: "medium", costume: "#991b1b", costume2: "#7e22ce", emblem: "#c084fc" },
 // BİLİM İNSANLARI (Takım elbiseli)
-{ id: "rcel_50", name: "Nikola Tesla", cat: "Bilim", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f0c5a8", hair: "#334155", shirt: "#f8fafc", suit: "#1e293b", tie: "#38bdf8",
-acc: "mustache", hairStyle: "medium" },
-{ id: "rcel_51", name: "A. Einstein", cat: "Bilim", outfit: "suit", bg1: "#334155", bg2: "#090d16", skin: "#efc4a6", hair: "#e2e8f0", shirt: "#f1f5f9", suit: "#334155", tie: "#94a3b8",
-acc: "mustache", hairStyle: "tousled" },
+{ id: "rcel_50", name: "Nikola Tesla", cat: "Bilim", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f0c5a8", hair: "#334155", shirt: "#f8fafc", suit: "#1e293b", tie: "
+#38bdf8", acc: "mustache", hairStyle: "medium" },
+{ id: "rcel_51", name: "A. Einstein", cat: "Bilim", outfit: "suit", bg1: "#334155", bg2: "#090d16", skin: "#efc4a6", hair: "#e2e8f0", shirt: "#f1f5f9", suit: "#334155", tie: "
+#94a3b8", acc: "mustache", hairStyle: "tousled" },
 { id: "rcel_52", name: "Isaac Newton", cat: "Bilim", outfit: "suit", bg1: "#0f766e", bg2: "#041f1c", skin: "#f1c6aa", hair: "#94a3b8", shirt: "#f8fafc", suit: "#134e4a", tie: "
 #2dd4bf", acc: "stubble", hairStyle: "long_heavy" },
-{ id: "rcel_53", name: "Galileo G.", cat: "Bilim", outfit: "suit", bg1: "#78350f", bg2: "#1c0a02", skin: "#ecc09f", hair: "#94a3b8", shirt: "#fef3c7", suit: "#451a03", tie: "#d97706",
-acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_53", name: "Galileo G.", cat: "Bilim", outfit: "suit", bg1: "#78350f", bg2: "#1c0a02", skin: "#ecc09f", hair: "#94a3b8", shirt: "#fef3c7", suit: "#451a03", tie: "
+#d97706", acc: "beard_go", hairStyle: "short" },
 { id: "rcel_54", name: "Charles Darw.", cat: "Bilim", outfit: "suit", bg1: "#3f6212", bg2: "#111c04", skin: "#ecc09e", hair: "#cbd5e1", shirt: "#f7fee7", suit: "#1a2e05", tie: "
 #84cc16", acc: "beard_go", hairStyle: "medium" },
-{ id: "rcel_55", name: "İbn-i Sina", cat: "Bilim", outfit: "suit", bg1: "#0369a1", bg2: "#062133", skin: "#e4b28e", hair: "#e2e8f0", shirt: "#f0f9ff", suit: "#0c4a6e", tie: "#38bdf8",
-acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_55", name: "İbn-i Sina", cat: "Bilim", outfit: "suit", bg1: "#0369a1", bg2: "#062133", skin: "#e4b28e", hair: "#e2e8f0", shirt: "#f0f9ff", suit: "#0c4a6e", tie: "
+#38bdf8", acc: "beard_go", hairStyle: "short" },
 // 4 BÜYÜK İLK 11 KADROLARI (Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor)
-{ id: "rcel_91", name: "Uğurcan Çakır", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "1", bg1: "#7f1d1d", bg2: "#1c0a02",
-skin: "#e8b796", hair: "#2b1d14", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_92", name: "Roland Sallai", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "22", bg1: "#7f1d1d", bg2: "#1c0a02",
-skin: "#ecc09d", hair: "#ca8a04", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "medium" },
-{ id: "rcel_93", name: "Mario Lemina", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "99", bg1: "#7f1d1d", bg2: "#1c0a02",
-skin: "#7c4a27", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_94", name: "Ismail Jakobs", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "4", bg1: "#7f1d1d", bg2: "#1c0a02", skin: "
-#6f4224", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "tousled" },
-{ id: "rcel_95", name: "Eren Elmalı", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "17", bg1: "#7f1d1d", bg2: "#1c0a02", skin: "
-#e6b694", hair: "#24170e", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_96", name: "Gabriel Sara", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "20", bg1: "#7f1d1d", bg2: "#1c0a02",
-skin: "#b87a52", hair: "#1c1917", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_97", name: "Lucas Torreira", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "34", bg1: "#7f1d1d", bg2: "#1c0a02",
-skin: "#e5b390", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_98", name: "Yunus Akgün", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "11", bg1: "#7f1d1d", bg2: "#1c0a02",
-skin: "#e9b997", hair: "#2b1d14", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_91", name: "Uğurcan Çakır", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "1", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#e8b796", hair: "#2b1d14", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_92", name: "Roland Sallai", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "22", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#ecc09d", hair: "#ca8a04", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "medium" },
+{ id: "rcel_93", name: "Mario Lemina", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "99", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#7c4a27", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_94", name: "Ismail Jakobs", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "4", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#6f4224", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "tousled" },
+{ id: "rcel_95", name: "Eren Elmalı", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "17", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#e6b694", hair: "#24170e", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_96", name: "Gabriel Sara", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "20", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#b87a52", hair: "#1c1917", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_97", name: "Lucas Torreira", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "34", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#e5b390", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_98", name: "Yunus Akgün", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "11", bg1: "#7f1d1d", bg2: "
+#1c0a02", skin: "#e9b997", hair: "#2b1d14", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "short" },
 { id: "rcel_99", name: "Barış Alper Yılmaz",cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "53", bg1: "#7f1d1d", bg2: "
 #1c0a02", skin: "#e7b796", hair: "#18181b", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_100",name: "Deniz Gül", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "9", bg1: "#7f1d1d", bg2: "#1c0a02", skin: "
-#ecc09d", hair: "#3b2314", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "medium" },
-{ id: "rcel_101",name: "Ederson", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "31", bg1: "#1e3a8a", bg2: "#172554", skin: "
-#ecc09d", hair: "#2b1d14", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_102",name: "Semedo", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "2", bg1: "#1e3a8a", bg2: "#172554", skin: "
-#8d5524", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_103",name: "Milan Škriniar", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "37", bg1: "#1e3a8a", bg2: "#172554",
-skin: "#f0c3a2", hair: "#3b2314", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_104",name: "Nathan Aké", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "6", bg1: "#1e3a8a", bg2: "#172554", skin: "
-#9c6038", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "tousled" },
-{ id: "rcel_105",name: "Archie Brown", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "14", bg1: "#1e3a8a", bg2: "#172554",
-skin: "#7c4a27", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_106",name: "N'Golo Kanté", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "7", bg1: "#1e3a8a", bg2: "#172554",
-skin: "#6f4224", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_100",name: "Deniz Gül", cat: "Galatasaray", outfit: "jersey", kit1: "#dc2626", kit2: "#f59e0b", kitStripe: "#facc15", kitNum: "9", bg1: "#7f1d1d", bg2: "#1c0a02",
+skin: "#ecc09d", hair: "#3b2314", shirt: "#dc2626", suit: "#f59e0b", tie: "#facc15", acc: "stubble", hairStyle: "medium" },
+{ id: "rcel_101",name: "Ederson", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "31", bg1: "#1e3a8a", bg2: "#172554",
+skin: "#ecc09d", hair: "#2b1d14", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_102",name: "Semedo", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "2", bg1: "#1e3a8a", bg2: "#172554",
+skin: "#8d5524", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_103",name: "Milan Škriniar", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "37", bg1: "#1e3a8a", bg2: "
+#172554", skin: "#f0c3a2", hair: "#3b2314", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_104",name: "Nathan Aké", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "6", bg1: "#1e3a8a", bg2: "
+#172554", skin: "#9c6038", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "tousled" },
+{ id: "rcel_105",name: "Archie Brown", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "14", bg1: "#1e3a8a", bg2: "
+#172554", skin: "#7c4a27", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_106",name: "N'Golo Kanté", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "7", bg1: "#1e3a8a", bg2: "
+#172554", skin: "#6f4224", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
 { id: "rcel_107",name: "Mattéo Guendouzi", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "8", bg1: "#1e3a8a", bg2: "
 #172554", skin: "#e8b796", hair: "#3b2314", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "curly_long" },
 { id: "rcel_108",name: "İrfan Can Kahveci", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "17", bg1: "#1e3a8a", bg2: "
 #172554", skin: "#e7b796", hair: "#18181b", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_109",name: "Oğuz Aydın", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "23", bg1: "#1e3a8a", bg2: "#172554",
-skin: "#ecc09d", hair: "#24170e", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_110",name: "Vedat Muriqi", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "9", bg1: "#1e3a8a", bg2: "#172554",
-skin: "#e4b28d", hair: "#1c1917", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_111",name: "Alexander Nübel", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "1", bg1: "#27272a", bg2: "#09090b", skin: "
-#f2c7aa", hair: "#eab308", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "medium" },
-{ id: "rcel_112",name: "Amir Murillo", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "2", bg1: "#27272a", bg2: "#09090b", skin: "
-#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_113",name: "Tiago Djaló", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "3", bg1: "#27272a", bg2: "#09090b", skin: "
-#8d5524", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_114",name: "Yasin Özcan", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "5", bg1: "#27272a", bg2: "#09090b", skin: "
-#ecc09d", hair: "#2b1d14", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_115",name: "Kassoum Ouattara", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "14", bg1: "#27272a", bg2: "#09090b",
-skin: "#6f4224", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_116",name: "Salih Özcan", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "6", bg1: "#27272a", bg2: "#09090b", skin: "
-#e8b796", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_117",name: "Václav Černý", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "11", bg1: "#27272a", bg2: "#09090b", skin: "
-#f2c8ad", hair: "#ca8a04", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "medium" },
-{ id: "rcel_118",name: "Orkun Kökçü", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "10", bg1: "#27272a", bg2: "#09090b", skin: "
-#e7b796", hair: "#24170e", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_119",name: "Junior Olaitan", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "7", bg1: "#27272a", bg2: "#09090b", skin: "
-#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "tousled" },
-{ id: "rcel_120",name: "İlhan Fakılı", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "20", bg1: "#27272a", bg2: "#09090b", skin: "
-#ecc1a2", hair: "#3b2314", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_121",name: "Stefan Savić", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "15", bg1: "#68132b", bg2: "#0f294a",
-skin: "#ecc09d", hair: "#2b1d14", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_109",name: "Oğuz Aydın", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "23", bg1: "#1e3a8a", bg2: "
+#172554", skin: "#ecc09d", hair: "#24170e", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_110",name: "Vedat Muriqi", cat: "Fenerbahçe", outfit: "jersey", kit1: "#facc15", kit2: "#1e3a8a", kitStripe: "#facc15", kitNum: "9", bg1: "#1e3a8a", bg2: "
+#172554", skin: "#e4b28d", hair: "#1c1917", shirt: "#facc15", suit: "#1e3a8a", tie: "#facc15", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_111",name: "Alexander Nübel", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "1", bg1: "#27272a", bg2: "
+#09090b", skin: "#f2c7aa", hair: "#eab308", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "medium" },
+{ id: "rcel_112",name: "Amir Murillo", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "2", bg1: "#27272a", bg2: "#09090b",
+skin: "#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_113",name: "Tiago Djaló", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "3", bg1: "#27272a", bg2: "#09090b",
+skin: "#8d5524", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_114",name: "Yasin Özcan", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "5", bg1: "#27272a", bg2: "#09090b",
+skin: "#ecc09d", hair: "#2b1d14", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_115",name: "Kassoum Ouattara", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "14", bg1: "#27272a", bg2: "
+#09090b", skin: "#6f4224", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_116",name: "Salih Özcan", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "6", bg1: "#27272a", bg2: "#09090b",
+skin: "#e8b796", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_117",name: "Václav Černý", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "11", bg1: "#27272a", bg2: "#09090b",
+skin: "#f2c8ad", hair: "#ca8a04", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "medium" },
+{ id: "rcel_118",name: "Orkun Kökçü", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "10", bg1: "#27272a", bg2: "#09090b",
+skin: "#e7b796", hair: "#24170e", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_119",name: "Junior Olaitan", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "7", bg1: "#27272a", bg2: "#09090b",
+skin: "#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "tousled" },
+{ id: "rcel_120",name: "İlhan Fakılı", cat: "Beşiktaş", outfit: "jersey", kit1: "#f8fafc", kit2: "#18181b", kitStripe: "#f8fafc", kitNum: "20", bg1: "#27272a", bg2: "#09090b",
+skin: "#ecc1a2", hair: "#3b2314", shirt: "#f8fafc", suit: "#18181b", tie: "#f8fafc", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_121",name: "Stefan Savić", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "15", bg1: "#68132b", bg2: "
+#0f294a", skin: "#ecc09d", hair: "#2b1d14", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
 { id: "rcel_122",name: "Chibuike Nwaiwu", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "4", bg1: "#68132b", bg2: "
 #0f294a", skin: "#6f4224", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_123",name: "Wagner Pina", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "22", bg1: "#68132b", bg2: "#0f294a",
-skin: "#8d5524", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "tousled" },
+{ id: "rcel_123",name: "Wagner Pina", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "22", bg1: "#68132b", bg2: "
+#0f294a", skin: "#8d5524", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "tousled" },
 { id: "rcel_124",name: "Sidny Lopes Cabral",cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "3", bg1: "#68132b", bg2: "
 #0f294a", skin: "#7c4a27", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_125",name: "Ozan Tufan", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "11", bg1: "#68132b", bg2: "#0f294a",
-skin: "#e7b796", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_126",name: "Fabinho", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "6", bg1: "#68132b", bg2: "#0f294a", skin: "
-#b87a52", hair: "#1c1917", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_127",name: "Ernest Muçi", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "10", bg1: "#68132b", bg2: "#0f294a",
-skin: "#ecc09d", hair: "#24170e", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "medium" },
-{ id: "rcel_128",name: "Noah Saviolo", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "19", bg1: "#68132b", bg2: "#0f294a",
-skin: "#e8b796", hair: "#3b2314", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "tousled" },
-{ id: "rcel_129",name: "Paul Onuachu", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "9", bg1: "#68132b", bg2: "#0f294a",
-skin: "#6f4224", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_125",name: "Ozan Tufan", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "11", bg1: "#68132b", bg2: "
+#0f294a", skin: "#e7b796", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_126",name: "Fabinho", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "6", bg1: "#68132b", bg2: "#0f294a",
+skin: "#b87a52", hair: "#1c1917", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_127",name: "Ernest Muçi", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "10", bg1: "#68132b", bg2: "
+#0f294a", skin: "#ecc09d", hair: "#24170e", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "medium" },
+{ id: "rcel_128",name: "Noah Saviolo", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "19", bg1: "#68132b", bg2: "
+#0f294a", skin: "#e8b796", hair: "#3b2314", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "stubble", hairStyle: "tousled" },
+{ id: "rcel_129",name: "Paul Onuachu", cat: "Trabzonspor", outfit: "jersey", kit1: "#68132b", kit2: "#1e3a8a", kitStripe: "#38bdf8", kitNum: "9", bg1: "#68132b", bg2: "
+#0f294a", skin: "#6f4224", hair: "#18181b", shirt: "#68132b", suit: "#1e3a8a", tie: "#38bdf8", acc: "beard_go", hairStyle: "short" },
 // ARABESK & TÜRK MÜZİK EFSANELERİ (Ferdi Tayfur, Müslüm Gürses ve dahası)
-{ id: "rcel_130", name: "Ferdi Tayfur", cat: "Arabesk", outfit: "suit", bg1: "#78350f", bg2: "#1c0a02", skin: "#e8b796", hair: "#18181b", shirt: "#f8fafc", suit: "#1e293b", tie: "
-#f59e0b", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_131", name: "Müslüm Gürses", cat: "Arabesk", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e6b694", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "
-#e2e8f0", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_132", name: "Orhan Gencebay", cat: "Arabesk", outfit: "suit", bg1: "#312e81", bg2: "#090826", skin: "#e7b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "#1e1b4b", tie: "
-#eab308", acc: "mustache", hairStyle: "medium" },
+{ id: "rcel_130", name: "Ferdi Tayfur", cat: "Arabesk", outfit: "suit", bg1: "#78350f", bg2: "#1c0a02", skin: "#e8b796", hair: "#18181b", shirt: "#f8fafc", suit: "#1e293b",
+tie: "#f59e0b", acc: "mustache", hairStyle: "short" },
+{ id: "rcel_131", name: "Müslüm Gürses", cat: "Arabesk", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e6b694", hair: "#18181b", shirt: "#f8fafc", suit: "
+#18181b", tie: "#e2e8f0", acc: "mustache", hairStyle: "short" },
+{ id: "rcel_132", name: "Orhan Gencebay", cat: "Arabesk", outfit: "suit", bg1: "#312e81", bg2: "#090826", skin: "#e7b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "
+#1e1b4b", tie: "#eab308", acc: "mustache", hairStyle: "medium" },
 { id: "rcel_133", name: "Zeki Müren", cat: "Müzik", outfit: "suit", bg1: "#78350f", bg2: "#1c0a02", skin: "#f0c3a2", hair: "#3b2314", shirt: "#fef9c3", suit: "#713f12", tie: "
 #facc15", acc: "stubble", hairStyle: "pompadour" },
 { id: "rcel_134", name: "Barış Manço", cat: "Müzik", outfit: "suit", bg1: "#7f1d1d", bg2: "#1c0a02", skin: "#ecc09d", hair: "#18181b", shirt: "#f8fafc", suit: "#334155", tie: "
 #ef4444", acc: "mustache", hairStyle: "long_heavy" },
 { id: "rcel_135", name: "Cem Karaca", cat: "Müzik", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#e9b997", hair: "#24170e", shirt: "#f8fafc", suit: "#1e293b", tie: "
 #38bdf8", acc: "mustache", hairStyle: "long_heavy" },
-{ id: "rcel_136", name: "Erkin Koray", cat: "Müzik", outfit: "leather_jacket", bg1: "#27272a", bg2: "#09090b", skin: "#ecc09d", hair: "#18181b", shirt: "#18181b", suit: "#27272a",
-tie: "#facc15", acc: "mustache", hairStyle: "long_heavy" },
-{ id: "rcel_137", name: "Ahmet Kaya", cat: "Müzik", outfit: "turtleneck", bg1: "#334155", bg2: "#090d16", skin: "#e4b28d", hair: "#18181b", shirt: "#18181b", suit: "#27272a", tie: "
-#cbd5e1", acc: "beard_go", hairStyle: "tousled" },
-{ id: "rcel_138", name: "Tarkan", cat: "Müzik", outfit: "suit", bg1: "#0369a1", bg2: "#062133", skin: "#e8b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "#0f172a", tie: "#38bdf8",
-acc: "stubble", hairStyle: "medium" },
-{ id: "rcel_139", name: "Ajda Pekkan", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f4cbb2", hair: "#facc15", shirt: "#fff1f2", suit: "#831843", tie: "
-#f472b6", acc: "earrings", hairStyle: "waves", dress: "#831843", dress2: "#f472b6" },
-{ id: "rcel_140", name: "Sertab Erener", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f2c6a9", hair: "#3b2314", shirt: "#faf5ff", suit: "#3b0764", tie: "
-#c084fc", acc: "hoops", hairStyle: "long", dress: "#3b0764", dress2: "#c084fc" },
-{ id: "rcel_141", name: "Candân Erçetin", cat: "Kadın İkon", outfit: "dress", bg1: "#0f766e", bg2: "#041f1c", skin: "#f3c9ae", hair: "#475569", shirt: "#f0fdfa", suit: "#134e4a", tie: "
-#2dd4bf", acc: "pearls", hairStyle: "sleek_bob", dress: "#134e4a", dress2: "#2dd4bf" },
+{ id: "rcel_136", name: "Erkin Koray", cat: "Müzik", outfit: "leather_jacket", bg1: "#27272a", bg2: "#09090b", skin: "#ecc09d", hair: "#18181b", shirt: "#18181b", suit: "
+#27272a", tie: "#facc15", acc: "mustache", hairStyle: "long_heavy" },
+{ id: "rcel_137", name: "Ahmet Kaya", cat: "Müzik", outfit: "turtleneck", bg1: "#334155", bg2: "#090d16", skin: "#e4b28d", hair: "#18181b", shirt: "#18181b", suit: "
+#27272a", tie: "#cbd5e1", acc: "beard_go", hairStyle: "tousled" },
+{ id: "rcel_138", name: "Tarkan", cat: "Müzik", outfit: "suit", bg1: "#0369a1", bg2: "#062133", skin: "#e8b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "#0f172a", tie: "
+#38bdf8", acc: "stubble", hairStyle: "medium" },
+{ id: "rcel_139", name: "Ajda Pekkan", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f4cbb2", hair: "#facc15", shirt: "#fff1f2", suit: "
+#831843", tie: "#f472b6", acc: "earrings", hairStyle: "waves", dress: "#831843", dress2: "#f472b6" },
+{ id: "rcel_140", name: "Sertab Erener", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f2c6a9", hair: "#3b2314", shirt: "#faf5ff", suit: "
+#3b0764", tie: "#c084fc", acc: "hoops", hairStyle: "long", dress: "#3b0764", dress2: "#c084fc" },
+{ id: "rcel_141", name: "Candân Erçetin", cat: "Kadın İkon", outfit: "dress", bg1: "#0f766e", bg2: "#041f1c", skin: "#f3c9ae", hair: "#475569", shirt: "#f0fdfa", suit: "
+#134e4a", tie: "#2dd4bf", acc: "pearls", hairStyle: "sleek_bob", dress: "#134e4a", dress2: "#2dd4bf" },
 { id: "rcel_142", name: "Nilüfer", cat: "Kadın İkon", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f4cbb2", hair: "#5c3a21", shirt: "#fff1f2", suit: "#4c0519", tie: "
 #fb7185", acc: "earrings", hairStyle: "waves", dress: "#4c0519", dress2: "#fb7185" },
-{ id: "rcel_143", name: "Yıldız Tilbe", cat: "Kadın İkon", outfit: "dress", bg1: "#78350f", bg2: "#1c0a02", skin: "#e8b694", hair: "#18181b", shirt: "#fef3c7", suit: "#713f12", tie: "
-#fbbf24", acc: "hoops", hairStyle: "curly_long", dress: "#713f12", dress2: "#fbbf24" },
-{ id: "rcel_144", name: "Sıla Gençoğlu", cat: "Kadın İkon", outfit: "dress", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f2c7aa", hair: "#2b1d14", shirt: "#eff6ff", suit: "#172554", tie: "
-#60a5fa", acc: "earrings", hairStyle: "long", dress: "#172554", dress2: "#60a5fa" },
+{ id: "rcel_143", name: "Yıldız Tilbe", cat: "Kadın İkon", outfit: "dress", bg1: "#78350f", bg2: "#1c0a02", skin: "#e8b694", hair: "#18181b", shirt: "#fef3c7", suit: "#713f12",
+tie: "#fbbf24", acc: "hoops", hairStyle: "curly_long", dress: "#713f12", dress2: "#fbbf24" },
+{ id: "rcel_144", name: "Sıla Gençoğlu", cat: "Kadın İkon", outfit: "dress", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f2c7aa", hair: "#2b1d14", shirt: "#eff6ff", suit: "
+#172554", tie: "#60a5fa", acc: "earrings", hairStyle: "long", dress: "#172554", dress2: "#60a5fa" },
 { id: "rcel_145", name: "Bergen", cat: "Arabesk", outfit: "dress", bg1: "#4c0519", bg2: "#190208", skin: "#f1c4a4", hair: "#18181b", shirt: "#fff1f2", suit: "#4c0519", tie: "
 #f43f5e", acc: "earrings", hairStyle: "waves", dress: "#4c0519", dress2: "#f43f5e" },
-{ id: "rcel_146", name: "Azer Bülbül", cat: "Arabesk", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e5b390", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "
-#f59e0b", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_147", name: "Kıvırcık Ali", cat: "Müzik", outfit: "casual_vest", bg1: "#3f6212", bg2: "#111c04", skin: "#e7b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "#334155", tie: "
-#84cc16", acc: "mustache", hairStyle: "curly_long" },
+{ id: "rcel_146", name: "Azer Bülbül", cat: "Arabesk", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e5b390", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b",
+tie: "#f59e0b", acc: "mustache", hairStyle: "short" },
+{ id: "rcel_147", name: "Kıvırcık Ali", cat: "Müzik", outfit: "casual_vest", bg1: "#3f6212", bg2: "#111c04", skin: "#e7b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "
+#334155", tie: "#84cc16", acc: "mustache", hairStyle: "curly_long" },
 { id: "rcel_148", name: "Neşet Ertaş", cat: "Müzik", outfit: "suit", bg1: "#78350f", bg2: "#1c0a02", skin: "#e6b694", hair: "#475569", shirt: "#f8fafc", suit: "#292524", tie: "
 #d97706", acc: "mustache", hairStyle: "short" },
 { id: "rcel_149", name: "Aşık Veysel", cat: "Müzik", outfit: "suit", bg1: "#334155", bg2: "#090d16", skin: "#e4b28d", hair: "#cbd5e1", shirt: "#f1f5f9", suit: "#334155", tie: "
 #94a3b8", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_150", name: "Freddie Mercury", cat: "Müzik", outfit: "suit", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#e6b694", hair: "#18181b", shirt: "#f8fafc", suit: "#facc15", tie: "
-#dc2626", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_151", name: "Michael Jackson", cat: "Müzik", outfit: "suit", bg1: "#18181b", bg2: "#050507", skin: "#9c6038", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b", tie: "
-#e2e8f0", acc: "stubble", hairStyle: "curly_long" },
-{ id: "rcel_152", name: "Eminem", cat: "Müzik", outfit: "rap", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f4cbb2", hair: "#fef08a", shirt: "#f8fafc", suit: "#1d4ed8", tie: "#ef4444",
-acc: "beard_go", hairStyle: "short", rapStyle: "varsity" },
-{ id: "rcel_153", name: "2Pac", cat: "Müzik", outfit: "rap", bg1: "#78350f", bg2: "#1c0a02", skin: "#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#b45309", tie: "#facc15", acc: "
-stubble", hairStyle: "short", rapStyle: "bomber" },
-{ id: "rcel_154", name: "Şener Şen", cat: "Türk Oyuncu", outfit: "suit", bg1: "#334155", bg2: "#090d16", skin: "#efc4a4", hair: "#94a3b8", shirt: "#f8fafc", suit: "#334155", tie: "
-#38bdf8", acc: "mustache", hairStyle: "short" },
+{ id: "rcel_150", name: "Freddie Mercury", cat: "Müzik", outfit: "suit", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#e6b694", hair: "#18181b", shirt: "#f8fafc", suit: "#facc15",
+tie: "#dc2626", acc: "mustache", hairStyle: "short" },
+{ id: "rcel_151", name: "Michael Jackson", cat: "Müzik", outfit: "suit", bg1: "#18181b", bg2: "#050507", skin: "#9c6038", hair: "#18181b", shirt: "#f8fafc", suit: "#18181b",
+tie: "#e2e8f0", acc: "stubble", hairStyle: "curly_long" },
+{ id: "rcel_152", name: "Eminem", cat: "Müzik", outfit: "rap", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f4cbb2", hair: "#fef08a", shirt: "#f8fafc", suit: "#1d4ed8", tie: "
+#ef4444", acc: "beard_go", hairStyle: "short", rapStyle: "varsity" },
+{ id: "rcel_153", name: "2Pac", cat: "Müzik", outfit: "rap", bg1: "#78350f", bg2: "#1c0a02", skin: "#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#b45309", tie: "
+#facc15", acc: "stubble", hairStyle: "short", rapStyle: "bomber" },
+{ id: "rcel_154", name: "Şener Şen", cat: "Türk Oyuncu", outfit: "suit", bg1: "#334155", bg2: "#090d16", skin: "#efc4a4", hair: "#94a3b8", shirt: "#f8fafc", suit: "#334155",
+tie: "#38bdf8", acc: "mustache", hairStyle: "short" },
 { id: "rcel_155", name: "İlyas Salman", cat: "Türk Oyuncu", outfit: "casual_vest", bg1: "#78350f", bg2: "#1c0a02", skin: "#e8b796", hair: "#2b1d14", shirt: "#f8fafc", suit: "
 #451a03", tie: "#f59e0b", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_156", name: "Adile Naşit", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f3c9ae", hair: "#cbd5e1", shirt: "#fff1f2", suit: "#831843", tie: "
-#f472b6", acc: "pearls", hairStyle: "waves", dress: "#831843", dress2: "#f472b6" },
-{ id: "rcel_157", name: "Serenay Sarıkaya", cat: "Kadın İkon", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f4cbb2", hair: "#eab308", shirt: "#fff1f2", suit: "#4c0519",
-tie: "#fb7185", acc: "earrings", hairStyle: "long", dress: "#4c0519", dress2: "#fb7185" },
-{ id: "rcel_158", name: "Engin Altan", cat: "Türk Oyuncu", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#ecc09d", hair: "#2b1d14", shirt: "#f8fafc", suit: "#1e293b", tie: "
-#eab308", acc: "beard_go", hairStyle: "medium" },
-{ id: "rcel_159", name: "Kenan İmirzalı.", cat: "Türk Oyuncu", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e9b997", hair: "#24170e", shirt: "#f8fafc", suit: "#18181b",
-tie: "#cbd5e1", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_160", name: "Beren Saat", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f2c6a9", hair: "#3b2314", shirt: "#faf5ff", suit: "#3b0764", tie: "
-#c084fc", acc: "earrings", hairStyle: "waves", dress: "#3b0764", dress2: "#c084fc" },
+{ id: "rcel_156", name: "Adile Naşit", cat: "Kadın İkon", outfit: "dress", bg1: "#9d174d", bg2: "#240412", skin: "#f3c9ae", hair: "#cbd5e1", shirt: "#fff1f2", suit: "#831843",
+tie: "#f472b6", acc: "pearls", hairStyle: "waves", dress: "#831843", dress2: "#f472b6" },
+{ id: "rcel_157", name: "Serenay Sarıkaya", cat: "Kadın İkon", outfit: "dress", bg1: "#881337", bg2: "#24030d", skin: "#f4cbb2", hair: "#eab308", shirt: "#fff1f2", suit: "
+#4c0519", tie: "#fb7185", acc: "earrings", hairStyle: "long", dress: "#4c0519", dress2: "#fb7185" },
+{ id: "rcel_158", name: "Engin Altan", cat: "Türk Oyuncu", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#ecc09d", hair: "#2b1d14", shirt: "#f8fafc", suit: "
+#1e293b", tie: "#eab308", acc: "beard_go", hairStyle: "medium" },
+{ id: "rcel_159", name: "Kenan İmirzalı.", cat: "Türk Oyuncu", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e9b997", hair: "#24170e", shirt: "#f8fafc", suit: "
+#18181b", tie: "#cbd5e1", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_160", name: "Beren Saat", cat: "Kadın İkon", outfit: "dress", bg1: "#581c87", bg2: "#160626", skin: "#f2c6a9", hair: "#3b2314", shirt: "#faf5ff", suit: "#3b0764",
+tie: "#c084fc", acc: "earrings", hairStyle: "waves", dress: "#3b0764", dress2: "#c084fc" },
 { id: "rcel_161", name: "Robert Downey Jr.",cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#7f1d1d", bg2: "#1f0404", skin: "#ecc09f", hair: "#3b2314", shirt: "#f8fafc", suit: "
 #1e293b", tie: "#ef4444", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_162", name: "Tom Holland", cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f2c7aa", hair: "#475569", shirt: "#f8fafc", suit: "#1e3a8a",
-tie: "#dc2626", acc: "stubble", hairStyle: "tousled" },
+{ id: "rcel_162", name: "Tom Holland", cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f2c7aa", hair: "#475569", shirt: "#f8fafc", suit: "
+#1e3a8a", tie: "#dc2626", acc: "stubble", hairStyle: "tousled" },
 { id: "rcel_163", name: "Chris Hemsworth", cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#0369a1", bg2: "#062133", skin: "#f5cdb4", hair: "#eab308", shirt: "#f8fafc", suit: "
 #1e293b", tie: "#38bdf8", acc: "beard_go", hairStyle: "medium" },
 { id: "rcel_164", name: "Morgan Freeman", cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#334155", bg2: "#090d16", skin: "#6f4224", hair: "#cbd5e1", shirt: "#f8fafc", suit: "
 #1e293b", tie: "#eab308", acc: "beard_go", hairStyle: "short" },
-{ id: "rcel_165", name: "Al Pacino", cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e8b796", hair: "#475569", shirt: "#f8fafc", suit: "#18181b", tie: "
-#dc2626", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_166", name: "Stephen Hawking", cat: "Bilim", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f1c6aa", hair: "#94a3b8", shirt: "#f8fafc", suit: "#1e293b", tie: "
-#38bdf8", acc: "stubble", hairStyle: "medium" },
+{ id: "rcel_165", name: "Al Pacino", cat: "Yabancı Oyuncu", outfit: "suit", bg1: "#27272a", bg2: "#09090b", skin: "#e8b796", hair: "#475569", shirt: "#f8fafc", suit: "
+#18181b", tie: "#dc2626", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_166", name: "Stephen Hawking", cat: "Bilim", outfit: "suit", bg1: "#1e3a8a", bg2: "#070f26", skin: "#f1c6aa", hair: "#94a3b8", shirt: "#f8fafc", suit: "#1e293b",
+tie: "#38bdf8", acc: "stubble", hairStyle: "medium" },
 { id: "rcel_167", name: "Carl Sagan", cat: "Bilim", outfit: "suit", bg1: "#312e81", bg2: "#090826", skin: "#f0c3a2", hair: "#3b2314", shirt: "#f8fafc", suit: "#1e1b4b", tie: "
 #818cf8", acc: "stubble", hairStyle: "tousled" },
 { id: "rcel_168", name: "Aziz Sancar", cat: "Bilim", outfit: "suit", bg1: "#0f766e", bg2: "#041f1c", skin: "#e5b390", hair: "#cbd5e1", shirt: "#f8fafc", suit: "#134e4a", tie: "
 #2dd4bf", acc: "mustache", hairStyle: "short" },
-{ id: "rcel_169", name: "Jude Bellingham", cat: "Futbol", outfit: "jersey", kit1: "#f8fafc", kit2: "#4f46e5", kitStripe: "#eab308", kitNum: "5", bg1: "#1e3a8a", bg2: "#070f26", skin: "
-#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#4f46e5", tie: "#eab308", acc: "stubble", hairStyle: "short" },
-{ id: "rcel_170", name: "Kevin De Bruyne", cat: "Futbol", outfit: "jersey", kit1: "#38bdf8", kit2: "#1e293b", kitStripe: "#f8fafc", kitNum: "17", bg1: "#0369a1", bg2: "#062133",
-skin: "#f5cdb4", hair: "#facc15", shirt: "#38bdf8", suit: "#1e293b", tie: "#f8fafc", acc: "beard_go", hairStyle: "short" },
+{ id: "rcel_169", name: "Jude Bellingham", cat: "Futbol", outfit: "jersey", kit1: "#f8fafc", kit2: "#4f46e5", kitStripe: "#eab308", kitNum: "5", bg1: "#1e3a8a", bg2: "
+#070f26", skin: "#7c4a27", hair: "#18181b", shirt: "#f8fafc", suit: "#4f46e5", tie: "#eab308", acc: "stubble", hairStyle: "short" },
+{ id: "rcel_170", name: "Kevin De Bruyne", cat: "Futbol", outfit: "jersey", kit1: "#38bdf8", kit2: "#1e293b", kitStripe: "#f8fafc", kitNum: "17", bg1: "#0369a1", bg2: "
+#062133", skin: "#f5cdb4", hair: "#facc15", shirt: "#38bdf8", suit: "#1e293b", tie: "#f8fafc", acc: "beard_go", hairStyle: "short" },
 ];
 function getThemeAvatarPalette() {
 const styles = getComputedStyle(document.documentElement);
@@ -2049,56 +2054,56 @@ function getAvatarById(id) {
 return REALISTIC_CELEBRITY_AVATARS.find(a => a.id === id) || REALISTIC_CELEBRITY_AVATARS[0];
 }
 const CURRICULUM = {
-"TYT Türkçe": ["Sözcükte Anlam", "Cümlede Anlam", "Paragrafta Anlam", "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı", "İsimler ve Zamirler", "Sıfat ve
-Zarf", "Edat-Bağlaç-Ünlem", "Fiiller ve Fiilimsiler", "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozuklukları"],
-"TYT Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü
-Sayılar", "Çarpanlara Ayırma", "Oran - Orantı", "Denklem Çözme", "Sayı - Kesir Problemleri", "Yaş Problemleri" , "İşçi Problemleri" , "Yüzde Problemleri" , "Grafik Problemleri" , "
-Kümeler", "Fonksiyonlar", "Permütasyon - Kombinasyon - Olasılık", "Polinomlar", "2. Dereceden Denklemler"],
+"TYT Türkçe": ["Sözcükte Anlam", "Cümlede Anlam", "Paragrafta Anlam", "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı", "İsimler ve Zamirler", "Sıfat
+ve Zarf", "Edat-Bağlaç-Ünlem", "Fiiller ve Fiilimsiler", "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozuklukları"],
+"TYT Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "
+Köklü Sayılar", "Çarpanlara Ayırma", "Oran - Orantı", "Denklem Çözme", "Sayı - Kesir Problemleri", "Yaş Problemleri" , "İşçi Problemleri" , "Yüzde Problemleri" , "Grafik
+Problemleri" , "Kümeler", "Fonksiyonlar", "Permütasyon - Kombinasyon - Olasılık", "Polinomlar", "2. Dereceden Denklemler"],
 "TYT Geometri": ["Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "Üçgende Alan ve Benzerlik", "Çokgenler ve Dörtgenler", "Çember ve Daire", "Katı Cisimler"],
-"TYT Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet", "İş, Güç ve Enerji", "Isı ve Sıcaklık", "Elektrostatik", "Elektrik ve Manyetizma", "Basınç ve Kaldırma
-Kuvveti", "Dalgalar", "Optik"],
-"TYT Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları", "Karışımlar", "
-Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"],
+"TYT Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet", "İş, Güç ve Enerji", "Isı ve Sıcaklık", "Elektrostatik", "Elektrik ve Manyetizma", "Basınç ve
+Kaldırma Kuvveti", "Dalgalar", "Optik"],
+"TYT Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları", "
+Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"],
 "TYT Biyoloji": ["Yaşam Bilimi Biyoloji", "Hücre", "Canlılar Dünyası", "Hücre Bölünmeleri", "Kalıtım", "Ekosistem Ekolojisi"],
-"TYT Tarih": ["Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Orta Çağ'da Dünya", "İlk ve Orta Çağlarda Türk Dünyası", "İslam Medeniyetinin Doğuşu", "Türklerin İslamiyet'i Kabulü", "
-Beylikten Devlete Osmanlı", "Dünya Gücü Osmanlı", "Milli Mücadele Dönemi", "Atatürk İlke ve İnkılapları"],
-"TYT Coğrafya": ["Doğa ve İnsan", "Dünya'nın Şekli ve Hareketleri", "Coğrafi Konum", "Harita Bilgisi", "Atmosfer ve İklim", "İç ve Dış Kuvvetler", "Nüfus ve Yerleşme", "Bölgeler ve
-Ulaşım", "Doğal Afetler"],
-"AYT Matematik": ["Polinomlar", "2. Dereceden Denklemler", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit ve Süreklilik", "Türev", "İntegral", "Analitik
-Geometri", "Çember Analitiği"],
+"TYT Tarih": ["Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Orta Çağ'da Dünya", "İlk ve Orta Çağlarda Türk Dünyası", "İslam Medeniyetinin Doğuşu", "Türklerin İslamiyet'i
+Kabulü", "Beylikten Devlete Osmanlı", "Dünya Gücü Osmanlı", "Milli Mücadele Dönemi", "Atatürk İlke ve İnkılapları"],
+"TYT Coğrafya": ["Doğa ve İnsan", "Dünya'nın Şekli ve Hareketleri", "Coğrafi Konum", "Harita Bilgisi", "Atmosfer ve İklim", "İç ve Dış Kuvvetler", "Nüfus ve Yerleşme", "
+Bölgeler ve Ulaşım", "Doğal Afetler"],
+"AYT Matematik": ["Polinomlar", "2. Dereceden Denklemler", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit ve Süreklilik", "Türev", "İntegral", "
+Analitik Geometri", "Çember Analitiği"],
 "AYT Fizik": ["Vektörler ve Bağıl Hareket", "Newton'un Hareket Yasaları", "Atışlar", "İtme ve Momentum", "Tork ve Denge", "Elektriksel Kuvvet ve Alan", "Manyetizma ve
 İndüksiyon", "Çembersel Hareket", "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom Fiziği ve Modern Fizik"],
-"AYT Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız", "Kimyasal Denge", "Asit-Baz Dengesi", "Çözünürlük
-Dengesi", "Kimya ve Elektrik", "Organik Kimya"],
-"AYT Biyoloji": ["Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket", "Sindirim Sistemi", "Dolaşım Sistemi", "Solunum Sistemi", "Üriner ve Üreme Sistemi", "
-Komünite ve Popülasyon", "Genden Proteine", "Canlılık ve Enerji (Fotosentez-Solunum)", "Bitki Biyolojisi"],
-"AYT Edebiyat": ["Şiir Bilgisi", "Söz Sanatları", "İslamiyet Öncesi ve Geçiş Dönemi", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı", "Servetifünun ve Fecriati", "Milli
-Edebiyat", "Cumhuriyet Dönemi Şiir ve Roman", "Edebi Akımlar"],
+"AYT Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız", "Kimyasal Denge", "Asit-Baz Dengesi", "
+Çözünürlük Dengesi", "Kimya ve Elektrik", "Organik Kimya"],
+"AYT Biyoloji": ["Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket", "Sindirim Sistemi", "Dolaşım Sistemi", "Solunum Sistemi", "Üriner ve Üreme
+Sistemi", "Komünite ve Popülasyon", "Genden Proteine", "Canlılık ve Enerji (Fotosentez-Solunum)", "Bitki Biyolojisi"],
+"AYT Edebiyat": ["Şiir Bilgisi", "Söz Sanatları", "İslamiyet Öncesi ve Geçiş Dönemi", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı", "Servetifünun ve Fecriati", "
+Milli Edebiyat", "Cumhuriyet Dönemi Şiir ve Roman", "Edebi Akımlar"],
 "AYT Tarih-1": ["Tarih Bilimi", "İlk Türk Devletleri", "İslam Tarihi", "Türk-İslam Devletleri", "Osmanlı Kültür ve Medeniyeti", "XX. Yüzyıl Başlarında Osmanlı", "Kurtuluş Savaşı
 Muharebeler", "Atatürk Dönemi Türk Dış Politikası"],
-"AYT Coğrafya-1": ["Ekosistem ve Madde Döngüleri", "Nüfus Politikaları", "Türkiye'de Ekonomi ve Tarım", "Türkiye'de Madenler ve Enerji", "Küresel Ticaret ve Turizm", "Çevre ve
-Toplum"]
+"AYT Coğrafya-1": ["Ekosistem ve Madde Döngüleri", "Nüfus Politikaları", "Türkiye'de Ekonomi ve Tarım", "Türkiye'de Madenler ve Enerji", "Küresel Ticaret ve Turizm", "
+Çevre ve Toplum"]
 };
 // Türkiye Yüzyılı Maarif Modeli: TYMM resmî program sayfalarındaki tema/ünite adları.
 // 9-11. sınıflarda konu seçicileri aynı veri kaynağını kullanır.
 const MAARIF_CURRICULUM = {
 "9": {
-"Maarif Matematik": ["1. Tema: Sayılar", "2. Tema: Nicelikler Ve Değişimler", "3. Tema: Geometrik Şekiller", "4. Tema: Eşlik Ve Benzerlik", "5. Tema: Algoritma Ve Bilişim", "6. Tema:
-İstatistiksel Araştırma Süreci", "7. Tema: Veriden Olasılığa"],
+"Maarif Matematik": ["1. Tema: Sayılar", "2. Tema: Nicelikler Ve Değişimler", "3. Tema: Geometrik Şekiller", "4. Tema: Eşlik Ve Benzerlik", "5. Tema: Algoritma Ve Bilişim", "
+6. Tema: İstatistiksel Araştırma Süreci", "7. Tema: Veriden Olasılığa"],
 "Maarif Fizik": ["1. Ünite: Fizik Bilimi Ve Kariyer Keşfi", "2. Ünite: Kuvvet Ve Hareket", "3. Ünite: Akışkanlar", "4. Ünite: Enerji"],
 "Maarif Kimya": ["1. Tema: Etkileşim", "2. Tema: Çeşitlilik", "3. Tema: Sürdürülebilirlik"],
 "Maarif Biyoloji": ["1. Tema: Yaşam", "2. Tema: Organizasyon"]
 },
 "10": {
-"Maarif Matematik": ["1. Tema: Geometrik Şekiller", "2. Tema: İstatistiksel Araştırma Süreci", "3. Tema: Sayılar", "4. Tema: Nicelikler Ve Değişimler", "5. Tema: Sayma, Algoritma Ve
-Bilişim", "6. Tema: Analitik İnceleme", "7. Tema: Veriden Olasılığa"],
+"Maarif Matematik": ["1. Tema: Geometrik Şekiller", "2. Tema: İstatistiksel Araştırma Süreci", "3. Tema: Sayılar", "4. Tema: Nicelikler Ve Değişimler", "5. Tema: Sayma,
+Algoritma Ve Bilişim", "6. Tema: Analitik İnceleme", "7. Tema: Veriden Olasılığa"],
 "Maarif Fizik": ["1. Ünite: Kuvvet Ve Hareket", "2. Ünite: Enerji", "3. Ünite: Elektrik", "4. Ünite: Dalgalar"],
 "Maarif Kimya": ["1. Tema: Etkileşim", "2. Tema: Çeşitlilik", "3. Tema: Sürdürülebilirlik"],
 "Maarif Biyoloji": ["1. Tema: Enerji", "2. Tema: Ekoloji"]
 },
 "11": {
-"Maarif Matematik": ["1. Tema: İstatistiksel Araştırma Süreci", "2. Tema: Geometrik Şekiller", "3. Tema: Nicelikler Ve Değişimler (1)", "3. Tema: Nicelikler Ve Değişimler (2)", "3.
-Tema: Nicelikler Ve Değişimler (3)"],
+"Maarif Matematik": ["1. Tema: İstatistiksel Araştırma Süreci", "2. Tema: Geometrik Şekiller", "3. Tema: Nicelikler Ve Değişimler (1)", "3. Tema: Nicelikler Ve Değişimler (2)", "
+3. Tema: Nicelikler Ve Değişimler (3)"],
 "Maarif Fizik": ["1. Ünite: Kuvvet Ve Hareket", "2. Ünite: Elektrik Ve Manyetizma", "3. Ünite: Optik"],
 "Maarif Kimya": ["1. Tema: Etkileşim", "2. Tema: Çeşitlilik", "3. Tema: Sürdürülebilirlik"],
 "Maarif Biyoloji": ["1. Tema: Tepki", "2. Tema: Homeostazi"]
@@ -2128,96 +2133,100 @@ const QUIZ_BANK = [
 { subj: "TYT Matematik", q: "f(x) = 3x - 4 olduğuna göre f⁻¹(8) değeri kaçtır?", opts: ["2", "3", "4", "5"], ans: 2 },
 { subj: "TYT Geometri", q: "Bir dış açısı 36° olan düzgün çokgen kaç kenarlıdır?", opts: ["8", "9", "10", "12"], ans: 2 },
 { subj: "TYT Geometri", q: "Dik kenarları 5 cm ve 12 cm olan dik üçgenin hipotenüsü kaç cm'dir?", opts: ["13", "14", "15", "17"], ans: 0 },
-{ subj: "TYT Türkçe", q: "Aşağıdaki cümlelerin hangisinde 'de' bağlacının yazımı yanlıştır?", opts: ["Sen de bizimle gelmelisin.", "Evde kimse kalmamıştı.", "Kitabı da defteri de
-almış.", "Bunu banada söylemişti."], ans: 3 },
+{ subj: "TYT Türkçe", q: "Aşağıdaki cümlelerin hangisinde 'de' bağlacının yazımı yanlıştır?", opts: ["Sen de bizimle gelmelisin.", "Evde kimse kalmamıştı.", "Kitabı da defteri
+de almış.", "Bunu banada söylemişti."], ans: 3 },
 { subj: "TYT Türkçe", q: "'Soğuk davranışlarıyla herkesi kendinden uzaklaştırdı.' cümlesindeki 'soğuk' sözcüğü hangi anlamda kullanılmıştır?", opts: ["Gerçek anlam", "Mecaz
 anlam", "Terim anlam", "Yan anlam"], ans: 1 },
 { subj: "TYT Türkçe", q: "Aşağıdaki kelimelerin hangisinde ünsüz yumuşaması (değişimi) vardır?", opts: ["Kitabı", "Masası", "Arabası", "Kalemi"], ans: 0 },
-{ subj: "TYT Türkçe", q: "'Akşamüstü' ve 'bilinçaltı' sözcüklerinin bitişik yazılma sebebi nedir?", opts: ["Ses düşmesi olması", "Alt, üst, üzeri sözcüklerinin somut yer bildirmemesi", "
-Tür kayması olması", "Kurallı birleşik fiil olması"], ans: 1 },
+{ subj: "TYT Türkçe", q: "'Akşamüstü' ve 'bilinçaltı' sözcüklerinin bitişik yazılma sebebi nedir?", opts: ["Ses düşmesi olması", "Alt, üst, üzeri sözcüklerinin somut yer
+bildirmemesi", "Tür kayması olması", "Kurallı birleşik fiil olması"], ans: 1 },
 { subj: "TYT Fizik", q: "Sabit süratle hareket eden bir aracın ivmesi için ne söylenebilir?", opts: ["Artmaktadır", "Azalmaktadır", "Sıfırdır", "Sabit ve pozitiftir"], ans: 2 },
 { subj: "TYT Fizik", q: "SI birim sisteminde kuvvetin birimi aşağıdakilerden hangisidir?", opts: ["Joule", "Watt", "Newton", "Pascal"], ans: 2 },
-{ subj: "TYT Fizik", q: "Işığın saydam bir ortamdan başka bir saydam ortama geçerken doğrultu değiştirmesine ne denir?", opts: ["Yansıma", "Kırılma", "Soğurulma", "Girişim"], ans:
-1 },
-{ subj: "TYT Kimya", q: "Periyodik sistemde aynı grupta yukarıdan aşağıya doğru inildikçe atom yarıçapı nasıl değişir?", opts: ["Artar", "Azalır", "Değişmez", "Önce artar sonra
-azalır"], ans: 0 },
-{ subj: "TYT Kimya", q: "Sodyum (Na) ve Klor (Cl) elementleri arasında oluşan bileşikte hangi kimyasal bağ bulunur?", opts: ["Kovalent bağ", "İyonik bağ", "Metalik bağ", "Hidrojen
-bağı"], ans: 1 },
+{ subj: "TYT Fizik", q: "Işığın saydam bir ortamdan başka bir saydam ortama geçerken doğrultu değiştirmesine ne denir?", opts: ["Yansıma", "Kırılma", "Soğurulma", "
+Girişim"], ans: 1 },
+{ subj: "TYT Kimya", q: "Periyodik sistemde aynı grupta yukarıdan aşağıya doğru inildikçe atom yarıçapı nasıl değişir?", opts: ["Artar", "Azalır", "Değişmez", "Önce artar
+sonra azalır"], ans: 0 },
+{ subj: "TYT Kimya", q: "Sodyum (Na) ve Klor (Cl) elementleri arasında oluşan bileşikte hangi kimyasal bağ bulunur?", opts: ["Kovalent bağ", "İyonik bağ", "Metalik bağ", "
+Hidrojen bağı"], ans: 1 },
 { subj: "TYT Kimya", q: "H₂SO₄ bileşiğinin yaygın adı nedir?", opts: ["Tuz ruhu", "Kezzap", "Zaç yağı", "Sud kostik"], ans: 2 },
-{ subj: "TYT Biyoloji", q: "Ökaryot hücrelerde enerji (ATP) üretiminden sorumlu temel organel hangisidir?", opts: ["Ribozom", "Lizozom", "Mitokondri", "Golgi Aygıtı"], ans: 2 },
-{ subj: "TYT Biyoloji", q: "Tüm canlı hücrelerde ortak olarak bulunan ve protein sentezini gerçekleştiren organel hangisidir?", opts: ["Sentrozom", "Ribozom", "Kloroplast", "Koful"],
-ans: 1 },
+{ subj: "TYT Biyoloji", q: "Ökaryot hücrelerde enerji (ATP) üretiminden sorumlu temel organel hangisidir?", opts: ["Ribozom", "Lizozom", "Mitokondri", "Golgi Aygıtı"], ans: 2
+},
+{ subj: "TYT Biyoloji", q: "Tüm canlı hücrelerde ortak olarak bulunan ve protein sentezini gerçekleştiren organel hangisidir?", opts: ["Sentrozom", "Ribozom", "Kloroplast", "
+Koful"], ans: 1 },
 { subj: "TYT Biyoloji", q: "DNA'nın yapısında bulunmayıp sadece RNA'da bulunan azotlu organik baz hangisidir?", opts: ["Adenin", "Guanin", "Sitozin", "Urasil"], ans: 3 },
 { subj: "TYT Tarih", q: "Tarihte yazıyı icat ederek tarihi devirleri başlatan uygarlık hangisidir?", opts: ["Sümerler", "Babiller", "Hititler", "Lidyalılar"], ans: 0 },
 { subj: "TYT Tarih", q: "Anadolu'nun kapılarını Türklere açan 1071 tarihli savaş hangisidir?", opts: ["Pasinler Savaşı", "Miryokefalon Savaşı", "Malazgirt Savaşı", "Dandanakan
 Savaşı"], ans: 2 },
 { subj: "TYT Tarih", q: "TBMM'nin açılış tarihi aşağıdakilerden hangisidir?", opts: ["19 Mayıs 1919", "23 Nisan 1920", "29 Ekim 1923", "30 Ağustos 1922"], ans: 1 },
-{ subj: "TYT Coğrafya", q: "Türkiye'de en fazla yağış alan iklim tipi aşağıdakilerden hangisidir?", opts: ["Akdeniz İklimi", "Karadeniz İklimi", "Karasal İklim", "Sert Karasal İklim"], ans:
-1 },
+{ subj: "TYT Coğrafya", q: "Türkiye'de en fazla yağış alan iklim tipi aşağıdakilerden hangisidir?", opts: ["Akdeniz İklimi", "Karadeniz İklimi", "Karasal İklim", "Sert Karasal
+İklim"], ans: 1 },
 { subj: "TYT Coğrafya", q: "Ekvator'dan kutuplara doğru gidildikçe paralellerin boyları nasıl değişir?", opts: ["Uzar", "Kısalır", "Değişmez", "Önce uzar sonra kısalır"], ans: 1 },
 { subj: "AYT Matematik", q: "f(x) = x³ - 4x + 5 fonksiyonunun x = 2 noktasındaki türevi kaçtır?", opts: ["4", "6", "8", "12"], ans: 2 },
 { subj: "AYT Matematik", q: "log₂(32) + log₃(9) işleminin sonucu kaçtır?", opts: ["5", "6", "7", "8"], ans: 2 },
 { subj: "AYT Matematik", q: "sin²(35°) + cos²(35°) toplamının değeri kaçtır?", opts: ["0", "0.5", "1", "2"], ans: 2 },
 { subj: "AYT Matematik", q: "İlk terimi 3, ortak farkı 4 olan aritmetik dizinin 6. terimi kaçtır?", opts: ["19", "21", "23", "27"], ans: 2 },
-{ subj: "AYT Fizik", q: "Yatay sürtünmesiz düzlemde sabit F kuvveti uygulanan cismin hareketi nasıldır?", opts: ["Sabit hızlı", "Sabit ivmeli hızlanan", "Yavaşlayan", "Dengede"], ans:
-1 },
-{ subj: "AYT Fizik", q: "Düzgün çembersel hareket yapan bir cismin çizgisel hız vektörü ile merkezcil ivme vektörü arasındaki açı kaç derecedir?", opts: ["0°", "45°", "90°", "180°"],
-ans: 2 },
+{ subj: "AYT Fizik", q: "Yatay sürtünmesiz düzlemde sabit F kuvveti uygulanan cismin hareketi nasıldır?", opts: ["Sabit hızlı", "Sabit ivmeli hızlanan", "Yavaşlayan", "
+Dengede"], ans: 1 },
+{ subj: "AYT Fizik", q: "Düzgün çembersel hareket yapan bir cismin çizgisel hız vektörü ile merkezcil ivme vektörü arasındaki açı kaç derecedir?", opts: ["0°", "45°", "90°", "
+180°"], ans: 2 },
 { subj: "AYT Fizik", q: "Bir cismin kütlesi ile hızının çarpımına ne ad verilir?", opts: ["İtme", "Çizgisel Momentum", "Tork", "Kinetik Enerji"], ans: 1 },
 { subj: "AYT Kimya", q: "25 °C sıcaklıkta saf suyun pH değeri kaçtır?", opts: ["0", "5", "7", "14"], ans: 2 },
-{ subj: "AYT Kimya", q: "İdeal gaz denkleminde (P.V = n.R.T) 'T' hangi sıcaklık birimi cinsinden alınmalıdır?", opts: ["Celsius (°C)", "Fahrenheit (°F)", "Kelvin (K)", "Reaumur"], ans: 2
-},
+{ subj: "AYT Kimya", q: "İdeal gaz denkleminde (P.V = n.R.T) 'T' hangi sıcaklık birimi cinsinden alınmalıdır?", opts: ["Celsius (°C)", "Fahrenheit (°F)", "Kelvin (K)", "Reaumur"],
+ans: 2 },
 { subj: "AYT Kimya", q: "Alkanların genel formülü aşağıdakilerden hangisidir?", opts: ["CₙH₂ₙ", "CₙH₂ₙ₊₂", "CₙH₂ₙ₋₂", "CₙHₙ"], ans: 1 },
 { subj: "AYT Biyoloji", q: "İnsanda denge ve kas koordinasyonunu sağlayan merkezi sinir sistemi bölümü hangisidir?", opts: ["Beyincik", "Omurilik Soğanı", "Hipotalamus", "
 Talamus"], ans: 0 },
-{ subj: "AYT Biyoloji", q: "Kan şekerini düşüren ve pankreasın beta hücrelerinden salgılanan hormon hangisidir?", opts: ["Glukagon", "İnsülin", "Adrenalin", "Tiroksin"], ans: 1 },
-{ subj: "AYT Biyoloji", q: "Fotosentezin ışığa bağımlı reaksiyonları kloroplastın hangi kısmında gerçekleşir?", opts: ["Stroma", "Tilakoit zar (Grana)", "Dış zar", "Matriks"], ans: 1 },
-{ subj: "AYT Edebiyat", q: "Türk edebiyatında ilk yerli tiyatro eseri olan 'Şair Evlenmesi' kime aittir?", opts: ["Namık Kemal", "İbrahim Şinasi", "Ziya Paşa", "Ahmet Mithat Efendi"],
-ans: 1 },
-{ subj: "AYT Edebiyat", q: "Divan edebiyatında 'Şairler Sultanı' (Sultanu'ş-Şuara) unvanıyla tanınan şair kimdir?", opts: ["Fuzuli", "Baki", "Nedim", "Nefi"], ans: 1 },
-{ subj: "AYT Tarih-1", q: "Orhun Abideleri hangi Türk devleti dönemine aittir?", opts: ["Asya Hun Devleti", "I. Köktürk Devleti", "II. Köktürk (Kutluk) Devleti", "Uygur Devleti"], ans: 2
+{ subj: "AYT Biyoloji", q: "Kan şekerini düşüren ve pankreasın beta hücrelerinden salgılanan hormon hangisidir?", opts: ["Glukagon", "İnsülin", "Adrenalin", "Tiroksin"], ans: 1
 },
+{ subj: "AYT Biyoloji", q: "Fotosentezin ışığa bağımlı reaksiyonları kloroplastın hangi kısmında gerçekleşir?", opts: ["Stroma", "Tilakoit zar (Grana)", "Dış zar", "Matriks"], ans:
+1 },
+{ subj: "AYT Edebiyat", q: "Türk edebiyatında ilk yerli tiyatro eseri olan 'Şair Evlenmesi' kime aittir?", opts: ["Namık Kemal", "İbrahim Şinasi", "Ziya Paşa", "Ahmet Mithat
+Efendi"], ans: 1 },
+{ subj: "AYT Edebiyat", q: "Divan edebiyatında 'Şairler Sultanı' (Sultanu'ş-Şuara) unvanıyla tanınan şair kimdir?", opts: ["Fuzuli", "Baki", "Nedim", "Nefi"], ans: 1 },
+{ subj: "AYT Tarih-1", q: "Orhun Abideleri hangi Türk devleti dönemine aittir?", opts: ["Asya Hun Devleti", "I. Köktürk Devleti", "II. Köktürk (Kutluk) Devleti", "Uygur Devleti"],
+ans: 2 },
 { subj: "AYT Coğrafya-1", q: "Türkiye'de taş kömürü yataklarının yoğunlaştığı ilimiz hangisidir?", opts: ["Soma", "Zonguldak", "Elbistan", "Yatağan"], ans: 1 },
 { subj: 'TYT Matematik', q: 'Bir fonksiyon f(x)=2x²−3x+1 için f(a+1)−f(a) ifadesi aşağıdakilerden hangisidir?', opts: ['4a−1', '4a+1', '2a−1', '2a+3'], ans: 0 },
-{ subj: 'TYT Matematik', q: "Bir sınıftaki öğrencilerin %40'ı kızdır. Sınıfa 6 kız öğrenci katılınca kızların oranı %50 olduğuna göre başlangıçta sınıfta kaç öğrenci vardır?", opts: ['24', '
-30', '36', '40'], ans: 1 },
-{ subj: 'TYT Fizik', q: 'Sürtünmesiz yatay düzlemde m kütleli cisme yatay F kuvveti uygulanıyor. Kütle iki katına, kuvvet üç katına çıkarılırsa ivme nasıl değişir?', opts: ['1,5 katına
-çıkar', '2 katına çıkar', '3 katına çıkar', 'Değişmez'], ans: 0 },
-{ subj: 'TYT Kimya', q: 'Eşit mollerde alınan X₂ ve Y₂ gazları tamamen tepkimeye girerek XY₃ oluşturuyor. Sınırlayıcı bileşen ve ürün miktarı hangi stokiyometrik oranla belirlenir?',
-opts: ['1:1', '1:2', '2:1', '3:1'], ans: 2 },
-{ subj: 'TYT Biyoloji', q: 'Bir hücre hipotonik ortama konulduğunda hücre duvarı bulunmayan hayvan hücresinde öncelikle hangi olay beklenir?', opts: ['Plazmoliz', 'Turgor basıncı
-artışı ve lizis riski', 'Dehidrasyon', 'Ozmotik basınçta zorunlu artış'], ans: 1 },
-{ subj: 'TYT Türkçe', q: 'Bir paragrafta yazarın örnekleri yalnızca düşünceyi somutlaştırmak için kullanması, düşünceyi geliştirme yollarından hangisini gösterir?', opts: ['Tanımlama', '
-Karşılaştırma', 'Örneklendirme', 'Tanık gösterme'], ans: 2 },
+{ subj: 'TYT Matematik', q: "Bir sınıftaki öğrencilerin %40'ı kızdır. Sınıfa 6 kız öğrenci katılınca kızların oranı %50 olduğuna göre başlangıçta sınıfta kaç öğrenci vardır?", opts:
+['24', '30', '36', '40'], ans: 1 },
+{ subj: 'TYT Fizik', q: 'Sürtünmesiz yatay düzlemde m kütleli cisme yatay F kuvveti uygulanıyor. Kütle iki katına, kuvvet üç katına çıkarılırsa ivme nasıl değişir?', opts: ['1,5
+katına çıkar', '2 katına çıkar', '3 katına çıkar', 'Değişmez'], ans: 0 },
+{ subj: 'TYT Kimya', q: 'Eşit mollerde alınan X₂ ve Y₂ gazları tamamen tepkimeye girerek XY₃ oluşturuyor. Sınırlayıcı bileşen ve ürün miktarı hangi stokiyometrik oranla
+belirlenir?', opts: ['1:1', '1:2', '2:1', '3:1'], ans: 2 },
+{ subj: 'TYT Biyoloji', q: 'Bir hücre hipotonik ortama konulduğunda hücre duvarı bulunmayan hayvan hücresinde öncelikle hangi olay beklenir?', opts: ['Plazmoliz', 'Turgor
+basıncı artışı ve lizis riski', 'Dehidrasyon', 'Ozmotik basınçta zorunlu artış'], ans: 1 },
+{ subj: 'TYT Türkçe', q: 'Bir paragrafta yazarın örnekleri yalnızca düşünceyi somutlaştırmak için kullanması, düşünceyi geliştirme yollarından hangisini gösterir?', opts:
+['Tanımlama', 'Karşılaştırma', 'Örneklendirme', 'Tanık gösterme'], ans: 2 },
 { subj: 'AYT Matematik', q: 'f(x)=x³−3x²−9x+5 fonksiyonunun yerel ekstremum noktalarının apsisleri toplamı kaçtır?', opts: ['−3', '0', '2', '3'], ans: 3 },
 { subj: 'AYT Matematik', q: 'Pozitif terimli geometrik dizide a₂=6 ve a₅=162 ise ortak çarpan kaçtır?', opts: ['2', '3', '4', '6'], ans: 1 },
-{ subj: 'AYT Fizik', q: 'Düzgün elektrik alan içinde alan doğrultusunda hareket eden +q yükünün elektriksel potansiyel enerjisi nasıl değişir?', opts: ['Artar', 'Azalır', 'Sabit kalır', 'Önce
-artar sonra azalır'], ans: 1 },
-{ subj: 'AYT Kimya', q: 'Denge tepkimesinde sıcaklık artırıldığında denge ürünler yönüne kayıyorsa ileri tepkime için hangisi doğrudur?', opts: ['Ekzotermiktir', 'Endotermiktir', '
-Katalizörsüzdür', 'Gaz mol sayısı sıfırdır'], ans: 1 },
-{ subj: 'AYT Biyoloji', q: 'Mayoz bölünmede homolog kromozomların kardeş olmayan kromatitleri arasında parça değişimi hangi evrede gerçekleşir?', opts: ['Profaz I', 'Metafaz I', '
-Anafaz II', 'Telofaz I'], ans: 0 },
-{ subj: 'AYT Edebiyat', q: 'Servetifünun şiirinde kullanılan ağır dil ve aruz ölçüsüyle birlikte öne çıkan sanat anlayışı hangisidir?', opts: ['Toplum için sanat', 'Sanat için sanat', 'Millî
-romantizm', 'Halk gerçekçiliği'], ans: 1 },
-{ subj: 'AYT Tarih-1', q: "Osmanlı Devleti'nde merkezî otoriteyi güçlendirme amacıyla uygulanan müsadere sistemi esas olarak hangi sonucu doğurmuştur?", opts: ['Ayanların
-güçlenmesi', 'Devletin büyük servet birikimini denetlemesi', 'Tımarın kalıcılaşması', 'Kapitülasyonların kaldırılması'], ans: 1 },
-{ subj: 'AYT Coğrafya-1', q: 'Bir ülkede doğum oranı düşerken yaşlı nüfus oranının artması öncelikle hangi demografik sorunu belirginleştirir?', opts: ['Genç iş gücü fazlası', 'Bağımlı
-yaşlı nüfus yükü', 'Hızlı nüfus artışı', 'Kırsal nüfus patlaması'], ans: 1 },
+{ subj: 'AYT Fizik', q: 'Düzgün elektrik alan içinde alan doğrultusunda hareket eden +q yükünün elektriksel potansiyel enerjisi nasıl değişir?', opts: ['Artar', 'Azalır', 'Sabit
+kalır', 'Önce artar sonra azalır'], ans: 1 },
+{ subj: 'AYT Kimya', q: 'Denge tepkimesinde sıcaklık artırıldığında denge ürünler yönüne kayıyorsa ileri tepkime için hangisi doğrudur?', opts: ['Ekzotermiktir', '
+Endotermiktir', 'Katalizörsüzdür', 'Gaz mol sayısı sıfırdır'], ans: 1 },
+{ subj: 'AYT Biyoloji', q: 'Mayoz bölünmede homolog kromozomların kardeş olmayan kromatitleri arasında parça değişimi hangi evrede gerçekleşir?', opts: ['Profaz I', '
+Metafaz I', 'Anafaz II', 'Telofaz I'], ans: 0 },
+{ subj: 'AYT Edebiyat', q: 'Servetifünun şiirinde kullanılan ağır dil ve aruz ölçüsüyle birlikte öne çıkan sanat anlayışı hangisidir?', opts: ['Toplum için sanat', 'Sanat için sanat', '
+Millî romantizm', 'Halk gerçekçiliği'], ans: 1 },
+{ subj: 'AYT Tarih-1', q: "Osmanlı Devleti'nde merkezî otoriteyi güçlendirme amacıyla uygulanan müsadere sistemi esas olarak hangi sonucu doğurmuştur?", opts:
+['Ayanların güçlenmesi', 'Devletin büyük servet birikimini denetlemesi', 'Tımarın kalıcılaşması', 'Kapitülasyonların kaldırılması'], ans: 1 },
+{ subj: 'AYT Coğrafya-1', q: 'Bir ülkede doğum oranı düşerken yaşlı nüfus oranının artması öncelikle hangi demografik sorunu belirginleştirir?', opts: ['Genç iş gücü fazlası', '
+Bağımlı yaşlı nüfus yükü', 'Hızlı nüfus artışı', 'Kırsal nüfus patlaması'], ans: 1 },
 { subj: 'TYT Geometri', q: 'Bir üçgende kenar uzunlukları 7, 8 ve 9 birimdir. 7 birimlik kenara ait yüksekliğin uzunluğu kaçtır?', opts: ['4√5', '5√3', '6', '3√7'], ans: 0 },
 { subj: 'TYT Coğrafya', q: '30° doğu boylamındaki yerel saat 14.20 iken 45° doğu boylamındaki yerel saat kaçtır?', opts: ['13.20', '14.20', '15.20', '16.20'], ans: 2 },
-{ subj: 'TYT Tarih', q: "Tanzimat Fermanı'nın hukuk devleti anlayışına katkı sağlayan temel yönü aşağıdakilerden hangisidir?", opts: ['Vergi ve askerlikte düzenleme ile can-mal
-güvenliği taahhüdü', 'Saltanatın kaldırılması', 'Cumhuriyetin ilanı', 'Kapitülasyonların kaldırılması'], ans: 0 },
+{ subj: 'TYT Tarih', q: "Tanzimat Fermanı'nın hukuk devleti anlayışına katkı sağlayan temel yönü aşağıdakilerden hangisidir?", opts: ['Vergi ve askerlikte düzenleme ile
+can-mal güvenliği taahhüdü', 'Saltanatın kaldırılması', 'Cumhuriyetin ilanı', 'Kapitülasyonların kaldırılması'], ans: 0 },
 { subj: 'AYT Matematik', q: '∫₀² (3x²−4x+1) dx belirli integralinin değeri kaçtır?', opts: ['0', '1', '2', '4'], ans: 1 },
-{ subj: 'AYT Fizik', q: 'Bir LC devresinde kondansatörün sığası 4 katına çıkarılır, bobin özindüksiyon katsayısı sabit tutulursa periyot nasıl değişir?', opts: ['Yarıya iner', 'Değişmez', '2
-katına çıkar', '4 katına çıkar'], ans: 2 },
+{ subj: 'AYT Fizik', q: 'Bir LC devresinde kondansatörün sığası 4 katına çıkarılır, bobin özindüksiyon katsayısı sabit tutulursa periyot nasıl değişir?', opts: ['Yarıya iner', '
+Değişmez', '2 katına çıkar', '4 katına çıkar'], ans: 2 },
 { subj: 'AYT Kimya', q: '0,1 M zayıf tek protonlu HA asidinin iyonlaşma derecesi %1 ise yaklaşık Ka değeri kaçtır?', opts: ['10⁻⁶', '10⁻⁵', '10⁻⁴', '10⁻³'], ans: 1 }
 ];
 const SPOTIFY_CATALOG = [
-{ keywords: ["tarkan", "sezen", "pop", "türkçe", "turkce", "mabel", "hadise", "duman", "mor ve ötesi", "rock"], id: "37i9dQZF1DX0XUsuxWHRQd", type: "playlist", title: "Türkçe Pop
-& Sanatçı Seçkisi" },
+{ keywords: ["tarkan", "sezen", "pop", "türkçe", "turkce", "mabel", "hadise", "duman", "mor ve ötesi", "rock"], id: "37i9dQZF1DX0XUsuxWHRQd", type: "playlist", title: "
+Türkçe Pop & Sanatçı Seçkisi" },
 { keywords: ["lofi", "lo-fi", "chill", "ders", "beat", "beats"], id: "0vvXsWCC9xrXsKd4FyS8kM", type: "playlist", title: "Lo-Fi Beats (Ders Çalışma)" },
 { keywords: ["focus", "odak", "derin", "deep", "konsantrasyon"], id: "37i9dQZF1DWZeKCadgRdKQ", type: "playlist", title: "Deep Focus" },
-{ keywords: ["piyano", "piano", "mozart", "beethoven", "chopin", "klasik", "classical", "fazıl say"], id: "37i9dQZF1DX4sWSpwq3LiO", type: "playlist", title: "Peaceful Piano & Klasik" },
+{ keywords: ["piyano", "piano", "mozart", "beethoven", "chopin", "klasik", "classical", "fazıl say"], id: "37i9dQZF1DX4sWSpwq3LiO", type: "playlist", title: "Peaceful Piano &
+Klasik" },
 { keywords: ["rap", "ezhel", "ceza", "sagopa", "uzi", "cakal", "hiphop", "hip-hop"], id: "37i9dQZF1DX2sUQwD7tbmL", type: "playlist", title: "Türkçe Rap & Hip-Hop" },
 { keywords: ["caz", "jazz", "kahve", "coffee"], id: "37i9dQZF1DX0SM0LYsmbMT", type: "playlist", title: "Jazz Vibes" },
 { keywords: ["yağmur", "doğa", "rain", "uyku", "meditasyon", "zen"], id: "37i9dQZF1DX4PP3DA4J0N8", type: "playlist", title: "Nature & Rain Sounds" }
@@ -2860,14 +2869,15 @@ const generators = {
 "TYT Matematik": () => {
 const n = 4 + Math.floor(Math.random() * 8);
 const sum = (n * (n + 1)) / 2;
-return { subj: "TYT Matematik", q: `1'den ${n}'e kadar olan ardışık tam sayıların toplamı kaçtır?`, opts: [String(sum - n), String(sum), String(sum + n), String(sum + 2)], ans: 1 };
+return { subj: "TYT Matematik", q: `1'den ${n}'e kadar olan ardışık tam sayıların toplamı kaçtır?`, opts: [String(sum - n), String(sum), String(sum + n), String(sum + 2)],
+ans: 1 };
 },
 "TYT Geometri": () => {
 const a = 6 + Math.floor(Math.random() * 7);
 const b = 8 + Math.floor(Math.random() * 7);
 const area = (a * b) / 2;
-return { subj: "TYT Geometri", q: `Dik kenarları ${a} cm ve ${b} cm olan dik üçgenin alanı kaç cm²'dir?`, opts: [String(area - 4), String(area), String(area + 6), String(a * b)], ans: 1
-};
+return { subj: "TYT Geometri", q: `Dik kenarları ${a} cm ve ${b} cm olan dik üçgenin alanı kaç cm²'dir?`, opts: [String(area - 4), String(area), String(area + 6), String(a *
+b)], ans: 1 };
 },
 "TYT Türkçe": () => {
 const items = [
@@ -2883,19 +2893,22 @@ return { subj: "TYT Türkçe", q: `"${pick.s}" ifadesi hangi söz grubuna örnek
 const v = 10 + Math.floor(Math.random() * 20);
 const t = 2 + Math.floor(Math.random() * 6);
 const x = v * t;
-return { subj: "TYT Fizik", q: `Sabit ${v} m/s hızla ${t} saniye hareket eden aracın aldığı yol kaç metredir?`, opts: [String(x - v), String(x), String(x + v), String(x * 2)], ans: 1 };
+return { subj: "TYT Fizik", q: `Sabit ${v} m/s hızla ${t} saniye hareket eden aracın aldığı yol kaç metredir?`, opts: [String(x - v), String(x), String(x + v), String(x * 2)], ans:
+1 };
 },
 "TYT Kimya": () => {
 const p = 11 + Math.floor(Math.random() * 9);
 const n = p + (Math.random() < 0.5 ? 1 : 2);
 const a = p + n;
-return { subj: "TYT Kimya", q: `Proton sayısı ${p} ve nötron sayısı ${n} olan nötr bir atomun kütle numarası kaçtır?`, opts: [String(n), String(a), String(a + 2), String(p)], ans: 1 };
+return { subj: "TYT Kimya", q: `Proton sayısı ${p} ve nötron sayısı ${n} olan nötr bir atomun kütle numarası kaçtır?`, opts: [String(n), String(a), String(a + 2), String(p)],
+ans: 1 };
 },
 "TYT Biyoloji": () => {
 const items = [
-{ q: "Hücre zarından enerji harcanmadan, yoğunluk farkına göre gerçekleşen madde geçişine ne denir?", ans: "Pasif taşıma", opts: ["Aktif taşıma", "Pasif taşıma", "Endositoz", "
-Ekzositoz"] },
-{ q: "Enzimlerin protein yapılı olmasından dolayı hangi faktörden doğrudan etkilenmesi beklenir?", ans: "Sıcaklık ve pH", opts: ["Işık rengi", "Sıcaklık ve pH", "Yerçekimi", "Basınç"] }
+{ q: "Hücre zarından enerji harcanmadan, yoğunluk farkına göre gerçekleşen madde geçişine ne denir?", ans: "Pasif taşıma", opts: ["Aktif taşıma", "Pasif taşıma", "
+Endositoz", "Ekzositoz"] },
+{ q: "Enzimlerin protein yapılı olmasından dolayı hangi faktörden doğrudan etkilenmesi beklenir?", ans: "Sıcaklık ve pH", opts: ["Işık rengi", "Sıcaklık ve pH", "Yerçekimi", "
+Basınç"] }
 ];
 const pick = items[Math.floor(Math.random() * items.length)];
 return { subj: "TYT Biyoloji", q: pick.q, opts: pick.opts, ans: pick.opts.indexOf(pick.ans) };
@@ -2903,8 +2916,8 @@ return { subj: "TYT Biyoloji", q: pick.q, opts: pick.opts, ans: pick.opts.indexO
 "AYT Matematik": () => {
 const a = 2 + Math.floor(Math.random() * 5);
 const b = 1 + Math.floor(Math.random() * 6);
-return { subj: "AYT Matematik", q: `f(x) = ${a}x² + ${b}x - 3 fonksiyonunun türevi f'(x) aşağıdakilerden hangisidir?`, opts: [`${a}x + ${b}`, `${2*a}x + ${b}`, `${2*a}x - ${b}`,
-`${a*2}x² + ${b}`], ans: 1 };
+return { subj: "AYT Matematik", q: `f(x) = ${a}x² + ${b}x - 3 fonksiyonunun türevi f'(x) aşağıdakilerden hangisidir?`, opts: [`${a}x + ${b}`, `${2*a}x + ${b}`, `${2*a}x -
+${b}`, `${a*2}x² + ${b}`], ans: 1 };
 }
 };
 return generators[subj] ? generators[subj]() : buildUnlimitedQuestion(subj);
@@ -2949,8 +2962,8 @@ doğrusu"],ans:0},
 ],
 "11": [
 {q:"Newton'ın ikinci yasasına göre net kuvvet hangi ifadeye eşittir?",opts:["m/a","m·a","a/m","m+ a"],ans:1},
-{q:"Sürtünme kuvvetinin büyüklüğü, kinetik sürtünmede hangi iki büyüklüğe bağlıdır?",opts:["Yüzeylerin cinsi ve normal kuvvet","Hız ve zaman","Kütle ve hacim","Sıcaklık ve
-basınç"],ans:0},
+{q:"Sürtünme kuvvetinin büyüklüğü, kinetik sürtünmede hangi iki büyüklüğe bağlıdır?",opts:["Yüzeylerin cinsi ve normal kuvvet","Hız ve zaman","Kütle ve hacim","Sıcaklık
+ve basınç"],ans:0},
 {q:"Elektrik motorunun temel işlevi hangi enerji dönüşümüdür?",opts:["Mekanikten elektriğe","Elektrikten mekaniğe","Isıdan ışığa","Kimyasaldan nükleere"],ans:1},
 {q:"Düzgün çembersel harekette merkezcil ivmenin yönü neresidir?",opts:["Teğetsel yönde","Merkezden dışarı","Merkeze doğru","Hareket yönünün tersine"],ans:2}
 ]
@@ -2958,8 +2971,8 @@ basınç"],ans:0},
 "Maarif Kimya": {
 "9": [
 {q:"Bir atomun proton sayısı hangi niceliği belirler?",opts:["Kütle numarası","Atom numarası","Nötron sayısı","İzotop sayısı"],ans:1},
-{q:"Aynı grupta bulunan elementlerin benzer kimyasal özellik göstermesinin temel nedeni nedir?",opts:["Nötron sayıları","Değerlik elektron düzenleri","Kütle numaraları","Katman
-sayıları"],ans:1},
+{q:"Aynı grupta bulunan elementlerin benzer kimyasal özellik göstermesinin temel nedeni nedir?",opts:["Nötron sayıları","Değerlik elektron düzenleri","Kütle
+numaraları","Katman sayıları"],ans:1},
 {q:"İyonik bağ oluşumunda temel olay hangisidir?",opts:["Elektron ortaklaşması","Elektron alışverişi","Proton alışverişi","Nötron paylaşımı"],ans:1},
 {q:"Bir çözeltide çözünen madde miktarının çözelti miktarına oranı hangi kavramla ifade edilir?",opts:["Yoğunluk","Derisim","Basınç","Hacim"],ans:1}
 ],
@@ -2967,20 +2980,22 @@ sayıları"],ans:1},
 {q:"Kimyasal tepkimede atom türü ve sayısı için hangi ifade doğrudur?",opts:["Değişir","Korunur","Yalnız gazlarda korunur","Ürünlerde azalır"],ans:1},
 {q:"1 mol tanecik yaklaşık kaç adet tanecik içerir?",opts:["6,02×10²³","3,01×10²³","9,81×10²³","1,00×10²³"],ans:0},
 {q:"Sabit sıcaklıkta belirli miktar gazın basıncı artarsa hacmi nasıl değişir?",opts:["Artar","Azalır","Değişmez","Önce artar"],ans:1},
-{q:"Yeşil kimyanın temel amaçlarından biri hangisidir?",opts:["Atık ve tehlikeli madde oluşumunu azaltmak","Tüm tepkimeleri hızlandırmak","Enerji tüketimini artırmak","Tek
-kullanımlık ürünleri çoğaltmak"],ans:0}
+{q:"Yeşil kimyanın temel amaçlarından biri hangisidir?",opts:["Atık ve tehlikeli madde oluşumunu azaltmak","Tüm tepkimeleri hızlandırmak","Enerji tüketimini
+artırmak","Tek kullanımlık ürünleri çoğaltmak"],ans:0}
 ],
 "11": [
 {q:"Ekzotermik bir tepkimede çevreye ne olur?",opts:["Isı verilir","Isı alınır","Sıcaklık her zaman düşer","Enerji değişimi olmaz"],ans:0},
 {q:"25 °C'de nötr sulu çözeltinin pH değeri kaçtır?",opts:["0","5","7","14"],ans:2},
-{q:"Nanoteknoloji ve sürdürülebilirlik bağlamında mikroplastiklerin incelenmesi hangi tema ile ilişkilidir?",opts:["Etkileşim","Çeşitlilik","Sürdürülebilirlik","Atom modelleri"],ans:2},
-{q:"Bir tepkimenin hızını artırmak için genel olarak hangi değişiklik yapılabilir?",opts:["Sıcaklığı düşürmek","Etkin çarpışma sayısını artırmak","Derişimi sıfırlamak","Yüzey alanını
-azaltmak"],ans:1}
+{q:"Nanoteknoloji ve sürdürülebilirlik bağlamında mikroplastiklerin incelenmesi hangi tema ile ilişkilidir?",opts:["Etkileşim","Çeşitlilik","Sürdürülebilirlik","Atom
+modelleri"],ans:2},
+{q:"Bir tepkimenin hızını artırmak için genel olarak hangi değişiklik yapılabilir?",opts:["Sıcaklığı düşürmek","Etkin çarpışma sayısını artırmak","Derişimi sıfırlamak","Yüzey
+alanını azaltmak"],ans:1}
 ]
 },
 "Maarif Biyoloji": {
 "9": [
-{q:"Canlıların ortak özelliklerinden biri olan metabolizma neyi kapsar?",opts:["Yalnız hareketi","Yapım ve yıkım tepkimelerini","Yalnız üremeyi","Sadece çevresel değişimi"],ans:1},
+{q:"Canlıların ortak özelliklerinden biri olan metabolizma neyi kapsar?",opts:["Yalnız hareketi","Yapım ve yıkım tepkimelerini","Yalnız üremeyi","Sadece çevresel
+değişimi"],ans:1},
 {q:"Ökaryot hücrelerde protein sentezinin gerçekleştiği yapı hangisidir?",opts:["Ribozom","Lizozom","Golgi","Koful"],ans:0},
 {q:"Hücre zarının seçici geçirgen olması ne anlama gelir?",opts:["Her maddeyi geçirir","Madde geçişini düzenler","Hiçbir maddeyi geçirmez","Yalnız suyu üretir"],ans:1},
 {q:"Bir organizmanın yapısal organizasyonunda hücrelerden sonra gelen basamak hangisidir?",opts:["Organizma","Doku","Sistem","Organ"],ans:1}
@@ -2995,8 +3010,8 @@ azaltmak"],ans:1}
 {q:"Homeostazinin temel amacı nedir?",opts:["İç dengenin korunması","Üreme hızının artması","Dış ortamın sabitlenmesi","Enerji üretiminin durması"],ans:0},
 {q:"Refleks davranışının temel özelliği hangisidir?",opts:["İstemli ve yavaş olması","Hızlı ve istemsiz gerçekleşmesi","Yalnız öğrenmeyle oluşması","Sadece bitkilerde
 görülmesi"],ans:1},
-{q:"Negatif geri bildirim mekanizmasının temel etkisi nedir?",opts:["Değişimi artırmak","Sistemi başlangıç dengesine yaklaştırmak","Dengeyi tamamen bozmak","Uyarıyı sürekli
-çoğaltmak"],ans:1},
+{q:"Negatif geri bildirim mekanizmasının temel etkisi nedir?",opts:["Değişimi artırmak","Sistemi başlangıç dengesine yaklaştırmak","Dengeyi tamamen bozmak","Uyarıyı
+sürekli çoğaltmak"],ans:1},
 {q:"Sinir ve endokrin sistemlerin eş güdümlü çalışması en çok hangi süreçle ilişkilidir?",opts:["Homeostazi","Fotosentez","Mayoz","Fermantasyon"],ans:0}
 ]
 }
@@ -3260,8 +3275,8 @@ const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURICom
 const linkEl = document.getElementById('youtubeDirectLink');
 linkEl.href = ytSearchUrl;
 document.getElementById('youtubeFrame').src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(raw)}`;
-document.getElementById('youtubeStatusHint').innerHTML = `▶ <strong>"${raw}"</strong> araması hazırlandı. Resmi YouTube arama sonuçlarını yeni sekmede açmak için <a
-href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" style="color:#ef4444; font-weight:700;">YouTube Sitesine Git</a> bağlantısına tıklayabilirsiniz.`;
+document.getElementById('youtubeStatusHint').innerHTML = `▶ <strong>"${raw}"</strong> araması hazırlandı. Resmi YouTube arama sonuçlarını yeni sekmede açmak
+için <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" style="color:#ef4444; font-weight:700;">YouTube Sitesine Git</a> bağlantısına tıklayabilirsiniz.`;
 window.open(ytSearchUrl, '_blank', 'noopener,noreferrer');
 }
 // SEKMELER
@@ -3767,7 +3782,8 @@ return `
 <span class="${isLocked ? 'todo-done' : ''}">${t.text}</span>
 ${isLocked ? '<span class="badge" style="background:rgba(16,185,129,0.25); color:var(--success);"> Kilitlendi • Karneye İşlendi</span>' : ''}
 </div>
-${isLocked ? '<span style="font-size:0.78rem; color:var(--success);">✔ Siliniyor...</span>' : `<button type="button" class="btn-sm" onclick="deleteTask(${t.id})"></button>`}
+${isLocked ? '<span style="font-size:0.78rem; color:var(--success);">✔ Siliniyor...</span>' : `<button type="button" class="btn-sm" onclick="deleteTask(${t.id})">
+</button>`}
 </div>
 `}).join('');
 }
@@ -3846,35 +3862,35 @@ return ` Türkçe & Paragraf Taktikleri:\n• Paragraf sorularında önce soru k
 noktalama kurallarını kısa aralıklarla tekrar et.\n• Süre tutarak 20 soruluk paragraf setleri çözmek sınavdaki zaman baskısını azaltır.`;
 }
 if (q.includes("fizik") || q.includes("kimya") || q.includes("biyoloji") || q.includes("fen")) {
-return ` Fen Bilimleri Çalışma Yaklaşımı:\n• Fizik: Formülü ezberlemek yerine nicelikler arası ilişkiyi ve yön/birim mantığını kur.\n• Kimya: Mol, tepkime ve periyodik özelliklerde
-adım adım işlem yapmayı alışkanlık haline getir.\n• Biyoloji: Sistemler ve hücre süreçlerinde şema çizerek çalışmak kavram karışıklığını önler.`;
+return ` Fen Bilimleri Çalışma Yaklaşımı:\n• Fizik: Formülü ezberlemek yerine nicelikler arası ilişkiyi ve yön/birim mantığını kur.\n• Kimya: Mol, tepkime ve periyodik
+özelliklerde adım adım işlem yapmayı alışkanlık haline getir.\n• Biyoloji: Sistemler ve hücre süreçlerinde şema çizerek çalışmak kavram karışıklığını önler.`;
 }
 if (q.includes("tarih") || q.includes("coğrafya") || q.includes("sosyal")) {
-return ` Tarih & Coğrafya Önerisi:\n• Tarihte olayları ezberlemek yerine neden-sonuç zinciri ve dönem bağlamıyla eşleştir.\n• Coğrafyada harita ve grafik yorumlamaya ağırlık ver;
-kavramların temel mantığını öğren.`;
+return ` Tarih & Coğrafya Önerisi:\n• Tarihte olayları ezberlemek yerine neden-sonuç zinciri ve dönem bağlamıyla eşleştir.\n• Coğrafyada harita ve grafik yorumlamaya
+ağırlık ver; kavramların temel mantığını öğren.`;
 }
 if (q.includes("net") || q.includes("deneme") || q.includes("puan") || q.includes("sıralama")) {
 if (!lastExam) {
-return ` ${state.name}, henüz sisteme deneme sonucu girmedin. "Deneme & Eksikler" sekmesinden denemeni eklersen doğru/yanlış dengeni ve kaçırdığın konuları analiz edip
-net artırma planı çıkarabilirim.`;
+return ` ${state.name}, henüz sisteme deneme sonucu girmedin. "Deneme & Eksikler" sekmesinden denemeni eklersen doğru/yanlış dengeni ve kaçırdığın konuları analiz
+edip net artırma planı çıkarabilirim.`;
 }
 const wrongRatio = lastExam.d > 0 ? (lastExam.y / lastExam.d).toFixed(2) : 0;
 const trend = tytExams.length >= 2
 ? (tytExams[tytExams.length - 1].net >= tytExams[tytExams.length - 2].net ? "yükseliş trendinde " : "dalgalı gidişatta ")
 : "ilk kayıt aşamasında";
 return ` Deneme Performans Analizin:\n• Son denemen (${lastExam.title}): ${lastExam.net} Net (${lastExam.d}D / ${lastExam.y}Y) — genel gidişatın ${trend}.\n•
-${wrongRatio > 0.25 ? "Yanlış sayın dikkate değer; emin olmadığın şıkları boş bırakmak bile netlerini hızlıca yukarı taşır." : "Doğru/yanlış dengen gayet kontrollü; şimdi süreyi
-verimli kullanmaya odaklanmalısın."}\n• Eksik listendeki ${state.missedTopics.length} konuyu eritmek bir sonraki denemede doğrudan net artışı sağlar.`;
+${wrongRatio > 0.25 ? "Yanlış sayın dikkate değer; emin olmadığın şıkları boş bırakmak bile netlerini hızlıca yukarı taşır." : "Doğru/yanlış dengen gayet kontrollü; şimdi
+süreyi verimli kullanmaya odaklanmalısın."}\n• Eksik listendeki ${state.missedTopics.length} konuyu eritmek bir sonraki denemede doğrudan net artışı sağlar.`;
 }
 if (q.includes("eksik") || q.includes("konu") || q.includes("ödev") || q.includes("ne çalış") || q.includes("hangisi")) {
 if (state.missedTopics.length > 0) {
 const m = state.missedTopics[state.missedTopics.length - 1];
-return ` Şu Anki En Kritik Önceliğin:\n• Denemede kaçırdığın "${m.subj} — ${m.topic}" konusuna odaklanmalısın.\n• Önerilen Adım: 25 dk konu tekrarı + 25 dk soru çözümü
-yapıp listeden "Hallettim" butonuna bas (+15 XP).`;
+return ` Şu Anki En Kritik Önceliğin:\n• Denemede kaçırdığın "${m.subj} — ${m.topic}" konusuna odaklanmalısın.\n• Önerilen Adım: 25 dk konu tekrarı + 25 dk soru
+çözümü yapıp listeden "Hallettim" butonuna bas (+15 XP).`;
 }
 if (openTasks.length > 0) {
-return ` Ödev Listendeki Sıradaki Hedef:\n• "${openTasks[0].subj}: ${openTasks[0].text}" görevini tamamlayarak +20 XP kazanabilirsin.\n• Toplam ${openTasks.length} açık
-ödevin var, ${doneTasks.length} tanesini ise tamamladın.`;
+return ` Ödev Listendeki Sıradaki Hedef:\n• "${openTasks[0].subj}: ${openTasks[0].text}" görevini tamamlayarak +20 XP kazanabilirsin.\n• Toplam ${openTasks.length}
+açık ödevin var, ${doneTasks.length} tanesini ise tamamladın.`;
 }
 const suggestSubj = unstudied[0] || allowed[0];
 return ` Harika! Şu an birikmiş eksiğin veya bekleyen ödevin yok. Bugün henüz süre eklemediğin "${suggestSubj}" dersinden 1 Pomodoro (25 dk) çalışarak dengeli
@@ -3883,22 +3899,22 @@ ilerleyebilirsin.`;
 if (q.includes("program") || q.includes("plan") || q.includes("saat") || q.includes("pomodoro") || q.includes("zaman")) {
 const s1 = unstudied[0] || allowed[0];
 const s2 = unstudied[1] || allowed[1] || "TYT Matematik";
-return `️ Sana Özel 2 Saatlik Odak Planı (${state.grade}. Sınıf - ${state.track}):\n1. Blok (25 dk): ${s1} — Konu özeti & temel test\n2. Mola (5 dk): Ekrandan uzaklaş, su iç\n3. Blok
-(25 dk): ${s2} — Süreli soru çözümü\n4. Mola (5 dk): Kısa esneme\n5. Blok (25 dk): Deneme eksikleri tekrarı\n• Bugün şu ana kadar ${mins} dk çalıştın${topStudied ? ` (En çok:
-${topStudied})` : ""}.`;
+return `️ Sana Özel 2 Saatlik Odak Planı (${state.grade}. Sınıf - ${state.track}):\n1. Blok (25 dk): ${s1} — Konu özeti & temel test\n2. Mola (5 dk): Ekrandan uzaklaş, su
+iç\n3. Blok (25 dk): ${s2} — Süreli soru çözümü\n4. Mola (5 dk): Kısa esneme\n5. Blok (25 dk): Deneme eksikleri tekrarı\n• Bugün şu ana kadar ${mins} dk
+çalıştın${topStudied ? ` (En çok: ${topStudied})` : ""}.`;
 }
 if (q.includes("motivasyon") || q.includes("yorul") || q.includes("sıkıl") || q.includes("stres") || q.includes("yapamıyorum")) {
-return ` ${state.name}, kendine yüklenme! Şu ana kadar ${state.xp} XP topladın ve ${level}. seviyeye ulaştın. Sınav sürecinde herkesin yorulduğu günler olur; önemli olan
-kopmamaktır. Sadece 15-25 dakikalık tek bir mini bloğa odaklan, istersen Spotify'dan sevdiğin bir sanatçıyı aç ve adım adım ilerle.`;
+return ` ${state.name}, kendine yüklenme! Şu ana kadar ${state.xp} XP topladın ve ${level}. seviyeye ulaştın. Sınav sürecinde herkesin yorulduğu günler olur; önemli
+olan kopmamaktır. Sadece 15-25 dakikalık tek bir mini bloğa odaklan, istersen Spotify'dan sevdiğin bir sanatçıyı aç ve adım adım ilerle.`;
 }
 const dynamicAngles = [
 ` "${rawQuestion}" konusunda sana özel değerlendirmem (${state.name} • ${state.grade}. Sınıf ${state.track}):\nBugün ${mins} dakika çalışma süren ve
-${doneTasks.length} tamamlanan görevin bulunuyor. Bunu daha da ileri taşımak için ${unstudied[0] || allowed[0]} dersinden 1 Pomodoro başlatmanı, ardından Ödüllü Soru ile
-kendini test etmeni öneririm.`,
-` Sorunu kendi verilerine göre yorumladım (${rawQuestion}):\nMevcut kayıtlarında ${state.exams.length} deneme ve ${state.missedTopics.length} eksik konu var. En yüksek
-verimi; kısa konu özeti, hemen ardından 15-20 soruluk pekiştirme ve yanlışlarını not alma döngüsüyle alırsın. İstersen bu başlığı detaylandırabilirim.`,
-` Güzel bir soru sordun ${state.name}! Seviye ${level} ivmeni korumak için önce Ödevlendirme'den müfredat konusu seçip 25 dakikalık sayacı çalıştırabilir, ardından sohbetten
-aklına takılan her adımı bana sorabilirsin.`
+${doneTasks.length} tamamlanan görevin bulunuyor. Bunu daha da ileri taşımak için ${unstudied[0] || allowed[0]} dersinden 1 Pomodoro başlatmanı, ardından Ödüllü
+Soru ile kendini test etmeni öneririm.`,
+` Sorunu kendi verilerine göre yorumladım (${rawQuestion}):\nMevcut kayıtlarında ${state.exams.length} deneme ve ${state.missedTopics.length} eksik konu var. En
+yüksek verimi; kısa konu özeti, hemen ardından 15-20 soruluk pekiştirme ve yanlışlarını not alma döngüsüyle alırsın. İstersen bu başlığı detaylandırabilirim.`,
+` Güzel bir soru sordun ${state.name}! Seviye ${level} ivmeni korumak için önce Ödevlendirme'den müfredat konusu seçip 25 dakikalık sayacı çalıştırabilir, ardından
+sohbetten aklına takılan her adımı bana sorabilirsin.`
 ];
 return dynamicAngles[turn % dynamicAngles.length];
 }
@@ -3957,6 +3973,21 @@ alert(` ALARM: ${a.label} (${a.time})`);
 }
 });
 }
+// Güvenli avatar başlatma: giriş ekranındaki başka bir başlangıç adımı hata verse
+// bile kategori ve avatar alanını ayrıca yüklemeyi dene.
+document.addEventListener('DOMContentLoaded', () => {
+try {
+renderAvatarCategories();
+renderAvatars();
+} catch (err) {
+console.error('Avatar alanı yüklenemedi:', err);
+const grid = document.getElementById('avatarGrid');
+if (grid) {
+grid.innerHTML = '<div style="grid-column:1/-1;padding:14px;color:var(--muted);font-size:.85rem;">Avatarlar yüklenirken sorun oluştu. Sayfayı yenileyip tekrar
+deneyin.</div>';
+}
+}
+});
 </script>
 </body>
 </html>
