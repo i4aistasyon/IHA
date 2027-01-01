@@ -291,7 +291,7 @@ body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent)
 <div id="app" class="app hidden">
  <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-logo">İ4A</div><div><strong>ÇALIŞMA İSTASYONU</strong><small>ÖĞRENCİ GELİŞİM PANELİ</small></div></div><div class="nav-caption">ANA MENÜ</div><nav class="nav">
  <button class="active" data-page="overview"><span>⌂</span>Genel Bakış</button><button data-page="timerPage"><span>◷</span>Çalışma Sayacı</button><button data-page="exams"><span>▤</span>Deneme Analizi</button><button data-page="assignments"><span>✓</span>Ödevlendirme</button><button data-page="report"><span>▥</span>Genel Karne</button><button data-page="notes"><span>▧</span>Notlarım</button><button data-page="themes"><span>◈</span>Görünüm ve Temalar</button><button data-page="coach"><span>✦</span>İ4Aİ Koç</button><button data-page="alarms"><span>◴</span>Alarmlar</button><button data-page="onlineStudy"><span>▣</span>Online Etüt</button>
- </nav><div class="side-bottom"><small id="sideProfile">Öğrenci profili</small><button class="secondary" id="logoutBtn">⇥ Profil değiştir</button></div></aside>
+ </nav><div class="side-bottom"><small id="sideProfile">Öğrenci profili</small><button class="danger" id="deleteAccountInApp" type="button">Hesabı ve verileri sil</button><button class="secondary" id="logoutBtn">⇥ Çıkış yap</button></div></aside>
  <div class="overlay" id="overlay"></div>
  <main class="main"><header class="topbar"><button class="hamb" id="hamb">☰</button><div><div class="top-title" id="topTitle">Genel Bakış</div><div class="top-sub" id="topSub">Kişisel çalışma performansın</div></div><div class="top-right"><button class="secondary media-open" id="youtubeOpen">▶ YouTube</button><button class="secondary media-open" id="spotifyOpen">♫ Spotify</button><div class="user-chip"><div class="user-avatar" id="avatarInitial" aria-label="Profil fotoğrafı">Ö</div><div><b id="userName">Öğrenci</b><small id="gradeLabel">12. sınıf</small></div></div></div></header>
  <div id="mediaBar" class="media-bar hidden"><div id="mediaLabel">Ders içerikleri</div><input id="mediaQuery" placeholder="Ders veya konu ara"><button class="primary" id="mediaSearch">Ara</button><button class="secondary" id="mediaClose">Kapat</button><p>Aramalar YouTube ve Spotify'ın resmî sayfalarında açılır; içerikler kopyalanmaz veya yeniden yayımlanmaz.</p></div>
@@ -596,8 +596,31 @@ async function finishAuth(user){
  try{await saveCloudProfile()}catch(e){console.error(e);msg("Profil buluta kaydedilemedi. Firestore Rules ayarını kontrol et.")}
  activateOnlineStorage(user.uid);openApp();startPresence();hydrateOnlineStats().catch(console.warn);
 }
-async function doEmailAuth(create){const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||password.length<6){authNotice("E-posta adresini ve en az 6 karakterli şifreni gir.");return}try{authNotice("Hesap doğrulanıyor…");const cred=create?await fbAuth.createUserWithEmailAndPassword(email,password):await fbAuth.signInWithEmailAndPassword(email,password);await finishAuth(cred.user)}catch(e){console.error(e);authNotice(firebaseAuthError(e.code))}}
-function firebaseAuthError(code){return ({"auth/email-already-in-use":"Bu e-posta ile hesap zaten var. Giriş yapmayı dene.","auth/invalid-email":"E-posta adresi geçersiz.","auth/weak-password":"Şifre en az 6 karakter olmalı.","auth/user-not-found":"Bu hesap bulunamadı. Önce hesap oluştur.","auth/wrong-password":"Şifre yanlış.","auth/invalid-credential":"E-posta veya şifre hatalı.","auth/popup-closed-by-user":"Google giriş penceresi kapatıldı.","auth/unauthorized-domain":"Bu alan adı Firebase Authentication > Settings > Authorized domains listesine eklenmeli."})[code]||("Giriş yapılamadı: "+code)}
+async function doEmailAuth(create){
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!fbAuth){authNotice("Firebase Authentication başlatılamadı. Firebase bağlantı ayarlarını kontrol et.");return}
+ if(!email||password.length<6){authNotice("E-posta adresini ve en az 6 karakterli şifreni gir.");return}
+ try{
+   authNotice(create?"Hesap oluşturuluyor…":"Hesaba giriş yapılıyor…");
+   const cred=create?await fbAuth.createUserWithEmailAndPassword(email,password):await fbAuth.signInWithEmailAndPassword(email,password);
+   await finishAuth(cred.user);
+ }catch(e){console.error("E-posta kimlik doğrulama hatası:",e);authNotice(firebaseAuthError(e.code)+" ("+(e.code||"bilinmeyen hata")+")")}
+}
+function firebaseAuthError(code){return ({
+ "auth/email-already-in-use":"Bu e-posta ile hesap zaten var. Giriş yapmayı dene.",
+ "auth/invalid-email":"E-posta adresi geçersiz.",
+ "auth/weak-password":"Şifre en az 6 karakter olmalı.",
+ "auth/user-not-found":"Bu e-posta ile hesap bulunamadı. Önce hesap oluştur.",
+ "auth/wrong-password":"Şifre yanlış.",
+ "auth/invalid-credential":"E-posta veya şifre hatalı.",
+ "auth/operation-not-allowed":"Firebase Console > Authentication > Sign-in method bölümünde Email/Password girişini etkinleştir.",
+ "auth/unauthorized-domain":"i4aistasyon.github.io alan adını Authentication > Settings > Authorized domains bölümüne ekle.",
+ "auth/too-many-requests":"Çok fazla deneme yapıldı. Bir süre bekleyip tekrar dene.",
+ "auth/user-disabled":"Bu hesap devre dışı bırakılmış.",
+ "auth/network-request-failed":"İnternet bağlantısını veya tarayıcı engelleyicilerini kontrol et.",
+ "auth/requires-recent-login":"Güvenlik için yeniden giriş yapman gerekiyor.",
+ "auth/popup-closed-by-user":"Google giriş penceresi kapatıldı."
+ })[code]||("Firebase hata kodu: "+(code||"bilinmiyor"))}
 $("emailSignIn").onclick=()=>doEmailAuth(false);$("emailSignUp").onclick=()=>doEmailAuth(true);
 $("googleSignIn").onclick=async()=>{try{authNotice("Google girişi açılıyor…");const provider=new firebase.auth.GoogleAuthProvider();const cred=await fbAuth.signInWithPopup(provider);await finishAuth(cred.user)}catch(e){console.error(e);authNotice(firebaseAuthError(e.code))}};
 function openApp(){
@@ -610,7 +633,7 @@ function openApp(){
 }
 $("loginForm").onsubmit=e=>{e.preventDefault();if(!firebaseUser){authNotice("Önce Google ile giriş yap veya e-posta hesabı oluştur/giriş yap. Online odalar ortak çalışır.");return}profile={...readLoginProfile(),uid:firebaseUser.uid,email:firebaseUser.email||""};localStorage.setItem(firebaseUser?accountProfileKey(firebaseUser.uid):PROFILE,JSON.stringify(profile));saveCloudProfile().catch(console.warn);openApp()};
 fbAuth?.onAuthStateChanged(user=>{if(user){if(firebaseUser?.uid!==user.uid)finishAuth(user).catch(console.warn)}else{firebaseUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden")}});
-$("logoutBtn").onclick=()=>{$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginName").value=profile?.name||"";$("loginGrade").value=profile?.grade||"12";$("loginTrack").value=profile?.track||"Sayısal";$("loginScope").value=profile?.scope||"TYT + AYT";updateLoginFields();updateLoginPhotoPreview()};
+$("logoutBtn").onclick=async()=>{try{if(fbAuth)await fbAuth.signOut();firebaseUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginName").value=profile?.name||"";$("loginGrade").value=profile?.grade||"12";$("loginTrack").value=profile?.track||"Sayısal";$("loginScope").value=profile?.scope||"TYT + AYT";updateLoginFields();updateLoginPhotoPreview();authNotice("Çıkış yapıldı.")}catch(e){console.error(e);authNotice("Çıkış yapılamadı: "+e.code)}};
 $("chooseProfilePhotoButton").onclick=()=>$("profilePhotoInput").click();
 $("loginName").addEventListener("input",updateLoginPhotoPreview);
 let cropSourceImage=null;
@@ -675,6 +698,7 @@ async function deleteCurrentAccount(){
  }
 }
 $("deleteAccountButton").onclick=deleteCurrentAccount;
+$("deleteAccountInApp").onclick=deleteCurrentAccount;
 function studySeconds(s){return Number.isFinite(Number(s.seconds))?Math.max(0,Number(s.seconds)):(Math.max(0,Number(s.minutes)||0)*60)}
 function formatSeconds(total){total=Math.max(0,Math.floor(total||0));let h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`}
 function totalStudySeconds(){return data.studies.reduce((a,s)=>a+studySeconds(s),0)+currentUnstoredSeconds()}
