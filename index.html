@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fb"><meta name="description" content="İ4A çalışma istasyonu: ders çalışma sayacı, günlük ders takibi, deneme analizi ve kişisel çalışma koçu."><title>İ4A Çalışma İstasyonu</title>
+<meta name="theme-color" content="#f5f7fb"><meta name="description" content="İ4A çalışma istasyonu: ders çalışma sayacı, günlük ders takibi, deneme analizi ve kişisel çalışma koçu."><title>ATLIHAN/İ4A Çalışma İstasyonu</title>
 <style>
 :root{--bg:#f5f7fb;--surface:#fff;--ink:#1b2940;--muted:#77849a;--line:#e5eaf1;--navy:#172b50;--accent:#3566d6;--soft:#eaf0ff;--shadow:0 12px 34px rgba(25,43,75,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 25%,transparent);outline-offset:2px}
@@ -264,6 +264,7 @@ body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent)
   <div class="field" style="margin-top:14px"><label>E-POSTA</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"></div>
   <div class="field"><label>ŞİFRE</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="En az 6 karakter"></div>
   <div class="auth-actions"><button class="primary wide" type="button" id="emailSignIn">E-posta ile giriş yap</button><button class="secondary wide" type="button" id="emailSignUp">Yeni hesap oluştur</button><button class="secondary wide" type="button" id="googleSignIn">Google ile giriş yap</button></div>
+  <button class="danger wide" type="button" id="deleteAccountButton" style="margin-top:10px">Hesabımı ve verilerimi sil</button>
   <div class="login-foot" id="authStatus">Online etüt odalarını diğer öğrencilerle ortak kullanmak için Google veya e-posta hesabınla giriş yapmalısın. Kişisel çalışma kayıtların bu cihazda korunur.</div></form>
 </div>
 <div class="crop-modal hidden" id="photoCropModal" role="dialog" aria-modal="true" aria-labelledby="photoCropTitle">
@@ -465,6 +466,21 @@ THEMES.push(
 const KEY="i4a_study_station_v3",PROFILE="i4a_study_profile_v3";
 function readStored(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(err){console.warn("İ4A kayıt verisi okunamadı:",key,err);return fallback}}
 let data=readStored(KEY,{studies:[],exams:[],missed:[],notes:""});
+let activeDataKey=KEY;
+function accountDataKey(uid){return KEY+"_user_"+uid}
+function accountProfileKey(uid){return PROFILE+"_user_"+uid}
+function normalizeStudyData(d){d=d&&typeof d==="object"?d:{studies:[],exams:[],missed:[],notes:""};d.studies||=[];d.exams||=[];d.tasks||=[];d.missed||=[];d.notesList||=d.notes?[{id:Date.now(),title:"Eski not",text:d.notes}]:[];d.alarms||=[];d.dailyResetAt=Number(d.dailyResetAt)||0;d.dailyResetDate=d.dailyResetDate||"";return d}
+function activateAccountStorage(uid){
+ const dk=accountDataKey(uid),pk=accountProfileKey(uid);
+ const hadData=localStorage.getItem(dk),hadProfile=localStorage.getItem(pk);
+ if(!hadData&&!hadProfile&&localStorage.getItem(KEY)){
+   // İlk hesapta mevcut cihaz verilerini koru; sonraki hesaplar birbirinden bağımsız başlar.
+   localStorage.setItem(dk,localStorage.getItem(KEY));
+   const old=readStored(PROFILE,null);if(old)localStorage.setItem(pk,JSON.stringify(old));
+ }
+ activeDataKey=dk;data=normalizeStudyData(readStored(dk,{studies:[],exams:[],missed:[],notes:""}));
+ profile=readStored(pk,null);
+}
 data.studies ||= [];data.exams ||= [];data.tasks ||= [];data.missed ||= [];data.notesList ||= data.notes?[{id:Date.now(),title:"Eski not",text:data.notes}]:[];data.alarms ||= [];data.dailyResetAt=Number(data.dailyResetAt)||0;data.dailyResetDate=data.dailyResetDate||"";
 let profile=readStored(PROFILE,null);
 let mode="countdown",running=false,elapsed=0,remaining=50*60,countdownStart=50*60,interval=null,lastStamp=0,full=false,sessionSaved=0;
@@ -483,7 +499,7 @@ function restoreTimer(){
  if(t.subject && $("timerSubject")) $("timerSubject").value=t.subject;
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
 }
-function save(shouldRender=true){try{localStorage.setItem(KEY,JSON.stringify(data));if(shouldRender)renderAll()}catch(err){console.error(err);msg("Kayıt yapılamadı. Tarayıcı depolama alanını kontrol et.")}}
+function save(shouldRender=true){try{localStorage.setItem(activeDataKey,JSON.stringify(data));if(shouldRender)renderAll()}catch(err){console.error(err);msg("Kayıt yapılamadı. Tarayıcı depolama alanını kontrol et.")}}
 function msg(s){let t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(m){m=Math.max(0,Math.round(m));return `${Math.floor(m/60)} sa ${m%60} dk`}
@@ -570,7 +586,16 @@ try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);fbAuth=fireb
 function authNotice(t){const el=$("authStatus");if(el)el.textContent=t}
 function readLoginProfile(){const grade=$("loginGrade").value;return {...(profile||{}),name:$("loginName").value.trim(),grade,track:isMaarifGrade(grade)?"":$("loginTrack").value,scope:isMaarifGrade(grade)?"Maarif":$("loginScope").value}}
 async function saveCloudProfile(){if(!firebaseUser||!fbDb)return;const p={uid:firebaseUser.uid,name:profile.name||"Öğrenci",grade:profile.grade||"12",track:profile.track||"",scope:profile.scope||"TYT + AYT",photo:profile.photo||firebaseUser.photoURL||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await fbDb.collection("users").doc(firebaseUser.uid).set(p,{merge:true})}
-async function finishAuth(user){firebaseUser=user;profile={...(profile||{}),uid:user.uid,email:user.email||"",name:profile?.name||$("loginName").value.trim()||user.displayName||(user.email||"Öğrenci").split("@")[0],photo:profile?.photo||user.photoURL||""};if(!profile.grade)profile.grade="12";localStorage.setItem(PROFILE,JSON.stringify(profile));$("loginName").value=profile.name;$("loginGrade").value=profile.grade;updateLoginFields();updateLoginPhotoPreview();try{await saveCloudProfile()}catch(e){console.error(e);msg("Profil buluta kaydedilemedi. Firestore Rules ayarını kontrol et.")}openApp();startPresence();hydrateOnlineStats().catch(console.warn);}
+async function finishAuth(user){
+ firebaseUser=user;activateAccountStorage(user.uid);
+ profile={...(profile||{}),uid:user.uid,email:user.email||"",name:profile?.name||user.displayName||(user.email||"Öğrenci").split("@")[0],photo:profile?.photo||user.photoURL||""};
+ if(!profile.grade)profile.grade="12";
+ localStorage.setItem(accountProfileKey(user.uid),JSON.stringify(profile));
+ $("loginName").value=profile.name;$("loginGrade").value=profile.grade;$("loginTrack").value=profile.track||"Sayısal";$("loginScope").value=profile.scope==="Maarif"?"TYT + AYT":(profile.scope||"TYT + AYT");
+ updateLoginFields();updateLoginPhotoPreview();
+ try{await saveCloudProfile()}catch(e){console.error(e);msg("Profil buluta kaydedilemedi. Firestore Rules ayarını kontrol et.")}
+ activateOnlineStorage(user.uid);openApp();startPresence();hydrateOnlineStats().catch(console.warn);
+}
 async function doEmailAuth(create){const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||password.length<6){authNotice("E-posta adresini ve en az 6 karakterli şifreni gir.");return}try{authNotice("Hesap doğrulanıyor…");const cred=create?await fbAuth.createUserWithEmailAndPassword(email,password):await fbAuth.signInWithEmailAndPassword(email,password);await finishAuth(cred.user)}catch(e){console.error(e);authNotice(firebaseAuthError(e.code))}}
 function firebaseAuthError(code){return ({"auth/email-already-in-use":"Bu e-posta ile hesap zaten var. Giriş yapmayı dene.","auth/invalid-email":"E-posta adresi geçersiz.","auth/weak-password":"Şifre en az 6 karakter olmalı.","auth/user-not-found":"Bu hesap bulunamadı. Önce hesap oluştur.","auth/wrong-password":"Şifre yanlış.","auth/invalid-credential":"E-posta veya şifre hatalı.","auth/popup-closed-by-user":"Google giriş penceresi kapatıldı.","auth/unauthorized-domain":"Bu alan adı Firebase Authentication > Settings > Authorized domains listesine eklenmeli."})[code]||("Giriş yapılamadı: "+code)}
 $("emailSignIn").onclick=()=>doEmailAuth(false);$("emailSignUp").onclick=()=>doEmailAuth(true);
@@ -583,8 +608,8 @@ function openApp(){
  $("sideProfile").textContent=profile.name+" · "+$("gradeLabel").textContent;
  setupSelectors();setupAssignmentSelectors();renderAll();const savedPage=localStorage.getItem("i4a_last_active_page");const targetPage=savedPage&&document.querySelector(`.nav button[data-page="${savedPage}"]`)?savedPage:"overview";showPage(targetPage);
 }
-$("loginForm").onsubmit=e=>{e.preventDefault();if(!firebaseUser){authNotice("Önce Google ile giriş yap veya e-posta hesabı oluştur/giriş yap. Online odalar ortak çalışır.");return}profile={...readLoginProfile(),uid:firebaseUser.uid,email:firebaseUser.email||""};localStorage.setItem(PROFILE,JSON.stringify(profile));saveCloudProfile().catch(console.warn);openApp()};
-fbAuth?.onAuthStateChanged(user=>{if(user){firebaseUser=user;if(profile?.uid===user.uid){finishAuth(user).catch(console.warn)}}else{firebaseUser=null}});
+$("loginForm").onsubmit=e=>{e.preventDefault();if(!firebaseUser){authNotice("Önce Google ile giriş yap veya e-posta hesabı oluştur/giriş yap. Online odalar ortak çalışır.");return}profile={...readLoginProfile(),uid:firebaseUser.uid,email:firebaseUser.email||""};localStorage.setItem(firebaseUser?accountProfileKey(firebaseUser.uid):PROFILE,JSON.stringify(profile));saveCloudProfile().catch(console.warn);openApp()};
+fbAuth?.onAuthStateChanged(user=>{if(user){if(firebaseUser?.uid!==user.uid)finishAuth(user).catch(console.warn)}else{firebaseUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden")}});
 $("logoutBtn").onclick=()=>{$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginName").value=profile?.name||"";$("loginGrade").value=profile?.grade||"12";$("loginTrack").value=profile?.track||"Sayısal";$("loginScope").value=profile?.scope||"TYT + AYT";updateLoginFields();updateLoginPhotoPreview()};
 $("chooseProfilePhotoButton").onclick=()=>$("profilePhotoInput").click();
 $("loginName").addEventListener("input",updateLoginPhotoPreview);
@@ -606,7 +631,7 @@ $("profilePhotoInput").onchange=e=>{
 };
 ["cropHorizontal","cropVertical","cropZoom"].forEach(id=>$(id).addEventListener("input",drawProfileCrop));
 $("photoCropClose").onclick=closePhotoCrop;$("photoCropCancel").onclick=closePhotoCrop;
-$("photoCropSave").onclick=()=>{if(!cropSourceImage)return;const zoom=Number($("cropZoom").value)/100,side=Math.min(cropSourceImage.width,cropSourceImage.height)/zoom,maxX=Math.max(0,cropSourceImage.width-side),maxY=Math.max(0,cropSourceImage.height-side),sx=maxX*Number($("cropHorizontal").value)/100,sy=maxY*Number($("cropVertical").value)/100,canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(cropSourceImage,sx,sy,side,side,0,0,512,512);profile={...(profile||{}),photo:canvas.toDataURL("image/jpeg",.88)};localStorage.setItem(PROFILE,JSON.stringify(profile));renderProfileAvatar();closePhotoCrop();msg("Profil fotoğrafı kaydedildi.")};
+$("photoCropSave").onclick=()=>{if(!cropSourceImage)return;const zoom=Number($("cropZoom").value)/100,side=Math.min(cropSourceImage.width,cropSourceImage.height)/zoom,maxX=Math.max(0,cropSourceImage.width-side),maxY=Math.max(0,cropSourceImage.height-side),sx=maxX*Number($("cropHorizontal").value)/100,sy=maxY*Number($("cropVertical").value)/100,canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;const ctx=canvas.getContext("2d");ctx.drawImage(cropSourceImage,sx,sy,side,side,0,0,512,512);profile={...(profile||{}),photo:canvas.toDataURL("image/jpeg",.88)};localStorage.setItem(firebaseUser?accountProfileKey(firebaseUser.uid):PROFILE,JSON.stringify(profile));renderProfileAvatar();closePhotoCrop();msg("Profil fotoğrafı kaydedildi.")};
 $("openGuide").onclick=()=>$("guideModal").classList.remove("hidden");$("guideClose").onclick=()=>$("guideModal").classList.add("hidden");
 $("guideModal").addEventListener("click",e=>{if(e.target===$("guideModal"))$("guideModal").classList.add("hidden")});
 $("photoCropModal").addEventListener("click",e=>{if(e.target===$("photoCropModal"))closePhotoCrop()});
@@ -614,12 +639,42 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("guideModal").cla
 if(profile){
  $("loginName").value=profile.name||"";$("loginGrade").value=profile.grade||"12";
  $("loginTrack").value=profile.track||"Sayısal";
- const grade=profile.grade||"12";
- profile.scope=isMaarifGrade(grade)?"Maarif":(["TYT + AYT","TYT","AYT"].includes(profile.scope)?profile.scope:"TYT + AYT");
- profile.track=isMaarifGrade(grade)?"":(profile.track||"Sayısal");
- $("loginScope").value=isMaarifGrade(grade)?"TYT + AYT":profile.scope;
- localStorage.setItem(PROFILE,JSON.stringify(profile));updateLoginFields();updateLoginPhotoPreview();openApp();
+ updateLoginFields();updateLoginPhotoPreview();
 }
+async function deleteCurrentAccount(){
+ if(!firebaseUser)return authNotice("Silmek için önce silinecek hesaba giriş yap.");
+ const user=firebaseUser;
+ if(!confirm((user.email||"Bu hesap")+" hesabı kalıcı olarak silinsin mi? Bu cihazdaki çalışma kayıtları da silinecek."))return;
+ try{
+   authNotice("Hesap silme işlemi hazırlanıyor…");
+   if(user.providerData.some(p=>p.providerId==="password")){
+     const password=$("authPassword").value;
+     if(!password)return authNotice("Güvenlik için bu hesabın şifresini ŞİFRE alanına yazıp yeniden sil butonuna bas.");
+     const credential=firebase.auth.EmailAuthProvider.credential(user.email,password);
+     await user.reauthenticateWithCredential(credential);
+   }else{
+     const provider=new firebase.auth.GoogleAuthProvider();
+     await user.reauthenticateWithPopup(provider);
+   }
+   if(fbDb){
+     await fbDb.collection("users").doc(user.uid).delete().catch(()=>{});
+     await fbDb.collection("dailyStats").get().then(async snap=>{
+       for(const day of snap.docs){await day.ref.collection("users").doc(user.uid).delete().catch(()=>{});}
+     }).catch(()=>{});
+   }
+   localStorage.removeItem(accountProfileKey(user.uid));
+   localStorage.removeItem(accountDataKey(user.uid));
+   localStorage.removeItem(accountOnlineKey(user.uid));
+   await user.delete();
+   profile=null;firebaseUser=null;data=normalizeStudyData({});activeDataKey=KEY;
+   $("loginName").value="";$("authEmail").value="";$("authPassword").value="";
+   authNotice("Hesap silindi. Yeni bir e-posta ile yeni hesap oluşturabilirsin.");
+ }catch(e){
+   console.error(e);
+   authNotice(e.code==="auth/requires-recent-login"?"Güvenlik doğrulaması gerekli. Tekrar giriş yapıp silmeyi dene.":firebaseAuthError(e.code)||"Hesap silinemedi. Lütfen tekrar giriş yapıp yeniden dene.");
+ }
+}
+$("deleteAccountButton").onclick=deleteCurrentAccount;
 function studySeconds(s){return Number.isFinite(Number(s.seconds))?Math.max(0,Number(s.seconds)):(Math.max(0,Number(s.minutes)||0)*60)}
 function formatSeconds(total){total=Math.max(0,Math.floor(total||0));let h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`}
 function totalStudySeconds(){return data.studies.reduce((a,s)=>a+studySeconds(s),0)+currentUnstoredSeconds()}
@@ -730,7 +785,7 @@ onlineData.rooms=DEFAULT_STUDY_ROOMS.map(d=>({...d,...(onlineData.rooms?.find(r=
 let onlineTick=null,examTimer=null,examRemaining=0,examStartedAt=0,examRunning=false,seatSeconds=0;
 let expandedStudyRoom=onlineData.activeRoom;
 // Etüt masası ve çalışan sayaç yenileme sonrasında korunur; sunucu durumu aşağıda eşitlenir.
-function onlineSave(){try{localStorage.setItem(STUDY_KEY,JSON.stringify(onlineData))}catch(e){console.warn("Online etüt yerel kaydı yapılamadı",e)}}
+function onlineSave(){try{localStorage.setItem(activeOnlineKey,JSON.stringify(onlineData))}catch(e){console.warn("Online etüt yerel kaydı yapılamadı",e)}}
 function onlineRoom(){return onlineData.rooms.find(r=>r.id===onlineData.activeRoom)||onlineData.rooms[0]}
 function onlineTodayRecord(create=true){const k=dateNow()+"_"+(profile?.uid||profile?.name||"Öğrenci");if(!onlineData.sessions[k]&&!create)return {name:profile?.name||"Öğrenci",grade:profile?.grade||"",seconds:0,date:dateNow()};onlineData.sessions[k]||={name:profile?.name||"Öğrenci",grade:profile?.grade||"",seconds:0,date:dateNow()};return onlineData.sessions[k]}
 function onlineElapsed(){return onlineData.running&&onlineData.startedAt?Math.max(0,Math.floor((Date.now()-onlineData.startedAt)/1000)):0}
