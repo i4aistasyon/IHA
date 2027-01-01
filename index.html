@@ -260,7 +260,7 @@ body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent)
 <body>
 <div id="loginScreen" class="login-screen">
  <div class="login-intro"><div class="brand-mark">İ4A</div><div class="eyebrow" style="color:#c8d8ff">KİŞİSEL EĞİTİM YÖNETİM SİSTEMİ</div><h1>Hedefine odaklan.<br>Gelişimini yönet.</h1><p>Çalışma sürelerini derslere göre takip et, deneme performansını analiz et ve gelişimini tarih bazında izle.</p><div class="login-points"><span>Ders bazlı süre ve kronometre takibi</span><span>Deneme analizi ve eksik konu yönetimi</span><span>Günlük çalışma takibi ve renk temaları</span></div></div>
- <form class="login-card" id="loginForm"><div class="eyebrow">İ4A ÖĞRENCİ PANELİ</div><h2>Çalışma alanına giriş</h2><p>Google hesabınla güvenli giriş yap. Öğrenci profilini girişten sonra düzenleyebilirsin.</p><div class="login-profile-row"><div class="login-profile-preview" id="loginPhotoPreview">Ö</div><div class="login-profile-copy"><strong>Profil fotoğrafı</strong><small>Profilini açtıktan sonra fotoğrafını ve öğrenci bilgilerini düzenleyebilirsin.</small><button type="button" class="secondary" id="chooseProfilePhotoButton">Fotoğraf ekle / değiştir</button></div><input type="file" id="profilePhotoInput" accept="image/*" hidden></div><div class="field"><label>ADIN / KULLANICI ADIN</label><input id="loginName" maxlength="32" placeholder="Adını yaz" required></div><div class="field"><label>SINIF</label><select id="loginGrade"><option value="9">9. sınıf</option><option value="10">10. sınıf</option><option value="11">11. sınıf</option><option value="12">12. sınıf</option><option value="mezun">Mezun</option></select></div><div class="field hidden" id="trackField"><label>ALAN SEÇİMİ</label><select id="loginTrack"><option>Sayısal</option><option>Eşit Ağırlık</option></select></div><div class="field" id="scopeField"><label>ÇALIŞMA PROGRAMI</label><select id="loginScope"><option>TYT + AYT</option><option>TYT</option><option>AYT</option></select></div><button class="primary wide" id="profileSaveButton" class="primary wide hidden" type="submit" style="margin-top:8px">Çalışma paneline gir →</button><div class="auth-actions" id="googleAuthActions"><button class="primary wide" type="button" id="googleSignIn">Google hesabıyla giriş yap</button></div><button type="button" class="secondary wide hidden" id="profileEditCancel" style="margin-top:8px">Vazgeç</button><div class="login-foot" id="authStatus">Online etüt odaları, ortak sohbet ve sıralama Google hesabınla çalışır. Her Google hesabının kendine ait profili ve çalışma kayıtları bulunur. Eski e-posta/şifre hesapları Google hesabına otomatik aktarılmaz.</div></form>
+ <form class="login-card" id="loginForm"><div class="eyebrow">İ4A ÖĞRENCİ PANELİ</div><h2>Çalışma alanına giriş</h2><p>Google hesabınla çevrimiçi giriş yapabilir veya bu cihazda çevrim dışı profil oluşturabilirsin.</p><div class="login-profile-row"><div class="login-profile-preview" id="loginPhotoPreview">Ö</div><div class="login-profile-copy"><strong>Profil fotoğrafı</strong><small>Profilini açtıktan sonra fotoğrafını ve öğrenci bilgilerini düzenleyebilirsin.</small><button type="button" class="secondary" id="chooseProfilePhotoButton">Fotoğraf ekle / değiştir</button></div><input type="file" id="profilePhotoInput" accept="image/*" hidden></div><div class="field"><label>ADIN / KULLANICI ADIN</label><input id="loginName" maxlength="32" placeholder="Adını yaz" required></div><div class="field"><label>SINIF</label><select id="loginGrade" required><option value="" selected disabled>Sınıfını seç</option><option value="9">9. sınıf</option><option value="10">10. sınıf</option><option value="11">11. sınıf</option><option value="12">12. sınıf</option><option value="mezun">Mezun</option></select></div><div class="field hidden" id="trackField"><label>ALAN SEÇİMİ</label><select id="loginTrack"><option>Sayısal</option><option>Eşit Ağırlık</option></select></div><div class="field" id="scopeField"><label>ÇALIŞMA PROGRAMI</label><select id="loginScope"><option>TYT + AYT</option><option>TYT</option><option>AYT</option></select></div><button class="primary wide" id="profileSaveButton" class="primary wide hidden" type="submit" style="margin-top:8px">Çalışma paneline gir →</button><div class="auth-actions" id="googleAuthActions"><button class="primary wide" type="button" id="googleSignIn">Google ile kayıt ol / giriş yap</button></div><button type="button" class="secondary wide" id="offlineStart" style="margin-top:8px">Çevrim dışı profil oluştur / devam et</button><button type="button" class="secondary wide hidden" id="profileEditCancel" style="margin-top:8px">Vazgeç</button><div class="login-foot" id="authStatus">Google girişi çevrimiçi etüt, ortak sohbet ve sıralamayı etkinleştirir. Çevrim dışı profil yalnızca bu cihazdaki tarayıcıda saklanır; ortak etüt özellikleri için Google ile giriş yapmalısın.</div></form>
 </div>
 <div class="crop-modal hidden" id="photoCropModal" role="dialog" aria-modal="true" aria-labelledby="photoCropTitle">
  <div class="crop-dialog"><div class="crop-head"><div><h2 id="photoCropTitle">Profil fotoğrafını düzenle</h2><p>Daire içinde görünmesini istediğin bölgeyi yatay, dikey ve yakınlaştırma ayarlarıyla seç.</p></div><button type="button" class="pill" id="photoCropClose" aria-label="Kapat">✕</button></div>
@@ -372,7 +372,7 @@ body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent)
 
  <section class="section" id="onlineStudy">
   <div class="eyebrow">BİRLİKTE ÇALIŞMA ALANI</div><h1 class="section-title">Online Etüt</h1>
-  <div class="study-room-list" id="studyRoomTabs" aria-label="Etüt odaları"></div>
+  <p id="onlineAccountNotice" class="section-desc hidden">Şu anda çevrim dışı profildesin. Kişisel çalışma kayıtların bu cihazda çalışır; ortak odalar, sohbet ve sıralama için Google hesabınla giriş yapmalısın.</p><div class="study-room-list" id="studyRoomTabs" aria-label="Etüt odaları"></div>
   <div class="grid study-layout">
    <div class="panel"><div class="panel-head"><div><h2 id="studyRoomHeading">Etüt 1</h2><p id="studyRoomMeta">Boş bir masa seçerek yerini al.</p></div><div class="study-room-actions"><button class="danger" type="button" id="leaveStudyRoom" disabled>Masadan kalk</button></div></div>
     <div class="study-room-banner"><div><b>3D etüt salonu</b></div><div class="study-live"><i></i> ETÜT ALANI</div></div>
@@ -459,6 +459,7 @@ THEMES.push(
 );
 
 const KEY="i4a_study_station_v3",PROFILE="i4a_study_profile_v3";
+const OFFLINE_SESSION_KEY="i4a_offline_session_v1",OFFLINE_UID_KEY="i4a_offline_profile_uid_v1";
 const TIMER_KEY="i4a_timer_session_v4",STUDY_KEY="i4a_online_study_v1",THEME_KEY="i4a_theme_v3";
 const ACCOUNT_STORAGE_KEYS=new Set([KEY,PROFILE,TIMER_KEY,STUDY_KEY,THEME_KEY]);
 let activeAccountUid=null;
@@ -624,7 +625,7 @@ let fbAuth=null,fbDb=null,fbRtdb=null,firebaseUser=null,remoteSeats={},remoteLea
 try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();fbRtdb=firebase.database();fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(err=>console.warn("Oturum kalıcılığı ayarlanamadı:",err));}catch(err){console.error("Firebase başlatılamadı",err)}
 function authNotice(t){const el=$("authStatus");if(el)el.textContent=t}
 function readLoginProfile(){const grade=$("loginGrade").value;return {...(profile||{}),name:$("loginName").value.trim(),grade,track:isMaarifGrade(grade)?"":$("loginTrack").value,scope:isMaarifGrade(grade)?"Maarif":$("loginScope").value}}
-async function saveCloudProfile(){if(!firebaseUser||!fbDb)return;const p={uid:firebaseUser.uid,name:profile.name||"Öğrenci",grade:profile.grade||"12",track:profile.track||"",scope:profile.scope||"TYT + AYT",photo:profile.photo||firebaseUser.photoURL||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await fbDb.collection("users").doc(firebaseUser.uid).set(p,{merge:true})}
+async function saveCloudProfile(){if(!firebaseUser||!fbDb)return;if(!profile?.grade)throw new Error("Sınıf seçilmedi.");const p={uid:firebaseUser.uid,name:profile.name||"Öğrenci",grade:profile.grade,track:profile.track||"",scope:profile.scope||"TYT + AYT",photo:profile.photo||firebaseUser.photoURL||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await fbDb.collection("users").doc(firebaseUser.uid).set(p,{merge:true})}
 function firebaseAuthError(error){
  const code=typeof error==="string"?error:(error?.code||"");
  const messages={
@@ -645,29 +646,55 @@ function firebaseAuthError(error){
  };
  return (messages[code]||error?.message||("Bilinmeyen Firebase hatası: "+(code||"kod yok")))+(code?" ["+code+"]":"");
 }
+
 let pendingSignupProfile=null,finishAuthUid=null,finishAuthPromise=null;
+function isOfflineSessionActive(){
+ return !firebaseUser && !!activeAccountUid &&
+   String(activeAccountUid).startsWith("offline_") &&
+   profile?.uid===activeAccountUid;
+}
+function syncLoginFieldsFromProfile(p,{keepGrade=true}={}){
+ $("loginName").value=p?.name||"";
+ $("loginGrade").value=keepGrade?(p?.grade||""):"";
+ $("loginTrack").value=p?.track||"Sayısal";
+ $("loginScope").value=p?.scope==="Maarif"?"TYT + AYT":(p?.scope||"TYT + AYT");
+ updateLoginFields();updateLoginPhotoPreview();
+}
 function finishAuth(user,seedProfile=null){
  if(finishAuthPromise&&finishAuthUid===user.uid)return finishAuthPromise;
  finishAuthUid=user.uid;
  const task=(async()=>{
    firebaseUser=user;
+   localStorage.removeItem(OFFLINE_SESSION_KEY);
    activateAccountStorage(user.uid);
    let cloudProfile={};
-   if(fbDb){try{const snap=await fbDb.collection("users").doc(user.uid).get();if(snap.exists)cloudProfile=snap.data()||{};}catch(e){console.warn("Bulut profili okunamadı:",e);}}
+   if(fbDb){
+     try{
+       const snap=await fbDb.collection("users").doc(user.uid).get();
+       if(snap.exists)cloudProfile=snap.data()||{};
+     }catch(e){console.warn("Bulut profili okunamadı:",e);}
+   }
    const matchingLocalProfile=profile&&profile.uid===user.uid?profile:{};
-   const hasCloudProfile=Object.keys(cloudProfile).length>0;
-   const initialProfile=hasCloudProfile?cloudProfile:{...matchingLocalProfile,...(seedProfile||{})};
+   // A profile stored in Firestore wins, then explicitly selected login data can update it.
+   const initialProfile={...matchingLocalProfile,...cloudProfile,...(seedProfile||{})};
    profile={...initialProfile,uid:user.uid,email:user.email||"",name:initialProfile.name||user.displayName||"Öğrenci"};
-   if(!profile.grade)profile.grade="12";
    if(!profile.scope)profile.scope="TYT + AYT";
+   if(!profile.grade){
+     syncLoginFieldsFromProfile(profile,{keepGrade:false});
+     setProfileEditMode(true);
+     $("app").classList.add("hidden");
+     $("loginScreen").classList.remove("hidden");
+     authNotice("Hesabın açıldı. Devam etmek için adını ve sınıfını seçip Profili kaydet.");
+     return;
+   }
    writeStored(PROFILE,JSON.stringify(profile));
-   $("loginName").value=profile.name;$("loginGrade").value=profile.grade;$("loginTrack").value=profile.track||"Sayısal";$("loginScope").value=profile.scope==="Maarif"?"TYT + AYT":(profile.scope||"TYT + AYT");
-   updateLoginFields();updateLoginPhotoPreview();
-   // Auth succeeds independently of Firestore profile writes; permission errors must not masquerade as login errors.
-   try{await saveCloudProfile();}catch(e){console.error("Profil buluta kaydedilemedi:",e);authNotice("Giriş başarılı. Profil eşitleme uyarısı: "+firebaseAuthError(e));}
+   syncLoginFieldsFromProfile(profile);
+   try{await saveCloudProfile();}
+   catch(e){console.error("Profil buluta kaydedilemedi:",e);authNotice("Giriş başarılı; profil buluta kaydedilemedi: "+firebaseAuthError(e));}
    activateOnlineStorage(user.uid);
    restoreTimer();
    try{applyTheme(readText(THEME_KEY,"default"));}catch(e){console.warn(e)}
+   setProfileEditMode(false);
    openApp();startPresence();hydrateOnlineStats().catch(e=>console.warn("Etüt verisi eşitlenemedi:",e));
  })();
  finishAuthPromise=task;
@@ -677,41 +704,100 @@ let profileEditMode=false;
 function setProfileEditMode(enabled){
  profileEditMode=!!enabled;
  $("googleAuthActions").classList.toggle("hidden",profileEditMode);
+ $("offlineStart").classList.toggle("hidden",profileEditMode);
  $("profileEditCancel").classList.toggle("hidden",!profileEditMode);
  $("profileSaveButton").textContent="Profili kaydet";
  $("profileSaveButton").classList.toggle("hidden",!profileEditMode);
  $("loginName").value=profile?.name||$("loginName").value||"";
  if(profile?.grade)$("loginGrade").value=profile.grade;
+ updateLoginFields();updateLoginPhotoPreview();
 }
+function startOfflineProfile(){
+ const entered=readLoginProfile();
+ if(!entered.name){authNotice("Çevrim dışı profil için adını yaz.");$("loginName").focus();return;}
+ if(!entered.grade){authNotice("Lütfen önce sınıfını seç.");$("loginGrade").focus();return;}
+ try{
+   let uid=localStorage.getItem(OFFLINE_UID_KEY);
+   if(!uid){uid="offline_"+(window.crypto?.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(OFFLINE_UID_KEY,uid);}
+   firebaseUser=null;
+   activateAccountStorage(uid);
+   profile={...(profile||{}),...entered,uid,offline:true};
+   writeStored(PROFILE,JSON.stringify(profile));
+   localStorage.setItem(OFFLINE_SESSION_KEY,uid);
+   activateOnlineStorage(uid);
+   restoreTimer();
+   try{applyTheme(readText(THEME_KEY,"default"));}catch(e){}
+   setProfileEditMode(false);
+   openApp();
+   authNotice("Çevrim dışı profil açıldı. Kayıtların bu cihazda saklanacak.");
+ }catch(e){
+   console.error("Çevrim dışı profil oluşturulamadı:",e);
+   authNotice("Bu cihazda kayıt açılamadı. Tarayıcı depolama alanını kontrol et.");
+ }
+}
+function restoreOfflineSession(uid){
+ if(!uid||!String(uid).startsWith("offline_"))return false;
+ try{
+   firebaseUser=null;
+   activateAccountStorage(uid);
+   const saved=readStored(PROFILE,null);
+   if(!saved?.name||!saved?.grade){
+     localStorage.removeItem(OFFLINE_SESSION_KEY);
+     resetLocalAccountState();
+     return false;
+   }
+   profile={...saved,uid,offline:true};
+   syncLoginFieldsFromProfile(profile);
+   activateOnlineStorage(uid);
+   restoreTimer();
+   try{applyTheme(readText(THEME_KEY,"default"));}catch(e){}
+   setProfileEditMode(false);
+   openApp();
+   authNotice("Çevrim dışı profil yüklendi. Kişisel kayıtların bu cihazda kullanılabilir.");
+   return true;
+ }catch(e){
+   console.error("Çevrim dışı profil geri yüklenemedi:",e);
+   return false;
+ }
+}
+$("offlineStart").onclick=startOfflineProfile;
 $("googleSignIn").onclick=async()=>{
  if(!fbAuth){authNotice("Firebase Authentication başlatılamadı. Firebase yapılandırmasını kontrol et.");return;}
+ const entered=readLoginProfile();
+ if(!entered.name){authNotice("Google ile devam etmek için adını yaz.");$("loginName").focus();return;}
+ if(!entered.grade){authNotice("Google ile devam etmek için önce sınıfını seç.");$("loginGrade").focus();return;}
+ const seed={name:entered.name,grade:entered.grade,track:entered.track||"",scope:entered.scope||"TYT + AYT",photo:profile?.photo||""};
+ const oldOffline=localStorage.getItem(OFFLINE_SESSION_KEY);
  try{
    authNotice("Google hesabı açılıyor…");
+   pendingSignupProfile=seed;
+   localStorage.removeItem(OFFLINE_SESSION_KEY);
    const provider=new firebase.auth.GoogleAuthProvider();
    provider.setCustomParameters({prompt:"select_account"});
    const cred=await fbAuth.signInWithPopup(provider);
-   const entered=readLoginProfile();
-   const seed={name:entered.name||cred.user.displayName||"Öğrenci",grade:entered.grade||"12",track:entered.track||"",scope:entered.scope||"TYT + AYT",photo:profile?.photo||""};
    await finishAuth(cred.user,seed);
  }catch(e){
    console.error("Google giriş hatası:",e);
+   if(oldOffline)localStorage.setItem(OFFLINE_SESSION_KEY,oldOffline);
    const code=e?.code||"";
    if(code==="auth/account-exists-with-different-credential"||code==="auth/email-already-in-use"){
-     authNotice("Bu Google e-postası daha önce e-posta/şifre hesabında kullanılmış. Eski hesabı kaybetmemek için önce Firebase'de hesap geçişi yapılmalı. ["+code+"]");
+     authNotice("Bu Google hesabının e-posta adresi başka bir giriş yöntemine bağlı. Firebase Authentication hesabını kontrol et. ["+code+"]");
    }else if(code==="auth/unauthorized-domain"){
-     authNotice("Google girişi için Firebase Authentication > Settings > Authorized domains bölümüne i4aistasyon.github.io ekle. ["+code+"]");
+     authNotice("Firebase Authentication > Settings > Authorized domains bölümüne i4aistasyon.github.io eklenmeli. ["+code+"]");
    }else{
      authNotice(firebaseAuthError(e));
    }
+ }finally{
+   pendingSignupProfile=null;
  }
 };
 $("profileEditCancel").onclick=()=>{
- if(!firebaseUser)return;
+ if(!firebaseUser&&!isOfflineSessionActive())return;
  setProfileEditMode(false);
  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
 };
 $("editProfileBtn").onclick=()=>{
- if(!firebaseUser)return msg("Profilini düzenlemek için önce Google hesabınla giriş yap.");
+ if(!firebaseUser&&!isOfflineSessionActive())return msg("Önce bir profil açmalısın.");
  $("loginName").value=profile?.name||"";
  $("loginGrade").value=profile?.grade||"12";
  $("loginTrack").value=profile?.track||"Sayısal";
@@ -730,19 +816,50 @@ function openApp(){
 }
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();
- if(!firebaseUser){authNotice("Devam etmek için Google hesabınla giriş yap.");return;}
+ if(!firebaseUser&&!isOfflineSessionActive()){authNotice("Önce Google ile giriş yap veya çevrim dışı profil oluştur.");return;}
  const entered=readLoginProfile();
  if(!entered.name){authNotice("Lütfen adını veya kullanıcı adını yaz.");return;}
- profile={...profile,...entered,uid:firebaseUser.uid,email:firebaseUser.email||""};
+ if(!entered.grade){authNotice("Lütfen sınıfını seç.");$("loginGrade").focus();return;}
+ profile={...profile,...entered,uid:activeAccountUid,email:firebaseUser?.email||"",offline:!firebaseUser};
  writeStored(PROFILE,JSON.stringify(profile));
- try{await saveCloudProfile();setProfileEditMode(false);openApp();authNotice("Profilin kaydedildi.");}
- catch(err){console.error("Profil kaydedilemedi:",err);authNotice("Profil cihazda kaydedildi ancak bulut eşitlemesi başarısız: "+firebaseAuthError(err));}
+ if(firebaseUser){
+   try{await saveCloudProfile();setProfileEditMode(false);openApp();authNotice("Profilin kaydedildi.");}
+   catch(err){console.error("Profil kaydedilemedi:",err);authNotice("Profil cihazda kaydedildi ancak bulut eşitlemesi başarısız: "+firebaseAuthError(err));}
+ }else{
+   setProfileEditMode(false);openApp();authNotice("Çevrim dışı profilin bu cihazda güncellendi.");
+ }
 };
 fbAuth?.onAuthStateChanged(user=>{
- if(user){if(activeAccountUid!==user.uid||$("app").classList.contains("hidden")){finishAuth(user,pendingSignupProfile).catch(e=>{console.error(e);authNotice("Oturum açıldı fakat panel başlatılamadı: "+firebaseAuthError(e));});}}
- else {firebaseUser=null;setProfileEditMode(false);resetLocalAccountState();$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginName").value="";$("loginGrade").value="12";updateLoginPhotoPreview();}
+ if(user){
+   localStorage.removeItem(OFFLINE_SESSION_KEY);
+   if(activeAccountUid!==user.uid||$("app").classList.contains("hidden")){
+     finishAuth(user,pendingSignupProfile).catch(e=>{console.error(e);authNotice("Oturum açıldı fakat panel başlatılamadı: "+firebaseAuthError(e));});
+   }
+ }else{
+   firebaseUser=null;
+   const offlineUid=localStorage.getItem(OFFLINE_SESSION_KEY);
+   if(offlineUid&&restoreOfflineSession(offlineUid))return;
+   setProfileEditMode(false);resetLocalAccountState();
+   $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+   $("loginName").value="";$("loginGrade").value="";updateLoginFields();updateLoginPhotoPreview();
+ }
 });
-$("logoutBtn").onclick=async()=>{try{if(firebaseUser&&typeof onlineData!=="undefined"&&onlineData.activeSeat!==null)await leaveStudySeat();if(firebaseUser&&fbRtdb){try{await fbRtdb.ref("presence/"+firebaseUser.uid).remove()}catch(e){console.warn("Çevrimiçi durumu kapatılamadı:",e)}}if(fbAuth)await fbAuth.signOut();}catch(e){console.error(e);msg("Çıkış yapılamadı: "+firebaseAuthError(e));}};
+$("logoutBtn").onclick=async()=>{
+ try{
+   if(isOfflineSessionActive()){
+     localStorage.removeItem(OFFLINE_SESSION_KEY);
+     resetLocalAccountState();
+     $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+     $("loginName").value="";$("loginGrade").value="";updateLoginFields();updateLoginPhotoPreview();
+     authNotice("Çevrim dışı profilden çıkış yapıldı. Kayıtların bu cihazda saklanmaya devam ediyor.");
+     return;
+   }
+   if(firebaseUser&&typeof onlineData!=="undefined"&&onlineData.activeSeat!==null)await leaveStudySeat();
+   if(firebaseUser&&fbRtdb){try{await fbRtdb.ref("presence/"+firebaseUser.uid).remove()}catch(e){console.warn("Çevrimiçi durumu kapatılamadı:",e)}}
+   localStorage.removeItem(OFFLINE_SESSION_KEY);
+   if(fbAuth)await fbAuth.signOut();
+ }catch(e){console.error(e);msg("Çıkış yapılamadı: "+firebaseAuthError(e));}
+};
 $("chooseProfilePhotoButton").onclick=()=>$("profilePhotoInput").click();
 $("loginName").addEventListener("input",updateLoginPhotoPreview);
 let cropSourceImage=null;
@@ -769,15 +886,15 @@ $("guideModal").addEventListener("click",e=>{if(e.target===$("guideModal"))$("gu
 $("photoCropModal").addEventListener("click",e=>{if(e.target===$("photoCropModal"))closePhotoCrop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("guideModal").classList.add("hidden");if(!$("photoCropModal").classList.contains("hidden"))closePhotoCrop()}});
 if(profile&&!profile.uid){
- // Keep any legacy local profile as a prefill, but require Google authentication
- // before opening the online workspace.
- $("loginName").value=profile.name||"";$("loginGrade").value=profile.grade||"12";
+ // Keep a legacy name as a convenience, but the learner must choose a class on this visit.
+ $("loginName").value=profile.name||"";
+ $("loginGrade").value="";
  $("loginTrack").value=profile.track||"Sayısal";
- const grade=profile.grade||"12";
- profile.scope=isMaarifGrade(grade)?"Maarif":(["TYT + AYT","TYT","AYT"].includes(profile.scope)?profile.scope:"TYT + AYT");
- profile.track=isMaarifGrade(grade)?"":(profile.track||"Sayısal");
- $("loginScope").value=isMaarifGrade(grade)?"TYT + AYT":profile.scope;
- writeStored(PROFILE,JSON.stringify(profile));updateLoginFields();updateLoginPhotoPreview();
+ $("loginScope").value=["TYT + AYT","TYT","AYT"].includes(profile.scope)?profile.scope:"TYT + AYT";
+ updateLoginFields();updateLoginPhotoPreview();
+}else{
+ $("loginGrade").value="";
+ updateLoginFields();
 }
 function studySeconds(s){return Number.isFinite(Number(s.seconds))?Math.max(0,Number(s.seconds)):(Math.max(0,Number(s.minutes)||0)*60)}
 function formatSeconds(total){total=Math.max(0,Math.floor(total||0));let h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`}
@@ -919,7 +1036,21 @@ async function deleteFirestoreAccountData(uid){
 }
 async function deleteCurrentAccount(){
  const user=firebaseUser||fbAuth?.currentUser;
- if(!user){authNotice("Hesap silmek için önce o hesapla giriş yap.");return;}
+ if(!user){
+   if(!isOfflineSessionActive()){authNotice("Hesap silmek için önce profilini aç.");return;}
+   const uid=activeAccountUid;
+   if(!confirm("Bu çevrim dışı profili ve bu cihazdaki tüm kişisel kayıtlarını silmek istiyor musun? Bu işlem geri alınamaz."))return;
+   try{
+     removeAccountLocalData(uid);
+     localStorage.removeItem(OFFLINE_SESSION_KEY);
+     localStorage.removeItem(OFFLINE_UID_KEY);
+     resetLocalAccountState();
+     $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+     $("loginName").value="";$("loginGrade").value="";updateLoginFields();updateLoginPhotoPreview();
+     authNotice("Çevrim dışı profil ve bu cihazdaki kayıtları silindi.");
+   }catch(e){console.error("Çevrim dışı profil silinemedi:",e);authNotice("Yerel veriler silinemedi: "+(e.message||"Tarayıcı depolama hatası"));}
+   return;
+ }
  if(!confirm((user.email||"Bu hesap")+" hesabını ve bu cihazdaki kişisel kayıtlarını kalıcı olarak silmek istiyor musun? Bu işlem geri alınamaz."))return;
  try{
    authNotice("Hesap güvenliği doğrulanıyor…");
@@ -973,7 +1104,7 @@ function renderOnlineRooms(){const el=$("studyRoomTabs");if(!el)return;el.innerH
 function toggleStudyRoomTile(id){if(expandedStudyRoom===id){expandedStudyRoom=null;renderOnlineRooms();return}if(onlineData.activeSeat!==null&&onlineData.activeRoom!==id){if(!confirm("Oda değiştirmek için mevcut masadan kalkmalısın. Masadan kalkılsın mı?")){renderOnlineRooms();return}leaveStudySeat()}expandedStudyRoom=id;onlineData.activeRoom=id;onlineData.running=false;onlineData.startedAt=0;onlineSave();subscribeOnlineRoom();renderOnlineRooms();renderOnlineStudy()}
 function selectStudyRoom(id){toggleStudyRoomTile(id)}
 async function renameStudyRoom(){const r=onlineRoom(),name=prompt("Odanın yeni adı:",r.name);if(!name||!name.trim())return;const clean=name.trim().slice(0,40);if(!firebaseUser)return msg("Oda adını değiştirmek için giriş yap.");try{await roomRef(r.id).set({name:clean,updatedBy:firebaseUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});r.name=clean;onlineSave();renderOnlineStudy();msg("Oda adı herkes için güncellendi.")}catch(e){console.error(e);msg("Oda adı değiştirilemedi. Firestore Rules ayarını kontrol et.")}}
-async function joinStudySeat(n){if(!firebaseUser)return msg("Önce hesabınla giriş yap.");if(onlineData.activeSeat!==null)return msg("Zaten bir masadasın. Önce masadan kalk.");const ref=seatRef(onlineData.activeRoom,n);try{await fbDb.runTransaction(async tx=>{const snap=await tx.get(ref);if(snap.exists&&snap.data().uid!==firebaseUser.uid)throw new Error("Bu masa dolu. Başka bir masa seç.");tx.set(ref,{uid:firebaseUser.uid,name:profile?.name||"Öğrenci",grade:profile?.grade||"",photo:profile?.photo||firebaseUser.photoURL||"",seconds:0,startedAt:null,sticker:"",joinedAt:firebase.firestore.FieldValue.serverTimestamp()})});onlineData.activeSeat=n;seatSeconds=0;onlineData.startedAt=0;onlineData.running=false;onlineSave();await roomRef().collection("messages").add({uid:firebaseUser.uid,name:"Sistem",text:(profile?.name||"Bir öğrenci")+" etüde katıldı. 🎓",system:true,day:dateNow(),time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),createdAt:firebase.firestore.FieldValue.serverTimestamp()});renderOnlineStudy();msg("Masaya oturdun. Sayaç için Başlat'a bas.")}catch(e){msg(e.message||"Masaya oturulamadı.")}}
+async function joinStudySeat(n){if(!firebaseUser)return msg("Ortak online etüt için Google hesabınla giriş yapmalısın. Çevrim dışı profil yalnızca kişisel kayıtları saklar.");if(onlineData.activeSeat!==null)return msg("Zaten bir masadasın. Önce masadan kalk.");const ref=seatRef(onlineData.activeRoom,n);try{await fbDb.runTransaction(async tx=>{const snap=await tx.get(ref);if(snap.exists&&snap.data().uid!==firebaseUser.uid)throw new Error("Bu masa dolu. Başka bir masa seç.");tx.set(ref,{uid:firebaseUser.uid,name:profile?.name||"Öğrenci",grade:profile?.grade||"",photo:profile?.photo||firebaseUser.photoURL||"",seconds:0,startedAt:null,sticker:"",joinedAt:firebase.firestore.FieldValue.serverTimestamp()})});onlineData.activeSeat=n;seatSeconds=0;onlineData.startedAt=0;onlineData.running=false;onlineSave();await roomRef().collection("messages").add({uid:firebaseUser.uid,name:"Sistem",text:(profile?.name||"Bir öğrenci")+" etüde katıldı. 🎓",system:true,day:dateNow(),time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),createdAt:firebase.firestore.FieldValue.serverTimestamp()});renderOnlineStudy();msg("Masaya oturdun. Sayaç için Başlat'a bas.")}catch(e){msg(e.message||"Masaya oturulamadı.")}}
 function startOnlineStudy(){if(onlineData.activeSeat===null)return msg("Önce boş bir masaya otur.");if(onlineData.running)return;onlineData.startedAt=Date.now();onlineData.running=true;onlineSave();seatRef().update({startedAt:onlineData.startedAt,seconds:seatSeconds}).catch(console.warn);publishOnlineProgress();renderOnlineStudy()}
 function pauseOnlineStudy(){if(!onlineData.running)return;onlineCommit();renderOnlineStudy();msg("Etüt süren kaydedildi ve duraklatıldı.")}
 async function leaveStudySeat(){if(onlineData.activeSeat===null)return;const oldSeat=onlineData.activeSeat,oldRoom=onlineData.activeRoom,ref=seatRef(oldRoom,oldSeat);if(onlineData.running)onlineCommit();try{await ref.delete()}catch(e){console.warn(e)}onlineData.activeSeat=null;onlineData.startedAt=0;onlineData.running=false;seatSeconds=0;onlineSave();renderOnlineStudy();msg("Masadan kalktın. Etüt süren kaydedildi.")}
@@ -989,6 +1120,8 @@ function examReset(){examRunning=false;examRemaining=onlineRoom().minutes*60;ren
 function renderExamControls(){const room=onlineRoom(),box=$("studyExamControls");if(!box)return;const sec=examDisplaySeconds();box.innerHTML=`<div class="exam-countdown"><small>${safe(room.name)} · ${onlineData.activeSeat===null?"ÖNCE MASA SEÇ":"MASA "+String(onlineData.activeSeat).padStart(2,"0")} · GERİ SAYIM</small><strong>${onlineFormat(sec)}</strong><div class="exam-countdown-actions"><button class="primary" type="button" onclick="examStart()">▶ ${examRunning?"Devam ediyor":"Başlat"}</button><button class="secondary" type="button" onclick="examPause()" ${!examRunning?"disabled":""}>Ⅱ Duraklat</button><button class="secondary" type="button" onclick="examReset()">Sıfırla</button></div></div>`}
 function renderOnlineStudy(){
  if(!$('studyRoomTabs'))return;
+ const offline=!firebaseUser;
+ $("onlineAccountNotice")?.classList.toggle("hidden",!offline);
  const r=onlineRoom(),exam=r.kind==='exam';
  subscribeOnlineRoom();renderOnlineRooms();
  $('studyRoomHeading').textContent=r.name;
@@ -1016,7 +1149,7 @@ function renderOnlineStudy(){
 }
 $('leaveStudyRoom').onclick=leaveStudySeat;
 document.querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>{onlineData.rankMode=b.dataset.rank;document.querySelectorAll('[data-rank]').forEach(x=>x.classList.toggle('active',x===b));renderStudyLeaderboard()});
-$('studyChatForm').onsubmit=async e=>{e.preventDefault();if(onlineRoom().kind==="exam")return;if(!firebaseUser)return msg("Önce hesabınla giriş yap.");const input=$('studyChatInput'),text=input.value.trim();if(!text)return;if(onlineData.activeSeat===null)return msg('Sohbete yazmak için önce bir masaya otur.');try{await roomRef().collection("messages").add({uid:firebaseUser.uid,name:profile?.name||"Öğrenci",text,day:dateNow(),time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value=''}catch(err){console.error(err);msg("Mesaj gönderilemedi. Firestore Rules ayarını kontrol et.")}};
+$('studyChatForm').onsubmit=async e=>{e.preventDefault();if(onlineRoom().kind==="exam")return;if(!firebaseUser)return msg("Ortak sohbet için Google hesabınla giriş yapmalısın. Çevrim dışı profil yalnızca kişisel kayıtları saklar.");const input=$('studyChatInput'),text=input.value.trim();if(!text)return;if(onlineData.activeSeat===null)return msg('Sohbete yazmak için önce bir masaya otur.');try{await roomRef().collection("messages").add({uid:firebaseUser.uid,name:profile?.name||"Öğrenci",text,day:dateNow(),time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value=''}catch(err){console.error(err);msg("Mesaj gönderilemedi. Firestore Rules ayarını kontrol et.")}};
 let lastOnlinePublish=0;setInterval(()=>{if(!$('onlineStudy')?.classList.contains('active'))return;if(onlineRoom().kind==="exam"){if(examRunning&&examDisplaySeconds()<=0){examRemaining=0;examRunning=false;msg("Deneme süresi tamamlandı.")}renderExamControls();return}const clock=$('onlineStudyClock'),today=$('onlineStudyToday');if(clock)clock.textContent=onlineFormat(onlineElapsed());if(today)today.textContent=onlineFormat(onlineTotal());/* Her katılımcı, odadaki tüm masaların canlı sürelerini saniyede bir yeniden çizer. */renderStudyDesks();if(onlineData.running&&Date.now()-lastOnlinePublish>=10000){lastOnlinePublish=Date.now();publishOnlineProgress().catch(console.warn)}},1000);
 const originalShowPage=showPage;showPage=function(id){originalShowPage(id);if(id==='onlineStudy')renderOnlineStudy()};
 const savedPage=localStorage.getItem("i4a_last_active_page");if(savedPage&&document.querySelector(`.nav button[data-page="${savedPage}"]`))showPage(savedPage);
